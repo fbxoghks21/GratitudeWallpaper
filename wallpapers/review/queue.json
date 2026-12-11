@@ -88,6 +88,54 @@
    "made": "2026-12-12 08:05",
    "tool": "chatgpt",
    "prompt": "fit man mid-air jump on mountain ridge at sunset, rim-lit silhouette, athletic wear"
+  },
+  {
+   "no": 8,
+   "id": "photo_xmas_village",
+   "ko": "크리스마스 이브 눈 마을",
+   "vi": "Làng tuyết đêm Giáng sinh",
+   "file": "review/20261212_0809_photo_xmas_village.jpg",
+   "cat": "photo",
+   "chapter": "크리스마스 눈 내리는 밤",
+   "made": "2026-12-12 08:09",
+   "tool": "gemini",
+   "prompt": "photorealistic photograph of a quiet snow-covered village lane at blue hour on Christmas Eve, warm cottage windows, fir tree with string lights, falling snow"
+  },
+  {
+   "no": 9,
+   "id": "art_snow_cabin",
+   "ko": "눈 숲속 오두막",
+   "vi": "Căn nhà gỗ trong rừng tuyết",
+   "file": "review/20261212_0809_art_snow_cabin.jpg",
+   "cat": "art",
+   "chapter": "크리스마스 눈 내리는 밤",
+   "made": "2026-12-12 08:09",
+   "tool": "gemini",
+   "prompt": "expressive oil painting, bold flat color shapes, thick impasto: small wooden cabin in snowy pine forest at night, glowing window, chimney smoke, stars"
+  },
+  {
+   "no": 10,
+   "id": "anime_cocoa_window",
+   "ko": "눈 오는 창가 코코아",
+   "vi": "Ca cacao bên cửa sổ tuyết",
+   "file": "review/20261212_0809_anime_cocoa_window.jpg",
+   "cat": "anime",
+   "chapter": "크리스마스 눈 내리는 밤",
+   "made": "2026-12-12 08:09",
+   "tool": "gemini",
+   "prompt": "original 2D anime-style, soft cel shading: cozy windowsill on snowy Christmas night, steaming hot cocoa, small decorated tree with fairy lights, knitted blanket, no people"
+  },
+  {
+   "no": 11,
+   "id": "animal_snow_fox",
+   "ko": "눈 속 붉은 여우",
+   "vi": "Cáo đỏ trong tuyết",
+   "file": "review/20261212_0809_animal_snow_fox.jpg",
+   "cat": "animal",
+   "chapter": "크리스마스 눈 내리는 밤",
+   "made": "2026-12-12 08:09",
+   "tool": "gemini",
+   "prompt": "photorealistic photograph of a fluffy red fox curled up in fresh snow beneath a pine tree with red winterberries, falling snow"
   }
  ]
 }
