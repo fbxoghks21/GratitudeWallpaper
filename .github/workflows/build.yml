@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,8 +29,7 @@ jobs:
 
       - name: Use the same signing key every time (so updates install)
         run: |
-          mkdir -p ~/.android
-          base64 -d app/ci-debug.keystore.b64 > ~/.android/debug.keystore
+          base64 -d app/ci-debug.keystore.b64 > app/debug.keystore
 
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
