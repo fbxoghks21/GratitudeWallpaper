@@ -2,6 +2,7 @@ package com.lien.gratitudewall
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -53,6 +54,8 @@ class BoardActivity : Activity() {
             "reported" to "신고했어요",
             "winner" to "🏆 배경화면 문구로 선정",
             "mine" to "내 글",
+            "comment" to "💬 %d",
+            "newC" to " · 새 댓글 %d",
             "p_empty" to "내용을 입력해 주세요",
             "p_long" to "80자까지 쓸 수 있어요",
             "p_bad" to "다른 사람이 불편할 수 있는 표현이 있어요",
@@ -78,6 +81,8 @@ class BoardActivity : Activity() {
             "reported" to "Đã báo cáo",
             "winner" to "🏆 Được chọn lên hình nền",
             "mine" to "Bài của tôi",
+            "comment" to "💬 %d",
+            "newC" to " · %d bình luận mới",
             "p_empty" to "Vui lòng nhập nội dung",
             "p_long" to "Tối đa 80 ký tự",
             "p_bad" to "Có từ ngữ có thể làm người khác khó chịu",
@@ -106,6 +111,11 @@ class BoardActivity : Activity() {
             uid = id
             load()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (uid != null && !loading) load()   // 댓글 보고 돌아오면 숫자 새로고침
     }
 
     private fun load() {
@@ -218,6 +228,15 @@ class BoardActivity : Activity() {
             }
         }
         row.addView(heart)
+        val newC = if (p.uid == uid) (p.comments.toInt() - Prefs.seenComments(this, p.id)).coerceAtLeast(0) else 0
+        row.addView(text(s("comment").format(p.comments) + (if (newC > 0) s("newC").format(newC) else ""), 15f, if (newC > 0) ACCENT else MUTED, bold = true).apply {
+            setPadding(0, dp(8), dp(16), dp(4))
+            setOnClickListener {
+                startActivity(Intent(this@BoardActivity, CommentActivity::class.java)
+                    .putExtra(CommentActivity.EXTRA_ID, p.id)
+                    .putExtra(CommentActivity.EXTRA_TEXT, p.text))
+            }
+        })
         row.addView(LinearLayout(this), LinearLayout.LayoutParams(0, 1, 1f))
         if (p.uid == uid) {
             row.addView(text(s("mine"), 12f, ACCENT))
