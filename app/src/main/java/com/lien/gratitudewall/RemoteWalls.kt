@@ -75,7 +75,7 @@ object RemoteWalls {
         Thread {
             var changed = false
             try {
-                Prefs.setQuotesJson(app, String(download(BASE + "quotes.json"), Charsets.UTF_8))
+                Prefs.setPhrasesJson(app, String(download(BASE + "phrases.json"), Charsets.UTF_8))
             } catch (e: Exception) {
                 // 명언은 다음에 다시
             }
