@@ -136,6 +136,66 @@
    "made": "2026-12-12 08:09",
    "tool": "gemini",
    "prompt": "photorealistic photograph of a fluffy red fox curled up in fresh snow beneath a pine tree with red winterberries, falling snow"
+  },
+  {
+   "no": 12,
+   "id": "art_pencil_baby",
+   "ko": "색연필 토끼옷 아기",
+   "vi": "Em bé áo thỏ (bút chì màu)",
+   "file": "review/20261212_0810_art_pencil_baby.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (색연필)",
+   "made": "2026-12-12 08:10",
+   "tool": "gemini",
+   "ref": "style: 유성 색연필 동화풍 from 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 13,
+   "id": "art_pencil_puppy",
+   "ko": "색연필 목도리 강아지",
+   "vi": "Cún con quàng khăn (bút chì màu)",
+   "file": "review/20261212_0810_art_pencil_puppy.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (색연필)",
+   "made": "2026-12-12 08:10",
+   "tool": "gemini",
+   "ref": "style: 유성 색연필 동화풍 from 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 14,
+   "id": "art_pencil_kitten",
+   "ko": "색연필 찻잔 고양이",
+   "vi": "Mèo con tách trà (bút chì màu)",
+   "file": "review/20261212_0810_art_pencil_kitten.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (색연필)",
+   "made": "2026-12-12 08:10",
+   "tool": "gemini",
+   "ref": "style: 유성 색연필 동화풍 from 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 15,
+   "id": "art_pencil_succulent",
+   "ko": "색연필 반려 다육이",
+   "vi": "Sen đá dễ thương (bút chì màu)",
+   "file": "review/20261212_0810_art_pencil_succulent.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (색연필)",
+   "made": "2026-12-12 08:10",
+   "tool": "gemini",
+   "ref": "style: 유성 색연필 동화풍 from 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 16,
+   "id": "photo_yoga_woman_cliff",
+   "ko": "절벽 위 요가",
+   "vi": "Yoga trên vách đá",
+   "file": "review/20261212_0815_photo_yoga_woman_cliff.jpg",
+   "cat": "photo",
+   "chapter": "역동적인 운동",
+   "made": "2026-12-12 08:15",
+   "tool": "chatgpt",
+   "prompt": "fit woman in yoga dancer pose on a cliff above the sea at golden hour, rim-lit silhouette"
   }
  ]
 }
