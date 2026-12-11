@@ -64,19 +64,30 @@ object Prefs {
     fun setKinds(ctx: Context, v: Set<String>) = sp(ctx).edit().putStringSet("kinds", v).apply()
 
     /** 문구 목록 (GitHub의 phrases.json). 지금 시간·요일·계절(tags)에 맞는 것만 */
-    fun setPhrasesJson(ctx: Context, json: String) = sp(ctx).edit().putString("phrases_json", json).apply()
+    /** 받은 문구 파일이 멀쩡할 때만 저장. 깨져 있으면 무시하고 마지막 정상본을 계속 씀 */
+    fun setPhrasesJson(ctx: Context, json: String): Boolean {
+        val ok = try {
+            val o = org.json.JSONObject(json)
+            listOf("gratitude", "comfort", "growth", "quotes").count { (o.optJSONArray(it)?.length() ?: 0) > 0 } >= 2
+        } catch (e: Exception) {
+            false
+        }
+        if (ok) sp(ctx).edit().putString("phrases_json", json).apply()
+        return ok
+    }
     fun phrases(ctx: Context, kind: String, lang: String, tags: Set<String>): List<String> {
         val json = sp(ctx).getString("phrases_json", null) ?: return emptyList()
         return try {
             val arr = org.json.JSONObject(json).optJSONArray(kind) ?: return emptyList()
             (0 until arr.length()).mapNotNull { i ->
-                val o = arr.getJSONObject(i)
+                val o = arr.optJSONObject(i) ?: return@mapNotNull null   // 한 줄이 이상해도 나머지는 살림
                 val t = o.optString(lang)
                 val w = o.optString("when")
                 val src = o.optString("src_" + lang)
                 when {
                     t.isBlank() -> null
                     w.isNotBlank() && w !in tags -> null
+                    src.isNotBlank() && !o.optBoolean("checked", false) -> null   // 원문 확인 전 명언은 안 띄움
                     src.isBlank() -> t
                     else -> t + "\n— " + src
                 }
