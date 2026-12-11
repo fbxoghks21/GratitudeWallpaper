@@ -58,6 +58,27 @@ object Prefs {
     fun removeSaved(ctx: Context, id: String) =
         sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) - id).apply()
 
+    /** 명언 (GitHub의 quotes.json) — "문구\n— 출처" 형태로 돌려줘요 */
+    fun setQuotesJson(ctx: Context, json: String) = sp(ctx).edit().putString("quotes_json", json).apply()
+    fun quotes(ctx: Context, lang: String): List<String> {
+        val json = sp(ctx).getString("quotes_json", null) ?: return emptyList()
+        return try {
+            val arr = org.json.JSONObject(json).getJSONArray("quotes")
+            (0 until arr.length()).mapNotNull { i ->
+                val o = arr.getJSONObject(i)
+                val t = o.optString(lang)
+                val src = o.optString("src_" + lang)
+                when {
+                    t.isBlank() -> null
+                    src.isBlank() -> t
+                    else -> t + "\n— " + src
+                }
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
     /** 보관함 배경을 랜덤으로 바꿔 보기 */
     fun randomMode(ctx: Context): Boolean = sp(ctx).getBoolean("random_bg", false)
     fun setRandomMode(ctx: Context, on: Boolean) = sp(ctx).edit().putBoolean("random_bg", on).apply()
@@ -132,6 +153,10 @@ object Phrases {
 
     fun random(ctx: Context, previous: String? = null): String {
         val lang = Prefs.lang(ctx)
+        val quotes = Prefs.quotes(ctx, lang)
+        if (quotes.isNotEmpty() && Math.random() < 0.3) {   // 10번 중 3번 정도는 명언
+            return quotes.filter { it != previous }.ifEmpty { quotes }.random()
+        }
         val base = (if (lang == "vi") vi else ko)[period()].orEmpty()
         val pool = base + Prefs.custom(ctx) + Prefs.winners(ctx, lang)
         val choices = pool.filter { it != previous }.ifEmpty { pool }
