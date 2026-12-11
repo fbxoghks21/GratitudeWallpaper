@@ -7,7 +7,7 @@ import sys
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else "wallpapers/phrases.json"
 KINDS = ["gratitude", "comfort", "growth", "quotes"]
-NAMES = {"gratitude": "감사", "comfort": "위로", "growth": "자기계발", "quotes": "명언"}
+NAMES = {"gratitude": "감사인사", "comfort": "위로", "growth": "격려", "quotes": "명언"}
 WHEN = {"morning", "day", "night", "mon", "fri", "weekend", "spring", "summer", "autumn", "winter"}
 KEYS = {"ko", "vi", "when", "src_ko", "src_vi", "ref", "checked"}
 MAX_KO, MAX_VI = 30, 70
