@@ -103,7 +103,9 @@ class GalleryActivity : Activity() {
             setPadding(dp(3), dp(3), dp(3), dp(3))
             clipToOutline = true
             setOnClickListener {
+                // 고르면 첫 화면으로 돌아가 '적용하기' 창을 띄움
                 Prefs.setBgId(this@GalleryActivity, b.id)
+                setResult(RESULT_OK, android.content.Intent().putExtra(MainActivity.EXTRA_APPLY, true))
                 finish()
             }
         }, LinearLayout.LayoutParams(MATCH_PARENT, dp(210)))
