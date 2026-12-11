@@ -237,29 +237,13 @@ class MainActivity : Activity() {
         header.addView(langButton("Việt", "vi"))
         col.addView(header)
 
-        // 미리보기
+        // 큰 미리보기는 없앰: 배경은 사진을 눌렀을 때 뜨는 창에서 크게 봐요
         val bg = Backgrounds.byId(Prefs.bgId(this))
-        val preview = ImageView(this).apply {
-            setImageBitmap(Renderer.bitmap(bg, 540, 1170, phrase))
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            background = rounded(Color.BLACK, dp(28).toFloat())
-            setPadding(dp(6), dp(6), dp(6), dp(6))
-            clipToOutline = true
-            setOnClickListener {
-                phrase = Phrases.random(this@MainActivity, phrase)
-                setImageBitmap(Renderer.bitmap(bg, 540, 1170, phrase))
-            }
-        }
-        col.addView(preview, LinearLayout.LayoutParams(dp(220), dp(476)).apply {
-            gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(20)
-        })
-        col.addView(label(s("tapPreview"), 12f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 8))
-        col.addView(button(s("applyThis"), GOLD) { showApplyDialog() }, full(top = 10))
 
         // 문구 종류 선택
         val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
         listOf("gratitude", "quotes", "growth", "comfort").forEach { k -> modes.addView(kindChip(k)) }
-        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 10))
+        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 20))
 
         // ① 배경 고르기
         col.addView(section(s("pick")))
