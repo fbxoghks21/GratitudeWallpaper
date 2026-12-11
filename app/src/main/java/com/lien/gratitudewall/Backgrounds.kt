@@ -14,6 +14,7 @@ class Bg(
     val id: String,
     private val ko: String,
     private val vi: String,
+    val cat: String = "simple",     // photo / art / anime / live / simple
     val draw: (Canvas, Float, Float) -> Unit
 ) {
     fun name(lang: String) = if (lang == "vi") vi else ko
