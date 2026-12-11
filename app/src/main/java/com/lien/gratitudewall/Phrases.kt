@@ -42,6 +42,15 @@ object Prefs {
         sp(ctx).getStringSet("marked_$kind", emptySet()) ?: emptySet()
     fun mark(ctx: Context, kind: String, id: String) =
         sp(ctx).edit().putStringSet("marked_$kind", marked(ctx, kind) + id).apply()
+
+    /** 광고를 보고 보관함에 담은 배경 */
+    fun saved(ctx: Context): Set<String> = sp(ctx).getStringSet("saved_bgs", emptySet()) ?: emptySet()
+    fun addSaved(ctx: Context, id: String) =
+        sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) + id).apply()
+
+    /** 보관함 배경을 랜덤으로 바꿔 보기 */
+    fun randomMode(ctx: Context): Boolean = sp(ctx).getBoolean("random_bg", false)
+    fun setRandomMode(ctx: Context, on: Boolean) = sp(ctx).edit().putBoolean("random_bg", on).apply()
 }
 
 /** 감사 문구. 시간대(아침/낮/밤)에 맞는 문구 + 내가 추가한 문구 중에서 랜덤 */
