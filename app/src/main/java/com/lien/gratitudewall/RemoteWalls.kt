@@ -24,7 +24,7 @@ object RemoteWalls {
 
     private const val BASE = "https://raw.githubusercontent.com/fbxoghks21/GratitudeWallpaper/main/wallpapers/"
 
-    data class Info(val id: String, val ko: String, val vi: String, val file: String)
+    data class Info(val id: String, val ko: String, val vi: String, val file: String, val cat: String)
 
     @Volatile private var infos: List<Info> = emptyList()
     private var appCtx: Context? = null
@@ -35,7 +35,7 @@ object RemoteWalls {
 
     /** 사진 배경들 (Bg 형태) */
     val bgs: List<Bg>
-        get() = infos.map { info -> Bg("r_" + info.id, info.ko, info.vi) { c, w, h -> draw(info, c, w, h) } }
+        get() = infos.map { info -> Bg("r_" + info.id, info.ko, info.vi, info.cat) { c, w, h -> draw(info, c, w, h) } }
 
     fun init(ctx: Context) {
         if (appCtx != null) return
@@ -50,7 +50,7 @@ object RemoteWalls {
         val arr = JSONObject(json ?: "").getJSONArray("walls")
         (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
-            Info(o.getString("id"), o.getString("ko"), o.optString("vi", o.getString("ko")), o.getString("file"))
+            Info(o.getString("id"), o.getString("ko"), o.optString("vi", o.getString("ko")), o.getString("file"), o.optString("cat", "photo"))
         }
     } catch (e: Exception) {
         emptyList()
