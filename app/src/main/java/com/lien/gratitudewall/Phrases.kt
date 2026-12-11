@@ -29,6 +29,11 @@ object Prefs {
     fun setCustom(ctx: Context, list: List<String>) =
         sp(ctx).edit().putString("custom", list.joinToString("\n")).apply()
 
+    /** 공감 게시판에 이미 공유한 나만의 감사 */
+    fun sharedMine(ctx: Context): Set<String> = sp(ctx).getStringSet("shared_mine", emptySet()) ?: emptySet()
+    fun addSharedMine(ctx: Context, v: String) =
+        sp(ctx).edit().putStringSet("shared_mine", sharedMine(ctx) + v).apply()
+
     /** 공감 게시판에서 뽑힌 '이번 주의 감사' (언어별, 최근 30개) */
     fun winners(ctx: Context, lang: String): List<String> =
         (sp(ctx).getString("winners_$lang", "") ?: "").split("\n").filter { it.isNotBlank() }
