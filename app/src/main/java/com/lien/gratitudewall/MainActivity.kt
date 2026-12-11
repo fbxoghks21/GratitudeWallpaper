@@ -80,7 +80,9 @@ class MainActivity : Activity() {
             "inBox" to "✓ 내 보관함에 있는 배경이에요",
             "random" to "보관함 배경 랜덤으로 보기",
             "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
-            "randomNeed" to "보관함에 배경을 2개 이상 담으면 켤 수 있어요 (지금 %d개)"
+            "randomNeed" to "보관함에 배경을 2개 이상 담으면 켤 수 있어요 (지금 %d개)",
+            "box" to "🗂 내 보관함 열기 (%d/%d)",
+            "full" to "보관함이 가득 찼어요 (10장). 하나를 지우고 담아 주세요"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -115,7 +117,9 @@ class MainActivity : Activity() {
             "inBox" to "✓ Hình nền này có trong bộ sưu tập",
             "random" to "Đổi ngẫu nhiên hình trong bộ sưu tập",
             "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
-            "randomNeed" to "Lưu từ 2 hình trở lên để bật (hiện có %d)"
+            "randomNeed" to "Lưu từ 2 hình trở lên để bật (hiện có %d)",
+            "box" to "🗂 Mở bộ sưu tập (%d/%d)",
+            "full" to "Bộ sưu tập đã đầy (10 hình). Hãy xóa bớt một hình rồi lưu."
         )
     )
 
@@ -138,7 +142,11 @@ class MainActivity : Activity() {
         RemoteWalls.sync(this) { build() }
         lang = Prefs.lang(this)
         phrase = Phrases.random(this)
-        build()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        build()   // 보관함·게시판에서 돌아왔을 때 새로 그리기
     }
 
     // ---------------- 화면 ----------------
@@ -191,10 +199,15 @@ class MainActivity : Activity() {
             col.addView(label(s("inBox"), 13f, ACCENT, bold = true), full(top = 10))
         } else {
             col.addView(button(s("collect"), GOLD) {
-                withRewardedAd {
-                    Prefs.addSaved(this, bg.id)
-                    toast(s("collected"))
-                    build()
+                if (saved.size >= Prefs.MAX_SAVED) {
+                    toast(s("full"))
+                    startActivity(Intent(this, CollectionActivity::class.java))
+                } else {
+                    withRewardedAd {
+                        Prefs.addSaved(this, bg.id)
+                        toast(s("collected"))
+                        build()
+                    }
                 }
             }, full(top = 10))
         }
@@ -208,6 +221,9 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, on -> Prefs.setRandomMode(this@MainActivity, on) }
         }, full(top = 14))
         col.addView(label((if (canRandom) s("randomSub") else s("randomNeed")).format(saved.size), 12f, MUTED), full(top = 2))
+        col.addView(button(s("box").format(saved.size, Prefs.MAX_SAVED), ACCENT) {
+            startActivity(Intent(this, CollectionActivity::class.java))
+        }, full(top = 12))
 
         // ② 나만의 감사
         col.addView(section(s("mine")))
