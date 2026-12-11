@@ -29,8 +29,11 @@ object Community {
         val likes: Long,
         val reports: Long,
         val uid: String,
-        val createdAt: Date?
+        val createdAt: Date?,
+        val comments: Long = 0
     )
+
+    data class Comment(val id: String, val text: String, val uid: String)
 
     fun init(ctx: Context) {
         if (FirebaseApp.getApps(ctx).isEmpty()) {
@@ -127,7 +130,7 @@ object Community {
                     if (d.getBoolean("hidden") == true) return@mapNotNull null
                     val reports = d.getLong("reports") ?: 0L
                     if (reports >= HIDE_AT_REPORTS) return@mapNotNull null
-                    Post(d.id, text, d.getLong("likes") ?: 0L, reports, d.getString("uid") ?: "", d.getTimestamp("createdAt")?.toDate())
+                    Post(d.id, text, d.getLong("likes") ?: 0L, reports, d.getString("uid") ?: "", d.getTimestamp("createdAt")?.toDate(), d.getLong("comments") ?: 0L)
                 }.sortedWith(compareByDescending<Post> { it.likes }.thenByDescending { it.createdAt?.time ?: Long.MAX_VALUE })
                 done(posts)
             }
@@ -144,6 +147,58 @@ object Community {
             }
                 .addOnSuccessListener { done(true) }
                 .addOnFailureListener { done(false) }
+        }
+    }
+
+    // ---------- 댓글 ----------
+
+    fun comments(ctx: Context, postId: String, done: (List<Comment>?) -> Unit) {
+        init(ctx)
+        db().collection("posts").document(postId).collection("comments")
+            .orderBy("createdAt")
+            .limit(200)
+            .get()
+            .addOnSuccessListener { snap ->
+                done(snap.documents.mapNotNull { d ->
+                    val t = d.getString("text") ?: return@mapNotNull null
+                    Comment(d.id, t, d.getString("uid") ?: "")
+                })
+            }
+            .addOnFailureListener { done(null) }
+    }
+
+    fun addComment(ctx: Context, postId: String, text: String, done: (Boolean) -> Unit) {
+        ensureUser(ctx) { uid ->
+            if (uid == null) { done(false); return@ensureUser }
+            val post = db().collection("posts").document(postId)
+            val ref = post.collection("comments").document()
+            db().runBatch { b ->
+                b.set(ref, hashMapOf<String, Any>("text" to text.trim(), "uid" to uid, "createdAt" to FieldValue.serverTimestamp()))
+                b.update(post, "comments", FieldValue.increment(1))
+            }
+                .addOnSuccessListener { done(true) }
+                .addOnFailureListener { done(false) }
+        }
+    }
+
+    fun deleteComment(ctx: Context, postId: String, commentId: String, done: () -> Unit) {
+        val post = db().collection("posts").document(postId)
+        db().runBatch { b ->
+            b.delete(post.collection("comments").document(commentId))
+            b.update(post, "comments", FieldValue.increment(-1))
+        }.addOnCompleteListener { done() }
+    }
+
+    /** 내 공감글에 새로 달린 댓글 수 (마지막으로 본 뒤로) */
+    fun countNewComments(ctx: Context, done: (Int) -> Unit) {
+        ensureUser(ctx) { uid ->
+            if (uid == null) return@ensureUser
+            db().collection("posts").whereEqualTo("uid", uid).limit(100).get()
+                .addOnSuccessListener { snap ->
+                    done(snap.documents.sumOf { d ->
+                        ((d.getLong("comments") ?: 0L).toInt() - Prefs.seenComments(ctx, d.id)).coerceAtLeast(0)
+                    })
+                }
         }
     }
 
