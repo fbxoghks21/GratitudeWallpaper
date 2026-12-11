@@ -14,6 +14,18 @@ android {
         versionCode = 3
         versionName = "0.3"
     }
+    signingConfigs {
+        getByName("debug") {
+            // 항상 같은 키로 서명 → 새 버전을 덮어서 설치(업데이트)할 수 있어요
+            val ks = file("debug.keystore")
+            if (ks.exists()) {
+                storeFile = ks
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
     buildTypes {
         release { isMinifyEnabled = false }
     }
