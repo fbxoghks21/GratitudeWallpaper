@@ -134,6 +134,8 @@ class MainActivity : Activity() {
         loadAd()
         Community.init(this)
         Community.refreshWinners(this)
+        RemoteWalls.init(this)
+        RemoteWalls.sync(this) { build() }
         lang = Prefs.lang(this)
         phrase = Phrases.random(this)
         build()
