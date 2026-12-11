@@ -30,6 +30,10 @@
             android:name=".CollectionActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".CommentActivity"
+            android:exported="false" />
+
         <service
             android:name=".GratitudeWallpaperService"
             android:exported="true"
