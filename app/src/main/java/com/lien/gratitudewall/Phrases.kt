@@ -45,9 +45,9 @@ object Prefs {
 
     /** 광고를 보고 보관함에 담은 배경 */
     fun saved(ctx: Context): Set<String> = sp(ctx).getStringSet("saved_bgs", emptySet()) ?: emptySet()
-    const val MAX_SAVED = 10
+    const val MAX_SAVED = 15
 
-    /** 보관함에 담기 (이미 10장이면 false) */
+    /** 보관함에 담기 (이미 가득 찼으면 false) */
     fun addSaved(ctx: Context, id: String): Boolean {
         val cur = saved(ctx)
         if (cur.contains(id)) return true
