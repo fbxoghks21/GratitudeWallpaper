@@ -64,6 +64,30 @@
    "ref": "eye style: 유리구슬형 from 네오아카데미 쇼츠 https://youtube.com/shorts/HmeusLavwXY",
    "prompt": "cute smiling succulent character in pastel pot on sunny windowsill, glass-marble eyes",
    "published": "2026-12-12"
+  },
+  {
+   "no": 6,
+   "id": "photo_runner_woman_sunrise",
+   "ko": "해 뜨는 바닷길 러너",
+   "vi": "Chạy bộ lúc bình minh",
+   "file": "review/20261212_0805_photo_runner_woman_sunrise.jpg",
+   "cat": "photo",
+   "chapter": "역동적인 운동",
+   "made": "2026-12-12 08:05",
+   "tool": "chatgpt",
+   "prompt": "fit woman runner mid-stride on seaside path at sunrise, rim-lit silhouette, athletic sportswear"
+  },
+  {
+   "no": 7,
+   "id": "photo_jump_man_sunset",
+   "ko": "노을 능선 점프",
+   "vi": "Bật nhảy trên đỉnh núi",
+   "file": "review/20261212_0805_photo_jump_man_sunset.jpg",
+   "cat": "photo",
+   "chapter": "역동적인 운동",
+   "made": "2026-12-12 08:05",
+   "tool": "chatgpt",
+   "prompt": "fit man mid-air jump on mountain ridge at sunset, rim-lit silhouette, athletic wear"
   }
  ]
 }
