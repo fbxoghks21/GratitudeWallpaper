@@ -15,7 +15,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 
-/** 내 보관함: 담아 둔 배경 보기 · 지금 배경으로 지정 · 지우기 (최대 10장) */
+/** 내 보관함: 담아 둔 배경 보기 · 지금 배경으로 지정 · 지우기 (최대 15장) */
 class CollectionActivity : Activity() {
 
     companion object {
