@@ -84,6 +84,8 @@ class MainActivity : Activity() {
             "box" to "🗂 내 보관함 열기 (%d/%d)",
             "full" to "보관함이 가득 찼어요 (%d장). 하나를 지우고 담아 주세요",
             "cat_all" to "전체",
+            "cat_best" to "⭐ BEST",
+            "cat_animal" to "🐾 동물",
             "cat_photo" to "📷 사진",
             "cat_art" to "🎨 그림",
             "cat_anime" to "✨ 애니",
@@ -140,6 +142,8 @@ class MainActivity : Activity() {
             "box" to "🗂 Mở bộ sưu tập (%d/%d)",
             "full" to "Bộ sưu tập đã đầy (%d hình). Hãy xóa bớt một hình rồi lưu.",
             "cat_all" to "Tất cả",
+            "cat_best" to "⭐ BEST",
+            "cat_animal" to "🐾 Động vật",
             "cat_photo" to "📷 Ảnh",
             "cat_art" to "🎨 Tranh",
             "cat_anime" to "✨ Hoạt hình",
@@ -167,7 +171,7 @@ class MainActivity : Activity() {
     private var adLoading = false
     private var cat = "all"
     private var newComments = 0
-    private val cats = listOf("all", "photo", "art", "anime", "live", "simple")
+    private val cats = listOf("best", "photo", "art", "anime", "animal", "simple")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -415,15 +419,15 @@ class MainActivity : Activity() {
 
     /** 카테고리 카드: 아이콘 + 이름 + 장수. 누르면 3장씩 펼쳐 보는 화면으로 */
     private fun catTile(key: String, current: Bg): View {
-        val items = Backgrounds.all.filter { key == "all" || it.cat == key }
+        val items = Backgrounds.inCat(key)
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(4), 0, dp(4), 0)
         }
         // 사진 대신 아이콘: 비슷한 사진이 여러 장 겹쳐 보이지 않게
-        val icons = mapOf("all" to "🖼️", "photo" to "📷", "art" to "🎨", "anime" to "✨", "live" to "🌊", "simple" to "🌿")
-        val tints = mapOf("all" to "#E6E1D6", "photo" to "#DCE8F2", "art" to "#F6E3CF", "anime" to "#EFE0F3", "live" to "#D7EEEA", "simple" to "#E2EEDB")
+        val icons = mapOf("best" to "⭐", "photo" to "📷", "art" to "🎨", "anime" to "🎬", "animal" to "🐾", "simple" to "🌿")
+        val tints = mapOf("best" to "#FBEFC8", "photo" to "#DCE8F2", "art" to "#F6E3CF", "anime" to "#EFE0F3", "animal" to "#D7EEEA", "simple" to "#E2EEDB")
         val icon = TextView(this).apply {
             text = icons[key] ?: "🖼️"
             textSize = 34f
@@ -432,7 +436,7 @@ class MainActivity : Activity() {
             alpha = if (items.isNotEmpty()) 1f else 0.45f
         }
         box.addView(icon, LinearLayout.LayoutParams(MATCH_PARENT, dp(84)))
-        val name = if (key == "all") s("cat_all") else s("cat_" + key).substringAfter(" ")
+        val name = s("cat_" + key).substringAfter(" ")
         box.addView(label(name, 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1 }, full(top = 6))
         box.addView(label(if (items.isEmpty()) s("tileSoon") else s("tileCount").format(items.size), 12f, MUTED).apply { gravity = Gravity.CENTER })
         if (items.isNotEmpty()) box.setOnClickListener {
