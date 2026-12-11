@@ -82,7 +82,14 @@ class MainActivity : Activity() {
             "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
             "randomNeed" to "보관함에 배경을 2개 이상 담으면 켤 수 있어요 (지금 %d개)",
             "box" to "🗂 내 보관함 열기 (%d/%d)",
-            "full" to "보관함이 가득 찼어요 (10장). 하나를 지우고 담아 주세요"
+            "full" to "보관함이 가득 찼어요 (10장). 하나를 지우고 담아 주세요",
+            "cat_all" to "전체",
+            "cat_photo" to "📷 사진",
+            "cat_art" to "🎨 그림",
+            "cat_anime" to "✨ 애니",
+            "cat_live" to "🌊 라이브",
+            "cat_simple" to "🌿 심플",
+            "soon" to "이 카테고리는 곧 새 배경이 올라와요"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -119,7 +126,14 @@ class MainActivity : Activity() {
             "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
             "randomNeed" to "Lưu từ 2 hình trở lên để bật (hiện có %d)",
             "box" to "🗂 Mở bộ sưu tập (%d/%d)",
-            "full" to "Bộ sưu tập đã đầy (10 hình). Hãy xóa bớt một hình rồi lưu."
+            "full" to "Bộ sưu tập đã đầy (10 hình). Hãy xóa bớt một hình rồi lưu.",
+            "cat_all" to "Tất cả",
+            "cat_photo" to "📷 Ảnh",
+            "cat_art" to "🎨 Tranh",
+            "cat_anime" to "✨ Hoạt hình",
+            "cat_live" to "🌊 Động",
+            "cat_simple" to "🌿 Đơn giản",
+            "soon" to "Sắp có hình nền mới trong mục này"
         )
     )
 
@@ -127,6 +141,8 @@ class MainActivity : Activity() {
     private var phrase = ""
     private var rewardedAd: RewardedAd? = null
     private var adLoading = false
+    private var cat = "all"
+    private val cats = listOf("all", "photo", "art", "anime", "live", "simple")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -190,8 +206,16 @@ class MainActivity : Activity() {
         // ① 배경 고르기
         col.addView(section(s("pick")))
         val strip = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        Backgrounds.all.forEach { b -> strip.addView(thumb(b, b.id == bg.id)) }
-        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(strip) })
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        cats.forEach { key -> chips.addView(catChip(key)) }
+        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) }, full(bottom = 10))
+        val shown = Backgrounds.all.filter { cat == "all" || it.cat == cat }
+        if (shown.isEmpty()) {
+            col.addView(label(s("soon"), 13f, MUTED), full(top = 8, bottom = 8))
+        } else {
+            shown.forEach { b -> strip.addView(thumb(b, b.id == bg.id)) }
+            col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(strip) })
+        }
 
         // 보관함 담기 + 랜덤 모드
         val saved = Prefs.saved(this)
@@ -273,9 +297,9 @@ class MainActivity : Activity() {
 
         // ③ 적용
         col.addView(section(s("apply")))
-        col.addView(button(s("live"), GOLD) { withRewardedAd { applyLiveWallpaper() } }, full())
+        col.addView(button(s("live"), GOLD) { withRewardedAd("live") { applyLiveWallpaper() } }, full())
         col.addView(label(s("liveSub"), 12f, MUTED), full(top = 4))
-        col.addView(button(s("photo"), ACCENT) { withRewardedAd { savePhoto() } }, full(top = 14))
+        col.addView(button(s("photo"), ACCENT) { withRewardedAd("photo") { savePhoto() } }, full(top = 14))
         col.addView(label(s("note"), 12f, MUTED), full(top = 16))
 
         setContentView(root)
@@ -323,6 +347,20 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun catChip(key: String) = TextView(this).apply {
+        text = s("cat_" + key)
+        textSize = 13f
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(12), dp(7), dp(12), dp(7))
+        val on = key == cat
+        setTextColor(if (on) Color.WHITE else MUTED)
+        background = rounded(if (on) INK else Color.TRANSPARENT, dp(20).toFloat())
+        setOnClickListener {
+            cat = key
+            build()
+        }
+    }
+
     private fun thumb(b: Bg, selected: Boolean): View {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -365,7 +403,7 @@ class MainActivity : Activity() {
     }
 
     /** 광고를 끝까지 보면 reward()를 실행해요. */
-    private fun withRewardedAd(reward: () -> Unit) {
+    private fun withRewardedAd(kind: String = "collect", reward: () -> Unit) {
         val ad = rewardedAd
         if (ad == null) {
             // 테스트 버전: 광고가 없으면 그냥 진행. 출시 버전에서는 "잠시 후 다시 시도"로 바꾸세요.
@@ -379,7 +417,10 @@ class MainActivity : Activity() {
             override fun onAdDismissedFullScreenContent() {
                 rewardedAd = null
                 loadAd()
-                if (earned) reward()
+                if (earned) {
+                    Community.logView(this@MainActivity, Prefs.bgId(this@MainActivity), kind)
+                    reward()
+                }
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
