@@ -1,8 +1,8 @@
 {
   "walls": [
-    { "id": "jeju_sunrise",   "ko": "제주 해안 일출", "vi": "Bình minh biển Jeju", "file": "jeju_sunrise.jpg" },
-    { "id": "jeju_haenyeo",   "ko": "제주 해녀",      "vi": "Haenyeo Jeju",        "file": "jeju_haenyeo.jpg" },
-    { "id": "jeju_seongsan",  "ko": "성산일출봉",     "vi": "Đỉnh Seongsan",       "file": "jeju_seongsan.jpg" },
-    { "id": "jeju_hallabong", "ko": "제주 한라봉",    "vi": "Hallabong Jeju",      "file": "jeju_hallabong.jpg" }
+    {"id": "jeju_sunrise", "ko": "제주 해안 일출", "vi": "Bình minh biển Jeju", "file": "jeju_sunrise.jpg", "cat": "photo"},
+    {"id": "jeju_haenyeo", "ko": "제주 해녀", "vi": "Haenyeo Jeju", "file": "jeju_haenyeo.jpg", "cat": "photo"},
+    {"id": "jeju_seongsan", "ko": "성산일출봉", "vi": "Đỉnh Seongsan", "file": "jeju_seongsan.jpg", "cat": "photo"},
+    {"id": "jeju_hallabong", "ko": "제주 한라봉", "vi": "Hallabong Jeju", "file": "jeju_hallabong.jpg", "cat": "photo"}
   ]
 }
