@@ -1,20 +1,20 @@
 {
   "walls": [
-    {"id": "jeju_sunrise", "ko": "제주 해안 일출", "vi": "Bình minh biển Jeju", "file": "jeju_sunrise.jpg", "cat": "photo"},
-    {"id": "jeju_haenyeo", "ko": "제주 해녀", "vi": "Haenyeo Jeju", "file": "jeju_haenyeo.jpg", "cat": "photo"},
-    {"id": "jeju_seongsan", "ko": "성산일출봉", "vi": "Đỉnh Seongsan", "file": "jeju_seongsan.jpg", "cat": "photo"},
+    {"id": "jeju_sunrise", "ko": "제주 해안 일출", "vi": "Bình minh biển Jeju", "file": "jeju_sunrise.jpg", "cat": "photo", "best": true},
+    {"id": "jeju_haenyeo", "ko": "제주 해녀", "vi": "Haenyeo Jeju", "file": "jeju_haenyeo.jpg", "cat": "photo", "best": true},
+    {"id": "jeju_seongsan", "ko": "성산일출봉", "vi": "Đỉnh Seongsan", "file": "jeju_seongsan.jpg", "cat": "photo", "best": true},
     {"id": "jeju_hallabong", "ko": "제주 한라봉", "vi": "Hallabong Jeju", "file": "jeju_hallabong.jpg", "cat": "photo"},
-    {"id": "paint_camellia", "ko": "동백꽃 유화", "vi": "Hoa trà sơn dầu", "file": "paint_camellia.jpg", "cat": "art"},
+    {"id": "paint_camellia", "ko": "동백꽃 유화", "vi": "Hoa trà sơn dầu", "file": "paint_camellia.jpg", "cat": "art", "best": true},
     {"id": "paint_canola", "ko": "유채꽃 언덕", "vi": "Đồi hoa cải vàng", "file": "paint_canola.jpg", "cat": "art"},
     {"id": "paint_basalt_waves", "ko": "현무암 파도", "vi": "Sóng và đá bazan", "file": "paint_basalt_waves.jpg", "cat": "art"},
-    {"id": "paint_oreum_sunset", "ko": "오름 노을", "vi": "Hoàng hôn trên đồi Oreum", "file": "paint_oreum_sunset.jpg", "cat": "art"},
-    {"id": "paint_palm_sunset", "ko": "야자수 노을", "vi": "Hoàng hôn hàng dừa", "file": "paint_palm_sunset.jpg", "cat": "art"},
-    {"id": "paint_jejuma", "ko": "제주마", "vi": "Ngựa Jeju", "file": "paint_jejuma.jpg", "cat": "art"},
-    {"id": "paint_dolphins", "ko": "남방큰돌고래", "vi": "Cá heo Jeju", "file": "paint_dolphins.jpg", "cat": "art"},
-    {"id": "paint_roe_deer", "ko": "한라산 노루", "vi": "Hoẵng núi Hallasan", "file": "paint_roe_deer.jpg", "cat": "art"},
-    {"id": "paint_black_pig", "ko": "제주 흑돼지", "vi": "Heo đen Jeju", "file": "paint_black_pig.jpg", "cat": "art"},
-    {"id": "paint_fairy_pitta", "ko": "팔색조", "vi": "Chim đuôi cụt tám màu", "file": "paint_fairy_pitta.jpg", "cat": "art"},
-    {"id": "paint_black_cattle", "ko": "제주 흑우", "vi": "Bò đen Jeju", "file": "paint_black_cattle.jpg", "cat": "art"},
-    {"id": "paint_haenyeo", "ko": "물질하는 해녀", "vi": "Haenyeo lặn biển", "file": "paint_haenyeo.jpg", "cat": "art"}
+    {"id": "paint_oreum_sunset", "ko": "오름 노을", "vi": "Hoàng hôn trên đồi Oreum", "file": "paint_oreum_sunset.jpg", "cat": "art", "best": true},
+    {"id": "paint_palm_sunset", "ko": "야자수 노을", "vi": "Hoàng hôn hàng dừa", "file": "paint_palm_sunset.jpg", "cat": "art", "best": true},
+    {"id": "paint_jejuma", "ko": "제주마", "vi": "Ngựa Jeju", "file": "paint_jejuma.jpg", "cat": "animal", "best": true},
+    {"id": "paint_dolphins", "ko": "남방큰돌고래", "vi": "Cá heo Jeju", "file": "paint_dolphins.jpg", "cat": "animal", "best": true},
+    {"id": "paint_roe_deer", "ko": "한라산 노루", "vi": "Hoẵng núi Hallasan", "file": "paint_roe_deer.jpg", "cat": "animal"},
+    {"id": "paint_black_pig", "ko": "제주 흑돼지", "vi": "Heo đen Jeju", "file": "paint_black_pig.jpg", "cat": "animal"},
+    {"id": "paint_fairy_pitta", "ko": "팔색조", "vi": "Chim đuôi cụt tám màu", "file": "paint_fairy_pitta.jpg", "cat": "animal"},
+    {"id": "paint_black_cattle", "ko": "제주 흑우", "vi": "Bò đen Jeju", "file": "paint_black_cattle.jpg", "cat": "animal"},
+    {"id": "paint_haenyeo", "ko": "물질하는 해녀", "vi": "Haenyeo lặn biển", "file": "paint_haenyeo.jpg", "cat": "art", "best": true}
   ]
 }
