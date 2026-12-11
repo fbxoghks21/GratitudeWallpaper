@@ -97,7 +97,8 @@ class MainActivity : Activity() {
             "kind_comfort" to "🤗 위로",
             "kind_quotes" to "📜 명언",
             "kind_growth" to "🌱 자기계발",
-            "kindNeed" to "하나 이상은 골라 주세요"
+            "kindNeed" to "하나 이상은 골라 주세요",
+            "newC" to "  🔔 새 댓글 %d"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -149,7 +150,8 @@ class MainActivity : Activity() {
             "kind_comfort" to "🤗 An ủi",
             "kind_quotes" to "📜 Danh ngôn",
             "kind_growth" to "🌱 Phát triển",
-            "kindNeed" to "Hãy chọn ít nhất một mục"
+            "kindNeed" to "Hãy chọn ít nhất một mục",
+            "newC" to "  🔔 %d bình luận mới"
         )
     )
 
@@ -158,6 +160,7 @@ class MainActivity : Activity() {
     private var rewardedAd: RewardedAd? = null
     private var adLoading = false
     private var cat = "all"
+    private var newComments = 0
     private val cats = listOf("all", "photo", "art", "anime", "live", "simple")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
@@ -179,6 +182,12 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         build()   // 보관함·게시판에서 돌아왔을 때 새로 그리기
+        Community.countNewComments(this) { n ->
+            if (n != newComments) {
+                newComments = n
+                build()
+            }
+        }
     }
 
     // ---------------- 화면 ----------------
@@ -311,7 +320,7 @@ class MainActivity : Activity() {
         }
 
         // 공감 게시판
-        col.addView(button(s("board"), INK) {
+        col.addView(button(s("board") + (if (newComments > 0) s("newC").format(newComments) else ""), INK) {
             startActivity(Intent(this, BoardActivity::class.java))
         }, full(top = 16))
         col.addView(label(s("boardSub"), 12f, MUTED), full(top = 4))
