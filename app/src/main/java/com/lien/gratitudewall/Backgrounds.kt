@@ -155,4 +155,13 @@ object Backgrounds {
     )
 
     fun byId(id: String?): Bg = all.firstOrNull { it.id == id } ?: all[0]
+
+    /** 랜덤 모드면 보관함에서 하나(직전 것 제외), 아니면 지정한 배경 */
+    fun forWallpaper(ctx: android.content.Context, previous: String?): Bg {
+        val saved = Prefs.saved(ctx).filter { id -> all.any { it.id == id } }
+        if (Prefs.randomMode(ctx) && saved.size >= 2) {
+            return byId(saved.filter { it != previous }.random())
+        }
+        return byId(Prefs.bgId(ctx))
+    }
 }
