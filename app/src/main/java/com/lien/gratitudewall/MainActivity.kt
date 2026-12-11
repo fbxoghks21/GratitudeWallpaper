@@ -240,10 +240,6 @@ class MainActivity : Activity() {
         // 큰 미리보기는 없앰: 배경은 사진을 눌렀을 때 뜨는 창에서 크게 봐요
         val bg = Backgrounds.byId(Prefs.bgId(this))
 
-        // 문구 종류 선택
-        val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
-        listOf("gratitude", "quotes", "growth", "comfort").forEach { k -> modes.addView(kindChip(k)) }
-        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 20))
 
         // ① 배경 고르기
         col.addView(section(s("pick")))
@@ -272,6 +268,11 @@ class MainActivity : Activity() {
         }, full(top = 14))
         col.addView(label((if (canRandom) s("randomSub") else s("randomNeed")).format(saved.size), 12f, MUTED), full(top = 2))
         col.addView(button(s("box").format(saved.size, Prefs.MAX_SAVED), ACCENT) { openCollection() }, full(top = 12))
+
+        // 문구 종류 선택
+        val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
+        listOf("gratitude", "quotes", "growth", "comfort").forEach { k -> modes.addView(kindChip(k)) }
+        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 24))
 
         // ② 나만의 감사
         col.addView(section(s("mine")))
