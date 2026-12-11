@@ -72,7 +72,9 @@ class MainActivity : Activity() {
             "adFail" to "광고를 불러오지 못해 바로 진행해요 (테스트 버전)",
             "note" to "※ 테스트 버전: 구글 테스트 광고가 나와요.",
             "share" to "공감 게시판에도 올리기",
-            "shared" to "공감 게시판에 올렸어요",
+            "shared" to "공감 게시판에 올렸어요. 다른 분들이 공감을 눌러 줄 거예요",
+            "shareBtn" to "📤 공유",
+            "sharedMark" to "✓ 공유됨",
             "shareFail" to "공감 게시판에 올리지 못했어요 (인터넷 확인)",
             "board" to "💬 공감 게시판",
             "boardSub" to "매주 공감 1~3위 감사글이 모두의 배경화면 문구로 올라가요",
@@ -133,7 +135,9 @@ class MainActivity : Activity() {
             "adFail" to "Không tải được quảng cáo, tiếp tục luôn (bản thử)",
             "note" to "※ Bản thử: hiển thị quảng cáo thử nghiệm của Google.",
             "share" to "Đăng lên bảng đồng cảm",
-            "shared" to "Đã đăng lên bảng đồng cảm",
+            "shared" to "Đã đăng lên bảng đồng cảm. Mọi người có thể bày tỏ đồng cảm",
+            "shareBtn" to "📤 Chia sẻ",
+            "sharedMark" to "✓ Đã chia sẻ",
             "shareFail" to "Không đăng được (kiểm tra Internet)",
             "board" to "💬 Bảng đồng cảm",
             "boardSub" to "Mỗi tuần, 3 lời biết ơn nhiều tim nhất sẽ lên hình nền của mọi người",
@@ -259,38 +263,40 @@ class MainActivity : Activity() {
         val addRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val input = EditText(this).apply { hint = s("hint"); textSize = 14f; setSingleLine(true) }
         addRow.addView(input, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        val share = CheckBox(this).apply { text = s("share"); textSize = 13f; setTextColor(MUTED) }
         addRow.addView(button(s("add"), ACCENT) {
             val v = input.text.toString().trim()
             if (v.isNotEmpty()) {
-                if (share.isChecked) {
-                    val p = Community.problem(v)
-                    if (p != null) {
-                        toast(s("p_$p"))
-                        return@button
-                    }
-                    Community.add(this, lang, v) { ok -> toast(s(if (ok) "shared" else "shareFail")) }
-                }
                 Prefs.setCustom(this, listOf(v) + Prefs.custom(this))
                 phrase = v
                 build()
             }
         })
         col.addView(addRow)
-        col.addView(share)
         val mine = Prefs.custom(this)
         if (mine.isNotEmpty()) {
             col.addView(label(s("delHint"), 12f, MUTED), full(top = 6))
+            val sharedSet = Prefs.sharedMine(this)
             mine.forEach { p ->
-                col.addView(label("🙏 $p", 15f, ACCENT).apply {
-                    setPadding(0, dp(8), 0, dp(8))
+                // 나만의 감사 한 줄 + 오른쪽 공유 버튼 (누르면 공감 게시판에 올라가요)
+                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                row.addView(label("🙏 $p", 15f, ACCENT).apply {
+                    setPadding(0, dp(8), dp(8), dp(8))
                     setOnLongClickListener {
                         Prefs.setCustom(this@MainActivity, Prefs.custom(this@MainActivity) - p)
                         toast(s("deleted"))
                         build()
                         true
                     }
+                }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                val done = sharedSet.contains(p)
+                row.addView(label(if (done) s("sharedMark") else s("shareBtn"), 13f, if (done) MUTED else Color.WHITE, bold = true).apply {
+                    setPadding(dp(12), dp(7), dp(12), dp(7))
+                    if (!done) {
+                        background = rounded(GOLD, dp(16).toFloat())
+                        setOnClickListener { shareMine(p) }
+                    }
                 })
+                col.addView(row)
             }
         }
 
@@ -496,6 +502,24 @@ class MainActivity : Activity() {
     // ---------------- 적용 ----------------
 
     private fun openCollection() = startActivityForResult(Intent(this, CollectionActivity::class.java), REQ_PICK)
+
+    /** 나만의 감사를 공감 게시판에 올리기: 다른 사람들이 보고 공감·댓글을 달 수 있어요 */
+    private fun shareMine(p: String) {
+        val problem = Community.problem(p)
+        if (problem != null) {
+            toast(s("p_$problem"))
+            return
+        }
+        Community.add(this, lang, p) { ok ->
+            if (ok) {
+                Prefs.addSharedMine(this, p)
+                toast(s("shared"))
+                build()
+            } else {
+                toast(s("shareFail"))
+            }
+        }
+    }
 
     /** 광고 보고 보관함에 담기 (가득 차면 보관함 열기) */
     private fun collect(bg: Bg) {
