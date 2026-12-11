@@ -96,10 +96,10 @@ class MainActivity : Activity() {
             "mode_gratitude" to "🙏 감사 문구",
             "mode_quotes" to "📜 명언",
             "mode_mix" to "🔀 섞어서",
-            "kind_gratitude" to "🙏 감사",
+            "kind_gratitude" to "🙏 감사인사",
             "kind_comfort" to "🤗 위로",
             "kind_quotes" to "📜 명언",
-            "kind_growth" to "🌱 자기계발",
+            "kind_growth" to "💪 격려",
             "kindNeed" to "하나 이상은 골라 주세요",
             "newC" to "  🔔 새 댓글 %d"
         ),
@@ -155,7 +155,7 @@ class MainActivity : Activity() {
             "kind_gratitude" to "🙏 Biết ơn",
             "kind_comfort" to "🤗 An ủi",
             "kind_quotes" to "📜 Danh ngôn",
-            "kind_growth" to "🌱 Phát triển",
+            "kind_growth" to "💪 Động viên",
             "kindNeed" to "Hãy chọn ít nhất một mục",
             "newC" to "  🔔 %d bình luận mới"
         )
@@ -236,7 +236,7 @@ class MainActivity : Activity() {
 
         // 문구 종류 선택
         val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
-        listOf("gratitude", "comfort", "quotes", "growth").forEach { k -> modes.addView(kindChip(k)) }
+        listOf("gratitude", "quotes", "growth", "comfort").forEach { k -> modes.addView(kindChip(k)) }
         col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 10))
 
         // ① 배경 고르기
