@@ -92,7 +92,12 @@ class MainActivity : Activity() {
             "soon" to "이 카테고리는 곧 새 배경이 올라와요",
             "mode_gratitude" to "🙏 감사 문구",
             "mode_quotes" to "📜 명언",
-            "mode_mix" to "🔀 섞어서"
+            "mode_mix" to "🔀 섞어서",
+            "kind_gratitude" to "🙏 감사",
+            "kind_comfort" to "🤗 위로",
+            "kind_quotes" to "📜 명언",
+            "kind_growth" to "🌱 자기계발",
+            "kindNeed" to "하나 이상은 골라 주세요"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -139,7 +144,12 @@ class MainActivity : Activity() {
             "soon" to "Sắp có hình nền mới trong mục này",
             "mode_gratitude" to "🙏 Lời biết ơn",
             "mode_quotes" to "📜 Danh ngôn",
-            "mode_mix" to "🔀 Kết hợp"
+            "mode_mix" to "🔀 Kết hợp",
+            "kind_gratitude" to "🙏 Biết ơn",
+            "kind_comfort" to "🤗 An ủi",
+            "kind_quotes" to "📜 Danh ngôn",
+            "kind_growth" to "🌱 Phát triển",
+            "kindNeed" to "Hãy chọn ít nhất một mục"
         )
     )
 
@@ -211,8 +221,8 @@ class MainActivity : Activity() {
 
         // 문구 종류 선택
         val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
-        listOf("gratitude", "quotes", "mix").forEach { m -> modes.addView(modeChip(m)) }
-        col.addView(modes, full(top = 10))
+        listOf("gratitude", "comfort", "quotes", "growth").forEach { k -> modes.addView(kindChip(k)) }
+        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 10))
 
         // ① 배경 고르기
         col.addView(section(s("pick")))
@@ -358,16 +368,22 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun modeChip(mode: String) = TextView(this).apply {
-        text = s("mode_" + mode)
+    private fun kindChip(kind: String) = TextView(this).apply {
+        text = s("kind_" + kind)
         textSize = 13f
         typeface = Typeface.DEFAULT_BOLD
         setPadding(dp(12), dp(7), dp(12), dp(7))
-        val on = mode == Prefs.phraseMode(this@MainActivity)
+        val on = Prefs.kinds(this@MainActivity).contains(kind)
         setTextColor(if (on) Color.WHITE else MUTED)
         background = rounded(if (on) ACCENT else Color.TRANSPARENT, dp(20).toFloat())
         setOnClickListener {
-            Prefs.setPhraseMode(this@MainActivity, mode)
+            val cur = Prefs.kinds(this@MainActivity)
+            val next = if (cur.contains(kind)) cur - kind else cur + kind
+            if (next.isEmpty()) {
+                toast(s("kindNeed"))
+                return@setOnClickListener
+            }
+            Prefs.setKinds(this@MainActivity, next)
             phrase = Phrases.random(this@MainActivity, phrase)
             build()
         }
