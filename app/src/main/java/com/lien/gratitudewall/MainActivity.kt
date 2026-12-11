@@ -22,6 +22,7 @@ import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.gms.ads.AdError
@@ -73,7 +74,13 @@ class MainActivity : Activity() {
             "p_empty" to "내용을 입력해 주세요",
             "p_long" to "80자까지 쓸 수 있어요",
             "p_bad" to "다른 사람이 불편할 수 있는 표현이 있어요",
-            "p_private" to "전화번호·링크 같은 개인정보는 올릴 수 없어요"
+            "p_private" to "전화번호·링크 같은 개인정보는 올릴 수 없어요",
+            "collect" to "▶ 광고 보고 이 배경 보관함에 담기",
+            "collected" to "보관함에 담았어요 ✓",
+            "inBox" to "✓ 내 보관함에 있는 배경이에요",
+            "random" to "보관함 배경 랜덤으로 보기",
+            "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
+            "randomNeed" to "보관함에 배경을 2개 이상 담으면 켤 수 있어요 (지금 %d개)"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -102,7 +109,13 @@ class MainActivity : Activity() {
             "p_empty" to "Vui lòng nhập nội dung",
             "p_long" to "Tối đa 80 ký tự",
             "p_bad" to "Có từ ngữ có thể làm người khác khó chịu",
-            "p_private" to "Không được đăng số điện thoại, đường link"
+            "p_private" to "Không được đăng số điện thoại, đường link",
+            "collect" to "▶ Xem quảng cáo & lưu hình nền này",
+            "collected" to "Đã lưu vào bộ sưu tập ✓",
+            "inBox" to "✓ Hình nền này có trong bộ sưu tập",
+            "random" to "Đổi ngẫu nhiên hình trong bộ sưu tập",
+            "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
+            "randomNeed" to "Lưu từ 2 hình trở lên để bật (hiện có %d)"
         )
     )
 
@@ -169,6 +182,30 @@ class MainActivity : Activity() {
         val strip = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         Backgrounds.all.forEach { b -> strip.addView(thumb(b, b.id == bg.id)) }
         col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(strip) })
+
+        // 보관함 담기 + 랜덤 모드
+        val saved = Prefs.saved(this)
+        if (saved.contains(bg.id)) {
+            col.addView(label(s("inBox"), 13f, ACCENT, bold = true), full(top = 10))
+        } else {
+            col.addView(button(s("collect"), GOLD) {
+                withRewardedAd {
+                    Prefs.addSaved(this, bg.id)
+                    toast(s("collected"))
+                    build()
+                }
+            }, full(top = 10))
+        }
+        val canRandom = saved.size >= 2
+        col.addView(Switch(this).apply {
+            text = s("random")
+            textSize = 15f
+            setTextColor(INK)
+            isEnabled = canRandom
+            isChecked = canRandom && Prefs.randomMode(this@MainActivity)
+            setOnCheckedChangeListener { _, on -> Prefs.setRandomMode(this@MainActivity, on) }
+        }, full(top = 14))
+        col.addView(label((if (canRandom) s("randomSub") else s("randomNeed")).format(saved.size), 12f, MUTED), full(top = 2))
 
         // ② 나만의 감사
         col.addView(section(s("mine")))
@@ -286,7 +323,8 @@ class MainActivity : Activity() {
             }
         }
         box.addView(img, LinearLayout.LayoutParams(dp(92), dp(199)))
-        box.addView(label(b.name(lang), 12f, if (selected) ACCENT else MUTED).apply { gravity = Gravity.CENTER })
+        val mark = if (Prefs.saved(this).contains(b.id)) "✓ " else "🔒 "
+        box.addView(label(mark + b.name(lang), 12f, if (selected) ACCENT else MUTED).apply { gravity = Gravity.CENTER })
         return box
     }
 
@@ -338,6 +376,7 @@ class MainActivity : Activity() {
     // ---------------- 적용 ----------------
 
     private fun applyLiveWallpaper() {
+        Prefs.addSaved(this, Prefs.bgId(this))
         val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
             putExtra(
                 WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
