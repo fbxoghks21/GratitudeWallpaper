@@ -13,6 +13,8 @@
     {"id": "paint_dolphins", "ko": "남방큰돌고래", "vi": "Cá heo Jeju", "file": "paint_dolphins.jpg", "cat": "art"},
     {"id": "paint_roe_deer", "ko": "한라산 노루", "vi": "Hoẵng núi Hallasan", "file": "paint_roe_deer.jpg", "cat": "art"},
     {"id": "paint_black_pig", "ko": "제주 흑돼지", "vi": "Heo đen Jeju", "file": "paint_black_pig.jpg", "cat": "art"},
-    {"id": "paint_fairy_pitta", "ko": "팔색조", "vi": "Chim đuôi cụt tám màu", "file": "paint_fairy_pitta.jpg", "cat": "art"}
+    {"id": "paint_fairy_pitta", "ko": "팔색조", "vi": "Chim đuôi cụt tám màu", "file": "paint_fairy_pitta.jpg", "cat": "art"},
+    {"id": "paint_black_cattle", "ko": "제주 흑우", "vi": "Bò đen Jeju", "file": "paint_black_cattle.jpg", "cat": "art"},
+    {"id": "paint_haenyeo", "ko": "물질하는 해녀", "vi": "Haenyeo lặn biển", "file": "paint_haenyeo.jpg", "cat": "art"}
   ]
 }
