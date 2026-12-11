@@ -147,6 +147,21 @@ object Community {
         }
     }
 
+    /** 어떤 배경 때문에 광고를 봤는지 기록 (나중에 배경별 기부금·기부왕 계산용) */
+    fun logView(ctx: Context, bgId: String, kind: String) {
+        ensureUser(ctx) { uid ->
+            if (uid == null) return@ensureUser
+            val data = hashMapOf<String, Any>(
+                "bg" to bgId,
+                "kind" to kind,
+                "uid" to uid,
+                "lang" to Prefs.lang(ctx),
+                "at" to FieldValue.serverTimestamp()
+            )
+            db().collection("views").add(data)
+        }
+    }
+
     fun like(ctx: Context, postId: String, done: (Boolean) -> Unit) = bump(ctx, postId, "likes", "likes", done)
     fun report(ctx: Context, postId: String, done: (Boolean) -> Unit) = bump(ctx, postId, "reports", "reports", done)
 
