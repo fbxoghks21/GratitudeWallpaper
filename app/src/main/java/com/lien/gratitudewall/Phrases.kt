@@ -45,8 +45,18 @@ object Prefs {
 
     /** 광고를 보고 보관함에 담은 배경 */
     fun saved(ctx: Context): Set<String> = sp(ctx).getStringSet("saved_bgs", emptySet()) ?: emptySet()
-    fun addSaved(ctx: Context, id: String) =
-        sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) + id).apply()
+    const val MAX_SAVED = 10
+
+    /** 보관함에 담기 (이미 10장이면 false) */
+    fun addSaved(ctx: Context, id: String): Boolean {
+        val cur = saved(ctx)
+        if (cur.contains(id)) return true
+        if (cur.size >= MAX_SAVED) return false
+        sp(ctx).edit().putStringSet("saved_bgs", cur + id).apply()
+        return true
+    }
+    fun removeSaved(ctx: Context, id: String) =
+        sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) - id).apply()
 
     /** 보관함 배경을 랜덤으로 바꿔 보기 */
     fun randomMode(ctx: Context): Boolean = sp(ctx).getBoolean("random_bg", false)
