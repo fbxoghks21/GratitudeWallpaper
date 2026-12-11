@@ -108,6 +108,7 @@ class MainActivity : Activity() {
             "kind_quotes" to "📜 명언",
             "kind_growth" to "💪 격려",
             "kindNeed" to "하나 이상은 골라 주세요",
+            "joinSoon" to "가입은 곧 준비돼요. 지금은 이 폰에 저장돼요",
             "newC" to "  🔔 새 댓글 %d"
         ),
         "vi" to mapOf(
@@ -168,6 +169,7 @@ class MainActivity : Activity() {
             "kind_quotes" to "📜 Danh ngôn",
             "kind_growth" to "💪 Động viên",
             "kindNeed" to "Hãy chọn ít nhất một mục",
+            "joinSoon" to "Đăng ký sắp có. Hiện dữ liệu được lưu trên máy này",
             "newC" to "  🔔 %d bình luận mới"
         )
     )
@@ -204,6 +206,8 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        lang = Prefs.lang(this)                       // 설정에서 언어·문구 종류를 바꿨을 수 있어요
+        phrase = Phrases.random(this, phrase)
         build()   // 보관함·게시판에서 돌아왔을 때 새로 그리기
         if (pendingApply) {
             pendingApply = false
@@ -227,14 +231,14 @@ class MainActivity : Activity() {
         }
         root.addView(col)
 
-        // 제목 + 언어
+        // 제목 + 가입·설정 (문구 종류, 보관함, 언어는 설정 안으로)
         val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val titleBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         titleBox.addView(label(s("title"), 24f, ACCENT, bold = true))
         titleBox.addView(label(s("tag"), 13f, MUTED))
         header.addView(titleBox, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        header.addView(langButton("한국어", "ko"))
-        header.addView(langButton("Việt", "vi"))
+        header.addView(iconButton("👤") { toast(s("joinSoon")) })
+        header.addView(iconButton("⚙️") { startActivityForResult(Intent(this, SettingsActivity::class.java), REQ_PICK) })
         col.addView(header)
 
         // 큰 미리보기는 없앰: 배경은 사진을 눌렀을 때 뜨는 창에서 크게 봐요
@@ -249,30 +253,6 @@ class MainActivity : Activity() {
             rowKeys.forEach { key -> row.addView(catTile(key, bg), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }
             col.addView(row, full(top = 8))
         }
-
-        // 보관함 담기 + 랜덤 모드
-        val saved = Prefs.saved(this)
-        if (saved.contains(bg.id)) {
-            col.addView(label(s("inBox"), 13f, ACCENT, bold = true), full(top = 10))
-        } else {
-            col.addView(button(s("collect"), ACCENT) { collect(bg) }, full(top = 10))
-        }
-        val canRandom = saved.size >= 2
-        col.addView(Switch(this).apply {
-            text = s("random")
-            textSize = 15f
-            setTextColor(INK)
-            isEnabled = canRandom
-            isChecked = canRandom && Prefs.randomMode(this@MainActivity)
-            setOnCheckedChangeListener { _, on -> Prefs.setRandomMode(this@MainActivity, on) }
-        }, full(top = 14))
-        col.addView(label((if (canRandom) s("randomSub") else s("randomNeed")).format(saved.size), 12f, MUTED), full(top = 2))
-        col.addView(button(s("box").format(saved.size, Prefs.MAX_SAVED), ACCENT) { openCollection() }, full(top = 12))
-
-        // 문구 종류 선택
-        val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
-        listOf("gratitude", "quotes", "growth", "comfort").forEach { k -> modes.addView(kindChip(k)) }
-        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(modes) }, full(top = 24))
 
         // ② 나만의 감사
         col.addView(section(s("mine")))
@@ -349,6 +329,15 @@ class MainActivity : Activity() {
         setTextColor(Color.WHITE)
         background = rounded(color, dp(14).toFloat())
         setPadding(dp(16), dp(14), dp(16), dp(14))
+        setOnClickListener { onClick() }
+    }
+
+    /** 오른쪽 위 작은 아이콘 버튼 (가입, 설정) */
+    private fun iconButton(icon: String, onClick: () -> Unit) = TextView(this).apply {
+        text = icon
+        textSize = 22f
+        gravity = Gravity.CENTER
+        setPadding(dp(10), dp(6), dp(10), dp(6))
         setOnClickListener { onClick() }
     }
 
