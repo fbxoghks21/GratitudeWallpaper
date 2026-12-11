@@ -58,6 +58,10 @@ object Prefs {
     fun removeSaved(ctx: Context, id: String) =
         sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) - id).apply()
 
+    /** 문구 종류: gratitude(감사 문구) / quotes(명언) / mix(섞어서) */
+    fun phraseMode(ctx: Context): String = sp(ctx).getString("phrase_mode", "mix") ?: "mix"
+    fun setPhraseMode(ctx: Context, v: String) = sp(ctx).edit().putString("phrase_mode", v).apply()
+
     /** 명언 (GitHub의 quotes.json) — "문구\n— 출처" 형태로 돌려줘요 */
     fun setQuotesJson(ctx: Context, json: String) = sp(ctx).edit().putString("quotes_json", json).apply()
     fun quotes(ctx: Context, lang: String): List<String> {
@@ -154,7 +158,9 @@ object Phrases {
     fun random(ctx: Context, previous: String? = null): String {
         val lang = Prefs.lang(ctx)
         val quotes = Prefs.quotes(ctx, lang)
-        if (quotes.isNotEmpty() && Math.random() < 0.3) {   // 10번 중 3번 정도는 명언
+        val mode = Prefs.phraseMode(ctx)
+        val useQuote = quotes.isNotEmpty() && (mode == "quotes" || (mode == "mix" && Math.random() < 0.3))
+        if (useQuote) {   // 명언 모드는 항상, 섞어서는 10번 중 3번 정도
             return quotes.filter { it != previous }.ifEmpty { quotes }.random()
         }
         val base = (if (lang == "vi") vi else ko)[period()].orEmpty()
