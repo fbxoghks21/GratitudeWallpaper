@@ -17,6 +17,7 @@ class GratitudeWallpaperService : WallpaperService() {
     inner class GratitudeEngine : Engine() {
         private val handler = Handler(Looper.getMainLooper())
         private var phrase: String = ""
+        private var bgId: String? = null
         private val intervalMs = 30L * 60L * 1000L
 
         private val tick = object : Runnable {
@@ -29,6 +30,7 @@ class GratitudeWallpaperService : WallpaperService() {
 
         private fun nextPhrase() {
             phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
+            bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
@@ -62,7 +64,7 @@ class GratitudeWallpaperService : WallpaperService() {
             try {
                 val w = canvas.width.toFloat()
                 val h = canvas.height.toFloat()
-                val bg = Backgrounds.byId(Prefs.bgId(this@GratitudeWallpaperService))
+                val bg = Backgrounds.byId(bgId ?: Prefs.bgId(this@GratitudeWallpaperService))
                 bg.draw(canvas, w, h)
                 Renderer.drawPhrase(canvas, w, h, phrase)
             } finally {
