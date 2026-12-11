@@ -86,6 +86,10 @@ object Prefs {
         }
     }
 
+    /** 공감글별로 마지막에 본 댓글 수 (새 댓글 표시용) */
+    fun seenComments(ctx: Context, postId: String): Int = sp(ctx).getInt("seen_c_$postId", 0)
+    fun setSeenComments(ctx: Context, postId: String, n: Int) = sp(ctx).edit().putInt("seen_c_$postId", n).apply()
+
     /** 보관함 배경을 랜덤으로 바꿔 보기 */
     fun randomMode(ctx: Context): Boolean = sp(ctx).getBoolean("random_bg", false)
     fun setRandomMode(ctx: Context, on: Boolean) = sp(ctx).edit().putBoolean("random_bg", on).apply()
