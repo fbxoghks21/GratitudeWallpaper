@@ -14,7 +14,8 @@ class Bg(
     val id: String,
     private val ko: String,
     private val vi: String,
-    val cat: String = "simple",     // photo / art / anime / live / simple
+    val cat: String = "simple",     // photo / art / anime / animal / simple
+    val best: Boolean = false,      // BEST 탭에 보일지
     val draw: (Canvas, Float, Float) -> Unit
 ) {
     fun name(lang: String) = if (lang == "vi") vi else ko
@@ -80,8 +81,16 @@ object Backgrounds {
     }
 
     /** 사진 배경(제주 시리즈 등) + 코드로 그린 기본 배경 */
+    /** 서버 배경만 보여 줌. 기본 그라데이션은 인터넷이 안 될 때만 대신 씀 */
     val all: List<Bg>
-        get() = RemoteWalls.bgs + builtIn
+        get() = RemoteWalls.bgs.ifEmpty { builtIn }
+
+    /** 카테고리별 배경 (best = 추천 표시된 것) */
+    fun inCat(key: String): List<Bg> = when (key) {
+        "all" -> all
+        "best" -> all.filter { it.best }
+        else -> all.filter { it.cat == key }
+    }
 
     private val builtIn: List<Bg> = listOf(
         Bg("sunset", "제주 노을", "Hoàng hôn Jeju") { c, w, h ->
