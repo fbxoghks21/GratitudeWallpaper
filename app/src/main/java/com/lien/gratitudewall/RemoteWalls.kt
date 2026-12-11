@@ -75,6 +75,11 @@ object RemoteWalls {
         Thread {
             var changed = false
             try {
+                Prefs.setQuotesJson(app, String(download(BASE + "quotes.json"), Charsets.UTF_8))
+            } catch (e: Exception) {
+                // 명언은 다음에 다시
+            }
+            try {
                 val json = String(download(BASE + "index.json"), Charsets.UTF_8)
                 val list = parse(json)
                 if (list.isNotEmpty()) {
