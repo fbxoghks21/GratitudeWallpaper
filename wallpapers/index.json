@@ -3,6 +3,11 @@
     {"id": "jeju_sunrise", "ko": "제주 해안 일출", "vi": "Bình minh biển Jeju", "file": "jeju_sunrise.jpg", "cat": "photo"},
     {"id": "jeju_haenyeo", "ko": "제주 해녀", "vi": "Haenyeo Jeju", "file": "jeju_haenyeo.jpg", "cat": "photo"},
     {"id": "jeju_seongsan", "ko": "성산일출봉", "vi": "Đỉnh Seongsan", "file": "jeju_seongsan.jpg", "cat": "photo"},
-    {"id": "jeju_hallabong", "ko": "제주 한라봉", "vi": "Hallabong Jeju", "file": "jeju_hallabong.jpg", "cat": "photo"}
+    {"id": "jeju_hallabong", "ko": "제주 한라봉", "vi": "Hallabong Jeju", "file": "jeju_hallabong.jpg", "cat": "photo"},
+    {"id": "paint_camellia", "ko": "동백꽃 유화", "vi": "Hoa trà sơn dầu", "file": "paint_camellia.jpg", "cat": "art"},
+    {"id": "paint_canola", "ko": "유채꽃 언덕", "vi": "Đồi hoa cải vàng", "file": "paint_canola.jpg", "cat": "art"},
+    {"id": "paint_basalt_waves", "ko": "현무암 파도", "vi": "Sóng và đá bazan", "file": "paint_basalt_waves.jpg", "cat": "art"},
+    {"id": "paint_oreum_sunset", "ko": "오름 노을", "vi": "Hoàng hôn trên đồi Oreum", "file": "paint_oreum_sunset.jpg", "cat": "art"},
+    {"id": "paint_palm_sunset", "ko": "야자수 노을", "vi": "Hoàng hôn hàng dừa", "file": "paint_palm_sunset.jpg", "cat": "art"}
   ]
 }
