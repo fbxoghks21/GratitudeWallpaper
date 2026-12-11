@@ -82,7 +82,7 @@ class MainActivity : Activity() {
             "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
             "randomNeed" to "보관함에 배경을 2개 이상 담으면 켤 수 있어요 (지금 %d개)",
             "box" to "🗂 내 보관함 열기 (%d/%d)",
-            "full" to "보관함이 가득 찼어요 (10장). 하나를 지우고 담아 주세요",
+            "full" to "보관함이 가득 찼어요 (%d장). 하나를 지우고 담아 주세요",
             "cat_all" to "전체",
             "cat_photo" to "📷 사진",
             "cat_art" to "🎨 그림",
@@ -135,7 +135,7 @@ class MainActivity : Activity() {
             "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
             "randomNeed" to "Lưu từ 2 hình trở lên để bật (hiện có %d)",
             "box" to "🗂 Mở bộ sưu tập (%d/%d)",
-            "full" to "Bộ sưu tập đã đầy (10 hình). Hãy xóa bớt một hình rồi lưu.",
+            "full" to "Bộ sưu tập đã đầy (%d hình). Hãy xóa bớt một hình rồi lưu.",
             "cat_all" to "Tất cả",
             "cat_photo" to "📷 Ảnh",
             "cat_art" to "🎨 Tranh",
@@ -254,7 +254,7 @@ class MainActivity : Activity() {
         } else {
             col.addView(button(s("collect"), GOLD) {
                 if (saved.size >= Prefs.MAX_SAVED) {
-                    toast(s("full"))
+                    toast(s("full").format(Prefs.MAX_SAVED))
                     startActivity(Intent(this, CollectionActivity::class.java))
                 } else {
                     withRewardedAd {
