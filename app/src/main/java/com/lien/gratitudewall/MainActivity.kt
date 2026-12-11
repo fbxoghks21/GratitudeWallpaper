@@ -1,6 +1,7 @@
 package com.lien.gratitudewall
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.ContentValues
@@ -36,6 +37,8 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 class MainActivity : Activity() {
 
     companion object {
+        const val REQ_PICK = 7
+        const val EXTRA_APPLY = "apply"
         // 구글 공식 '테스트용' 보상형 광고 ID. 출시 전에 내 애드몹 광고 단위 ID로 바꾸세요.
         private const val REWARDED_AD_UNIT = "ca-app-pub-3940256099942544/5224354917"
 
@@ -58,7 +61,9 @@ class MainActivity : Activity() {
             "delHint" to "길게 누르면 삭제돼요",
             "deleted" to "삭제했어요",
             "apply" to "③ 적용하기",
-            "live" to "▶ 광고 보고 라이브 배경화면 적용",
+            "live" to "▶ 광고 보고 배경화면 적용하기",
+            "applyThis" to "📲 이 배경 적용하기",
+            "close" to "닫기",
             "liveSub" to "화면을 켤 때마다 감사 문구가 바뀌어요",
             "photo" to "▶ 광고 보고 사진으로 저장",
             "liveGuide" to "‘배경화면 설정’을 누르고 잠금화면 / 홈 화면을 고르세요",
@@ -116,7 +121,9 @@ class MainActivity : Activity() {
             "delHint" to "Nhấn giữ để xóa",
             "deleted" to "Đã xóa",
             "apply" to "③ Áp dụng",
-            "live" to "▶ Xem quảng cáo & đặt hình nền động",
+            "live" to "▶ Xem quảng cáo & áp dụng hình nền",
+            "applyThis" to "📲 Áp dụng hình nền này",
+            "close" to "Đóng",
             "liveSub" to "Mỗi lần mở màn hình, câu biết ơn sẽ thay đổi",
             "photo" to "▶ Xem quảng cáo & lưu thành ảnh",
             "liveGuide" to "Bấm ‘Đặt hình nền’ rồi chọn màn hình khóa / màn hình chính",
@@ -171,6 +178,7 @@ class MainActivity : Activity() {
     private var adLoading = false
     private var cat = "all"
     private var newComments = 0
+    private var pendingApply = false
     private val cats = listOf("best", "photo", "art", "anime", "animal", "simple")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
@@ -189,9 +197,18 @@ class MainActivity : Activity() {
         phrase = Phrases.random(this)
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_PICK && resultCode == RESULT_OK && data?.getBooleanExtra(EXTRA_APPLY, false) == true) pendingApply = true
+    }
+
     override fun onResume() {
         super.onResume()
         build()   // 보관함·게시판에서 돌아왔을 때 새로 그리기
+        if (pendingApply) {
+            pendingApply = false
+            showApplyDialog()
+        }
         Community.countNewComments(this) { n ->
             if (n != newComments) {
                 newComments = n
@@ -237,6 +254,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(20)
         })
         col.addView(label(s("tapPreview"), 12f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 8))
+        col.addView(button(s("applyThis"), GOLD) { showApplyDialog() }, full(top = 10))
 
         // 문구 종류 선택
         val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
@@ -257,18 +275,7 @@ class MainActivity : Activity() {
         if (saved.contains(bg.id)) {
             col.addView(label(s("inBox"), 13f, ACCENT, bold = true), full(top = 10))
         } else {
-            col.addView(button(s("collect"), GOLD) {
-                if (saved.size >= Prefs.MAX_SAVED) {
-                    toast(s("full").format(Prefs.MAX_SAVED))
-                    startActivity(Intent(this, CollectionActivity::class.java))
-                } else {
-                    withRewardedAd {
-                        Prefs.addSaved(this, bg.id)
-                        toast(s("collected"))
-                        build()
-                    }
-                }
-            }, full(top = 10))
+            col.addView(button(s("collect"), ACCENT) { collect(bg) }, full(top = 10))
         }
         val canRandom = saved.size >= 2
         col.addView(Switch(this).apply {
@@ -280,9 +287,7 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, on -> Prefs.setRandomMode(this@MainActivity, on) }
         }, full(top = 14))
         col.addView(label((if (canRandom) s("randomSub") else s("randomNeed")).format(saved.size), 12f, MUTED), full(top = 2))
-        col.addView(button(s("box").format(saved.size, Prefs.MAX_SAVED), ACCENT) {
-            startActivity(Intent(this, CollectionActivity::class.java))
-        }, full(top = 12))
+        col.addView(button(s("box").format(saved.size, Prefs.MAX_SAVED), ACCENT) { openCollection() }, full(top = 12))
 
         // ② 나만의 감사
         col.addView(section(s("mine")))
@@ -330,11 +335,7 @@ class MainActivity : Activity() {
         }, full(top = 16))
         col.addView(label(s("boardSub"), 12f, MUTED), full(top = 4))
 
-        // ③ 적용
-        col.addView(section(s("apply")))
-        col.addView(button(s("live"), GOLD) { withRewardedAd("live") { applyLiveWallpaper() } }, full())
-        col.addView(label(s("liveSub"), 12f, MUTED), full(top = 4))
-        col.addView(button(s("photo"), ACCENT) { withRewardedAd("photo") { savePhoto() } }, full(top = 14))
+        // 적용하기는 배경 사진을 누르면 뜨는 창에서 (사진 저장 버튼은 없앰)
         col.addView(label(s("note"), 12f, MUTED), full(top = 16))
 
         setContentView(root)
@@ -440,9 +441,9 @@ class MainActivity : Activity() {
         box.addView(label(name, 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1 }, full(top = 6))
         box.addView(label(if (items.isEmpty()) s("tileSoon") else s("tileCount").format(items.size), 12f, MUTED).apply { gravity = Gravity.CENTER })
         if (items.isNotEmpty()) box.setOnClickListener {
-            startActivity(Intent(this, GalleryActivity::class.java)
+            startActivityForResult(Intent(this, GalleryActivity::class.java)
                 .putExtra(GalleryActivity.EXTRA_CAT, key)
-                .putExtra(GalleryActivity.EXTRA_TITLE, s("cat_" + key)))
+                .putExtra(GalleryActivity.EXTRA_TITLE, s("cat_" + key)), REQ_PICK)
         }
         return box
     }
@@ -519,6 +520,45 @@ class MainActivity : Activity() {
     }
 
     // ---------------- 적용 ----------------
+
+    private fun openCollection() = startActivityForResult(Intent(this, CollectionActivity::class.java), REQ_PICK)
+
+    /** 광고 보고 보관함에 담기 (가득 차면 보관함 열기) */
+    private fun collect(bg: Bg) {
+        if (Prefs.saved(this).size >= Prefs.MAX_SAVED) {
+            toast(s("full").format(Prefs.MAX_SAVED))
+            openCollection()
+            return
+        }
+        withRewardedAd {
+            Prefs.addSaved(this, bg.id)
+            toast(s("collected"))
+            build()
+        }
+    }
+
+    /** 배경 사진을 누르면 뜨는 창: 사진 + 광고 보고 적용하기 버튼만 */
+    private fun showApplyDialog() {
+        val bg = Backgrounds.byId(Prefs.bgId(this))
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(20), dp(20), dp(20), dp(12))
+        }
+        box.addView(ImageView(this).apply {
+            setImageBitmap(Renderer.bitmap(bg, 400, 866, phrase))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            background = rounded(Color.BLACK, dp(20).toFloat())
+            setPadding(dp(4), dp(4), dp(4), dp(4))
+            clipToOutline = true
+        }, LinearLayout.LayoutParams(dp(180), dp(390)))
+        val dialog = AlertDialog.Builder(this).setView(box).create()   // 바깥을 누르면 닫혀요
+        box.addView(button(s("live"), GOLD) {
+            dialog.dismiss()
+            withRewardedAd("live") { applyLiveWallpaper() }
+        }, full(top = 14))
+        dialog.show()
+    }
 
     private fun applyLiveWallpaper() {
         Prefs.addSaved(this, Prefs.bgId(this))
