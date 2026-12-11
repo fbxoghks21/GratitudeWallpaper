@@ -15,6 +15,11 @@
     {"id": "paint_black_pig", "ko": "제주 흑돼지", "vi": "Heo đen Jeju", "file": "paint_black_pig.jpg", "cat": "animal"},
     {"id": "paint_fairy_pitta", "ko": "팔색조", "vi": "Chim đuôi cụt tám màu", "file": "paint_fairy_pitta.jpg", "cat": "animal"},
     {"id": "paint_black_cattle", "ko": "제주 흑우", "vi": "Bò đen Jeju", "file": "paint_black_cattle.jpg", "cat": "animal"},
-    {"id": "paint_haenyeo", "ko": "물질하는 해녀", "vi": "Haenyeo lặn biển", "file": "paint_haenyeo.jpg", "cat": "art", "best": true}
+    {"id": "paint_haenyeo", "ko": "물질하는 해녀", "vi": "Haenyeo lặn biển", "file": "paint_haenyeo.jpg", "cat": "art", "best": true},
+    {"id": "anime_snow_girl", "ko": "눈 오는 저녁 소녀", "vi": "Cô gái trong tuyết", "file": "anime_snow_girl.jpg", "cat": "anime"},
+    {"id": "anime_baby_bunny", "ko": "토끼옷 아기", "vi": "Em bé áo thỏ", "file": "anime_baby_bunny.jpg", "cat": "anime"},
+    {"id": "animal_puppy_scarf", "ko": "목도리 강아지", "vi": "Cún con quàng khăn", "file": "animal_puppy_scarf.jpg", "cat": "animal"},
+    {"id": "animal_kitten_teacup", "ko": "찻잔 아기 고양이", "vi": "Mèo con trong tách trà", "file": "animal_kitten_teacup.jpg", "cat": "animal"},
+    {"id": "anime_plant_succulent", "ko": "반려 다육이", "vi": "Cây sen đá dễ thương", "file": "anime_plant_succulent.jpg", "cat": "anime"}
   ]
 }
