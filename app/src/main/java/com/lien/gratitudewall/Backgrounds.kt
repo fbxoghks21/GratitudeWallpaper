@@ -78,7 +78,11 @@ object Backgrounds {
         c.drawPath(path, p)
     }
 
-    val all: List<Bg> = listOf(
+    /** 사진 배경(제주 시리즈 등) + 코드로 그린 기본 배경 */
+    val all: List<Bg>
+        get() = RemoteWalls.bgs + builtIn
+
+    private val builtIn: List<Bg> = listOf(
         Bg("sunset", "제주 노을", "Hoàng hôn Jeju") { c, w, h ->
             fillGrad(c, w, h, listOf("#2b3a67", "#b25e7a", "#f29e6b", "#ffd59e"))
             circle(c, w * .5f, h * .62f, w * .17f, rgba(255, 236, 190, .95f))
