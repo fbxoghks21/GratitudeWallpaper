@@ -58,22 +58,25 @@ object Prefs {
     fun removeSaved(ctx: Context, id: String) =
         sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) - id).apply()
 
-    /** 문구 종류: gratitude(감사 문구) / quotes(명언) / mix(섞어서) */
-    fun phraseMode(ctx: Context): String = sp(ctx).getString("phrase_mode", "mix") ?: "mix"
-    fun setPhraseMode(ctx: Context, v: String) = sp(ctx).edit().putString("phrase_mode", v).apply()
+    /** 문구 종류 (여러 개 선택): gratitude 감사 / comfort 위로 / quotes 명언 / growth 자기계발 */
+    fun kinds(ctx: Context): Set<String> =
+        sp(ctx).getStringSet("kinds", null) ?: setOf("gratitude", "comfort")
+    fun setKinds(ctx: Context, v: Set<String>) = sp(ctx).edit().putStringSet("kinds", v).apply()
 
-    /** 명언 (GitHub의 quotes.json) — "문구\n— 출처" 형태로 돌려줘요 */
-    fun setQuotesJson(ctx: Context, json: String) = sp(ctx).edit().putString("quotes_json", json).apply()
-    fun quotes(ctx: Context, lang: String): List<String> {
-        val json = sp(ctx).getString("quotes_json", null) ?: return emptyList()
+    /** 문구 목록 (GitHub의 phrases.json). 지금 시간·요일·계절(tags)에 맞는 것만 */
+    fun setPhrasesJson(ctx: Context, json: String) = sp(ctx).edit().putString("phrases_json", json).apply()
+    fun phrases(ctx: Context, kind: String, lang: String, tags: Set<String>): List<String> {
+        val json = sp(ctx).getString("phrases_json", null) ?: return emptyList()
         return try {
-            val arr = org.json.JSONObject(json).getJSONArray("quotes")
+            val arr = org.json.JSONObject(json).optJSONArray(kind) ?: return emptyList()
             (0 until arr.length()).mapNotNull { i ->
                 val o = arr.getJSONObject(i)
                 val t = o.optString(lang)
+                val w = o.optString("when")
                 val src = o.optString("src_" + lang)
                 when {
                     t.isBlank() -> null
+                    w.isNotBlank() && w !in tags -> null
                     src.isBlank() -> t
                     else -> t + "\n— " + src
                 }
@@ -155,18 +158,39 @@ object Phrases {
         }
     }
 
+    /** 지금 상황 태그: 시간대 + 요일 + 계절 */
+    private fun tags(): Set<String> {
+        val cal = Calendar.getInstance()
+        val t = mutableSetOf(period())
+        when (cal.get(Calendar.DAY_OF_WEEK)) {
+            Calendar.MONDAY -> t += "mon"
+            Calendar.FRIDAY -> t += "fri"
+            Calendar.SATURDAY, Calendar.SUNDAY -> t += "weekend"
+        }
+        t += when (cal.get(Calendar.MONTH) + 1) {
+            in 3..5 -> "spring"
+            in 6..8 -> "summer"
+            in 9..11 -> "autumn"
+            else -> "winter"
+        }
+        return t
+    }
+
+    /** 고른 종류 중 하나를 고르고, 그 안에서 랜덤 */
     fun random(ctx: Context, previous: String? = null): String {
         val lang = Prefs.lang(ctx)
-        val quotes = Prefs.quotes(ctx, lang)
-        val mode = Prefs.phraseMode(ctx)
-        val useQuote = quotes.isNotEmpty() && (mode == "quotes" || (mode == "mix" && Math.random() < 0.3))
-        if (useQuote) {   // 명언 모드는 항상, 섞어서는 10번 중 3번 정도
-            return quotes.filter { it != previous }.ifEmpty { quotes }.random()
-        }
-        val base = (if (lang == "vi") vi else ko)[period()].orEmpty()
-        val pool = base + Prefs.custom(ctx) + Prefs.winners(ctx, lang)
-        val choices = pool.filter { it != previous }.ifEmpty { pool }
-        return choices.random()
+        val tags = tags()
+        val builtIn = (if (lang == "vi") vi else ko)[period()].orEmpty()
+        val pools = Prefs.kinds(ctx).mapNotNull { k ->
+            var list = Prefs.phrases(ctx, k, lang, tags)
+            if (k == "gratitude") {
+                if (list.isEmpty()) list = builtIn
+                list = list + Prefs.custom(ctx) + Prefs.winners(ctx, lang)
+            }
+            list.ifEmpty { null }
+        }.ifEmpty { listOf(builtIn) }
+        val pool = pools.random()
+        return pool.filter { it != previous }.ifEmpty { pool }.random()
     }
 }
 
