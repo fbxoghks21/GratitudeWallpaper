@@ -40,7 +40,7 @@ object Community {
             val options = FirebaseOptions.Builder()
                 .setProjectId("gratitude-wallpaper")
                 .setApplicationId("1:942439080810:android:59474875b97464327e3b13")
-                .setApiKey("AIzaSyDVJD-5xfQ8oKnnSHZS7u7UXpNXwGGx2hE")
+                .setApiKey(BuildConfig.FIREBASE_API_KEY)
                 .setStorageBucket("gratitude-wallpaper.firebasestorage.app")
                 .build()
             FirebaseApp.initializeApp(ctx.applicationContext, options)
