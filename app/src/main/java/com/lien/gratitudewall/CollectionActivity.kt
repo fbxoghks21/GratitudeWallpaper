@@ -114,8 +114,8 @@ class CollectionActivity : Activity() {
             clipToOutline = true
             setOnClickListener {
                 Prefs.setBgId(this@CollectionActivity, b.id)
-                toast(s("set"))
-                render()
+                setResult(RESULT_OK, android.content.Intent().putExtra(MainActivity.EXTRA_APPLY, true))
+                finish()
             }
         }, LinearLayout.LayoutParams(MATCH_PARENT, dp(200)))
         box.addView(text(if (isCurrent) s("now") else b.name(lang), 12f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
