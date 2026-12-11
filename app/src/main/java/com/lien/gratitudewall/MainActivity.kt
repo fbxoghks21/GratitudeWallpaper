@@ -89,7 +89,10 @@ class MainActivity : Activity() {
             "cat_anime" to "✨ 애니",
             "cat_live" to "🌊 라이브",
             "cat_simple" to "🌿 심플",
-            "soon" to "이 카테고리는 곧 새 배경이 올라와요"
+            "soon" to "이 카테고리는 곧 새 배경이 올라와요",
+            "mode_gratitude" to "🙏 감사 문구",
+            "mode_quotes" to "📜 명언",
+            "mode_mix" to "🔀 섞어서"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -133,7 +136,10 @@ class MainActivity : Activity() {
             "cat_anime" to "✨ Hoạt hình",
             "cat_live" to "🌊 Động",
             "cat_simple" to "🌿 Đơn giản",
-            "soon" to "Sắp có hình nền mới trong mục này"
+            "soon" to "Sắp có hình nền mới trong mục này",
+            "mode_gratitude" to "🙏 Lời biết ơn",
+            "mode_quotes" to "📜 Danh ngôn",
+            "mode_mix" to "🔀 Kết hợp"
         )
     )
 
@@ -202,6 +208,11 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(20)
         })
         col.addView(label(s("tapPreview"), 12f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 8))
+
+        // 문구 종류 선택
+        val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
+        listOf("gratitude", "quotes", "mix").forEach { m -> modes.addView(modeChip(m)) }
+        col.addView(modes, full(top = 10))
 
         // ① 배경 고르기
         col.addView(section(s("pick")))
@@ -343,6 +354,21 @@ class MainActivity : Activity() {
             lang = code
             Prefs.setLang(this@MainActivity, code)
             phrase = Phrases.random(this@MainActivity)
+            build()
+        }
+    }
+
+    private fun modeChip(mode: String) = TextView(this).apply {
+        text = s("mode_" + mode)
+        textSize = 13f
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(12), dp(7), dp(12), dp(7))
+        val on = mode == Prefs.phraseMode(this@MainActivity)
+        setTextColor(if (on) Color.WHITE else MUTED)
+        background = rounded(if (on) ACCENT else Color.TRANSPARENT, dp(20).toFloat())
+        setOnClickListener {
+            Prefs.setPhraseMode(this@MainActivity, mode)
+            phrase = Phrases.random(this@MainActivity, phrase)
             build()
         }
     }
