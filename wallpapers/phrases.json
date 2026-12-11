@@ -93,7 +93,12 @@
     {"ko": "이번 주 목표 하나만", "vi": "Một mục tiêu cho tuần này", "when": "mon"},
     {"ko": "이번 주 해낸 것 하나, 칭찬해", "vi": "Khen mình một việc đã làm được tuần này", "when": "fri"},
     {"ko": "잘 자는 것도 실력", "vi": "Ngủ ngon cũng là kỹ năng", "when": "night"},
-    {"ko": "오늘을 한 줄로 기록하기", "vi": "Ghi lại hôm nay bằng một dòng", "when": "night"}
+    {"ko": "오늘을 한 줄로 기록하기", "vi": "Ghi lại hôm nay bằng một dòng", "when": "night"},
+    {"ko": "넘어진 게 아니라, 안 일어난 게 실패", "vi": "Ngã không phải thất bại, không đứng dậy mới là thất bại", "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"},
+    {"ko": "힘든 길이면 멈추지 말고 지나가자", "vi": "Đường khó thì đừng dừng, cứ đi qua", "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"},
+    {"ko": "쉬고 싶을 때 딱 한 번만 더", "vi": "Muốn nghỉ thì cố thêm đúng một lần nữa", "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"},
+    {"ko": "운은 움직이는 사람에게 붙는다", "vi": "May mắn đến với người chịu hành động", "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"},
+    {"ko": "고민 말고, 지금 한 걸음", "vi": "Đừng chần chừ, bước một bước ngay", "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"}
   ],
   "quotes": [
     {"ko": "감사는 모든 미덕의 어머니", "vi": "Lòng biết ơn là mẹ của mọi đức tính", "src_ko": "키케로", "src_vi": "Cicero", "ref": "Pro Plancio 80"},
@@ -116,6 +121,9 @@
     {"ko": "나를 내어 줄 때, 진짜 나눔", "vi": "Cho đi chính mình mới là cho thật sự", "src_ko": "지브란", "src_vi": "Gibran", "ref": "The Prophet"},
     {"ko": "물을 마실 땐 샘을 기억하라", "vi": "Uống nước nhớ nguồn", "src_ko": "음수사원", "src_vi": "Tục ngữ", "ref": "飲水思源"},
     {"ko": "열매를 먹을 땐 나무 심은 이를", "vi": "Ăn quả nhớ kẻ trồng cây", "src_ko": "베트남 속담", "src_vi": "Tục ngữ", "ref": "proverb"},
-    {"ko": "콩 한 쪽도 나눠 먹는다", "vi": "Một hạt đậu cũng chia nhau", "src_ko": "한국 속담", "src_vi": "Tục ngữ Hàn", "ref": "proverb"}
+    {"ko": "콩 한 쪽도 나눠 먹는다", "vi": "Một hạt đậu cũng chia nhau", "src_ko": "한국 속담", "src_vi": "Tục ngữ Hàn", "ref": "proverb"},
+    {"ko": "흘린 땀이 피를 아낀다", "vi": "Mồ hôi đổ ra sẽ giữ lại máu", "src_ko": "조지 패튼", "src_vi": "George S. Patton", "ref": "Patton, 'A pint of sweat will save a gallon of blood' (1944). seen in 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk"},
+    {"ko": "기회는 준비된 사람을 좋아한다", "vi": "Cơ hội chỉ đến với người đã chuẩn bị", "src_ko": "파스퇴르", "src_vi": "Louis Pasteur", "ref": "Pasteur, Lille lecture 1854 (영상엔 오프라로 잘못 표기). seen in 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk"},
+    {"ko": "나를 죽이지 못하는 것은 나를 더 강하게 한다", "vi": "Điều gì không giết được ta sẽ khiến ta mạnh hơn", "src_ko": "니체", "src_vi": "Nietzsche", "ref": "Twilight of the Idols (1888). seen in 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk"}
   ]
 }
