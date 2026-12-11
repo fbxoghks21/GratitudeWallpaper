@@ -90,6 +90,9 @@ class MainActivity : Activity() {
             "cat_live" to "🌊 라이브",
             "cat_simple" to "🌿 심플",
             "soon" to "이 카테고리는 곧 새 배경이 올라와요",
+            "nowBg" to "지금 배경: %s · 카테고리를 눌러 골라 보세요",
+            "tileCount" to "%d장",
+            "tileSoon" to "곧 공개",
             "mode_gratitude" to "🙏 감사 문구",
             "mode_quotes" to "📜 명언",
             "mode_mix" to "🔀 섞어서",
@@ -143,6 +146,9 @@ class MainActivity : Activity() {
             "cat_live" to "🌊 Động",
             "cat_simple" to "🌿 Đơn giản",
             "soon" to "Sắp có hình nền mới trong mục này",
+            "nowBg" to "Đang chọn: %s · Chạm vào mục để chọn hình",
+            "tileCount" to "%d hình",
+            "tileSoon" to "Sắp có",
             "mode_gratitude" to "🙏 Lời biết ơn",
             "mode_quotes" to "📜 Danh ngôn",
             "mode_mix" to "🔀 Kết hợp",
@@ -235,16 +241,11 @@ class MainActivity : Activity() {
 
         // ① 배경 고르기
         col.addView(section(s("pick")))
-        val strip = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        cats.forEach { key -> chips.addView(catChip(key)) }
-        col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) }, full(bottom = 10))
-        val shown = Backgrounds.all.filter { cat == "all" || it.cat == cat }
-        if (shown.isEmpty()) {
-            col.addView(label(s("soon"), 13f, MUTED), full(top = 8, bottom = 8))
-        } else {
-            shown.forEach { b -> strip.addView(thumb(b, b.id == bg.id)) }
-            col.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(strip) })
+        col.addView(label(s("nowBg").format(bg.name(lang)), 13f, MUTED), full(bottom = 4))
+        cats.chunked(3).forEach { rowKeys ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            rowKeys.forEach { key -> row.addView(catTile(key, bg), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }
+            col.addView(row, full(top = 8))
         }
 
         // 보관함 담기 + 랜덤 모드
@@ -410,6 +411,33 @@ class MainActivity : Activity() {
             cat = key
             build()
         }
+    }
+
+    /** 카테고리 카드: 대표 그림 + 이름 + 장수. 누르면 3장씩 펼쳐 보는 화면으로 */
+    private fun catTile(key: String, current: Bg): View {
+        val items = Backgrounds.all.filter { key == "all" || it.cat == key }
+        val cover = items.firstOrNull { it.id == current.id } ?: items.firstOrNull()
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(4), 0, dp(4), 0)
+        }
+        val img = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            background = rounded(Color.parseColor("#E2DED5"), dp(14).toFloat())
+            clipToOutline = true
+            if (cover != null) setImageBitmap(Renderer.bitmap(cover, 200, 260, null))
+            alpha = if (cover != null) 1f else 0.5f
+        }
+        box.addView(img, LinearLayout.LayoutParams(MATCH_PARENT, dp(130)))
+        box.addView(label(s("cat_" + key), 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1 }, full(top = 4))
+        box.addView(label(if (items.isEmpty()) s("tileSoon") else s("tileCount").format(items.size), 12f, MUTED).apply { gravity = Gravity.CENTER })
+        if (items.isNotEmpty()) box.setOnClickListener {
+            startActivity(Intent(this, GalleryActivity::class.java)
+                .putExtra(GalleryActivity.EXTRA_CAT, key)
+                .putExtra(GalleryActivity.EXTRA_TITLE, s("cat_" + key)))
+        }
+        return box
     }
 
     private fun thumb(b: Bg, selected: Boolean): View {
