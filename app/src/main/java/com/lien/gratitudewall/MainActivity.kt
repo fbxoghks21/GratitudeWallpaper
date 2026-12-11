@@ -413,24 +413,27 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 카테고리 카드: 대표 그림 + 이름 + 장수. 누르면 3장씩 펼쳐 보는 화면으로 */
+    /** 카테고리 카드: 아이콘 + 이름 + 장수. 누르면 3장씩 펼쳐 보는 화면으로 */
     private fun catTile(key: String, current: Bg): View {
         val items = Backgrounds.all.filter { key == "all" || it.cat == key }
-        val cover = items.firstOrNull { it.id == current.id } ?: items.firstOrNull()
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(4), 0, dp(4), 0)
         }
-        val img = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            background = rounded(Color.parseColor("#E2DED5"), dp(14).toFloat())
-            clipToOutline = true
-            if (cover != null) setImageBitmap(Renderer.bitmap(cover, 200, 260, null))
-            alpha = if (cover != null) 1f else 0.5f
+        // 사진 대신 아이콘: 비슷한 사진이 여러 장 겹쳐 보이지 않게
+        val icons = mapOf("all" to "🖼️", "photo" to "📷", "art" to "🎨", "anime" to "✨", "live" to "🌊", "simple" to "🌿")
+        val tints = mapOf("all" to "#E6E1D6", "photo" to "#DCE8F2", "art" to "#F6E3CF", "anime" to "#EFE0F3", "live" to "#D7EEEA", "simple" to "#E2EEDB")
+        val icon = TextView(this).apply {
+            text = icons[key] ?: "🖼️"
+            textSize = 34f
+            gravity = Gravity.CENTER
+            background = rounded(Color.parseColor(tints[key] ?: "#E6E1D6"), dp(18).toFloat())
+            alpha = if (items.isNotEmpty()) 1f else 0.45f
         }
-        box.addView(img, LinearLayout.LayoutParams(MATCH_PARENT, dp(130)))
-        box.addView(label(s("cat_" + key), 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1 }, full(top = 4))
+        box.addView(icon, LinearLayout.LayoutParams(MATCH_PARENT, dp(84)))
+        val name = if (key == "all") s("cat_all") else s("cat_" + key).substringAfter(" ")
+        box.addView(label(name, 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1 }, full(top = 6))
         box.addView(label(if (items.isEmpty()) s("tileSoon") else s("tileCount").format(items.size), 12f, MUTED).apply { gravity = Gravity.CENTER })
         if (items.isNotEmpty()) box.setOnClickListener {
             startActivity(Intent(this, GalleryActivity::class.java)
