@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">감사 배경화면</string>
+    <string name="wp_desc">화면을 켤 때마다 감사 문구가 바뀌는 배경화면</string>
+</resources>
