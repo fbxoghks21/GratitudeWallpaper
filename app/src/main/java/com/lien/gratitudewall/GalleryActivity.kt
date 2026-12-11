@@ -57,7 +57,7 @@ class GalleryActivity : Activity() {
     }
 
     private fun render() {
-        val items = Backgrounds.all.filter { cat == "all" || it.cat == cat }
+        val items = Backgrounds.inCat(cat)
         val current = Prefs.bgId(this)
         val saved = Prefs.saved(this)
 
