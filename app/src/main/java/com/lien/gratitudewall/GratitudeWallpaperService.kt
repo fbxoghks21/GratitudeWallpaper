@@ -12,7 +12,10 @@ import android.view.SurfaceHolder
  */
 class GratitudeWallpaperService : WallpaperService() {
 
-    override fun onCreateEngine(): Engine = GratitudeEngine()
+    override fun onCreateEngine(): Engine {
+        RemoteWalls.init(this)
+        return GratitudeEngine()
+    }
 
     inner class GratitudeEngine : Engine() {
         private val handler = Handler(Looper.getMainLooper())
