@@ -533,6 +533,19 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "An original artwork in the style of Chinese jianzhi paper cutting: a single sheet of vivid red paper intricately cut into a lacy design of plum blossoms, a pair of magpies and a round window motif, placed on a warm cream background so the cut-outs cast soft shadows, delicate swirling patterns. Verti"
+  },
+  {
+   "no": 42,
+   "id": "craft_tr_iznik",
+   "ko": "이즈닉 타일 튤립",
+   "vi": "Gạch men Iznik hoa tulip",
+   "file": "review/20261212_15_craft_tr_iznik.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Turkish İznik ceramic tiles: tulips, carnations, saz leaves from a vase; cobalt, turquoise, bole red"
   }
  ]
 }
