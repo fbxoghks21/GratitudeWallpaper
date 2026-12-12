@@ -563,6 +563,7 @@ class MainActivity : Activity() {
 
     private fun applyLiveWallpaper() {
         Prefs.addSaved(this, Prefs.bgId(this))
+        Prefs.bumpPickStamp(this)
         val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
             putExtra(
                 WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
