@@ -141,6 +141,10 @@ class SettingsActivity : Activity() {
         langs.addView(langChip("Tiếng Việt", "vi"))
         col.addView(langs, lp(top = 10))
 
+        // 앱 버전 (업데이트가 됐는지 확인용)
+        val ver = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "?" }
+        col.addView(text("버전 $ver · Phiên bản $ver", 12f, MUTED).apply { gravity = android.view.Gravity.CENTER }, lp(top = 40, bottom = 20))
+
         setContentView(root)
     }
 
