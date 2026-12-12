@@ -557,6 +557,71 @@
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "Turkish İznik ceramic tiles: tulips, carnations, saz leaves from a vase; cobalt, turquoise, bole red",
    "published": "2026-12-12"
+  },
+  {
+   "no": 43,
+   "id": "craft_in_madhubani",
+   "ko": "마두바니 공작새",
+   "vi": "Tranh Madhubani: chim công",
+   "file": "review/20261212_20_craft_in_madhubani.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Indian Madhubani (Mithila) folk painting: a proud peacock with a fanned tail surrounded by lotus flowers, fish and a tree of life, filled with fine double-line borders, cross-hatching and dot patterns, natural colors of turmeric yellow, vermilion, indigo, leaf gre"
+  },
+  {
+   "no": 44,
+   "id": "craft_nl_delft",
+   "ko": "델프트 블루 풍차",
+   "vi": "Gốm Delft xanh: cối xay gió",
+   "file": "review/20261212_20_craft_nl_delft.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Dutch Delft Blue (Delftware) hand-painted ceramic tiles: cobalt blue brushwork on glossy tin-glazed white earthenware, a windmill beside a canal with a small sailing boat, tulips in the foreground and gentle clouds, delicate corner motifs on each tile, soft glaze "
+  },
+  {
+   "no": 45,
+   "id": "craft_mx_talavera",
+   "ko": "탈라베라 도자기 문양",
+   "vi": "Gốm Talavera Mexico",
+   "file": "review/20261212_20_craft_mx_talavera.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Mexican Talavera pottery from Puebla: hand-painted glossy tin-glazed ceramic surface with cobalt blue, sunflower yellow, orange and green, a lush symmetrical arrangement of stylized flowers, leaves and a small bird around a central rosette, slightly raised glaze t"
+  },
+  {
+   "no": 46,
+   "id": "craft_ua_petrykivka",
+   "ko": "페트리킵카 꽃그림",
+   "vi": "Tranh hoa Petrykivka",
+   "file": "review/20261212_20_craft_ua_petrykivka.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Ukrainian Petrykivka decorative folk painting: bold one-stroke brush petals in red, orange, golden yellow and deep green on a warm cream background, a flowing bouquet of fantastical flowers, viburnum berries and curling leaves with a little firebird, lively rhythm"
+  },
+  {
+   "no": 47,
+   "id": "craft_kr_celadon",
+   "ko": "고려청자 상감 학",
+   "vi": "Gốm men ngọc Goryeo khảm hạc",
+   "file": "review/20261212_20_craft_kr_celadon.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Korean Goryeo celadon with sanggam inlay: a smooth jade-green crackled glaze surface with inlaid white and black designs of cranes flying among clouds and willow branches over water, delicate and serene, close-up of the curved vessel surface with soft studio light"
   }
  ]
 }
