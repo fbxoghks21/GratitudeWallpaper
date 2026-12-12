@@ -24,6 +24,17 @@
     {"id": "art_poster_child", "ko": "코발트 단발 아이", "vi": "Bé tóc xanh ôm gấu", "file": "art_poster_child.jpg", "cat": "art"},
     {"id": "art_poster_puppy", "ko": "파란 목도리 강아지", "vi": "Cún khăn xanh", "file": "art_poster_puppy.jpg", "cat": "art"},
     {"id": "art_poster_kitten", "ko": "빨간 찻잔 고양이", "vi": "Mèo con tách đỏ", "file": "art_poster_kitten.jpg", "cat": "art"},
-    {"id": "art_poster_succulent", "ko": "파란 화분 다육이", "vi": "Sen đá chậu xanh", "file": "art_poster_succulent.jpg", "cat": "art"}
+    {"id": "art_poster_succulent", "ko": "파란 화분 다육이", "vi": "Sen đá chậu xanh", "file": "art_poster_succulent.jpg", "cat": "art"},
+    {"id": "photo_runner_woman_sunrise", "ko": "해 뜨는 바닷길 러너", "vi": "Chạy bộ lúc bình minh", "file": "photo_runner_woman_sunrise.jpg", "cat": "photo"},
+    {"id": "photo_jump_man_sunset", "ko": "노을 능선 점프", "vi": "Bật nhảy trên đỉnh núi", "file": "photo_jump_man_sunset.jpg", "cat": "photo"},
+    {"id": "photo_xmas_village", "ko": "크리스마스 이브 눈 마을", "vi": "Làng tuyết đêm Giáng sinh", "file": "photo_xmas_village.jpg", "cat": "photo"},
+    {"id": "art_snow_cabin", "ko": "눈 숲속 오두막", "vi": "Căn nhà gỗ trong rừng tuyết", "file": "art_snow_cabin.jpg", "cat": "art"},
+    {"id": "anime_cocoa_window", "ko": "눈 오는 창가 코코아", "vi": "Ca cacao bên cửa sổ tuyết", "file": "anime_cocoa_window.jpg", "cat": "anime"},
+    {"id": "animal_snow_fox", "ko": "눈 속 붉은 여우", "vi": "Cáo đỏ trong tuyết", "file": "animal_snow_fox.jpg", "cat": "animal"},
+    {"id": "art_pencil_baby", "ko": "색연필 토끼옷 아기", "vi": "Em bé áo thỏ (bút chì màu)", "file": "art_pencil_baby.jpg", "cat": "art"},
+    {"id": "art_pencil_puppy", "ko": "색연필 목도리 강아지", "vi": "Cún con quàng khăn (bút chì màu)", "file": "art_pencil_puppy.jpg", "cat": "art"},
+    {"id": "art_pencil_kitten", "ko": "색연필 찻잔 고양이", "vi": "Mèo con tách trà (bút chì màu)", "file": "art_pencil_kitten.jpg", "cat": "art"},
+    {"id": "art_pencil_succulent", "ko": "색연필 반려 다육이", "vi": "Sen đá dễ thương (bút chì màu)", "file": "art_pencil_succulent.jpg", "cat": "art"},
+    {"id": "photo_yoga_woman_cliff", "ko": "절벽 위 요가", "vi": "Yoga trên vách đá", "file": "photo_yoga_woman_cliff.jpg", "cat": "photo"}
   ]
 }
