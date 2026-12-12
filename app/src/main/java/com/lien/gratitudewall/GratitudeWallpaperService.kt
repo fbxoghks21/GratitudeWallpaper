@@ -21,6 +21,7 @@ class GratitudeWallpaperService : WallpaperService() {
         private val handler = Handler(Looper.getMainLooper())
         private var phrase: String = ""
         private var bgId: String? = null
+        private var seenStamp = -1L
         private val intervalMs = 30L * 60L * 1000L
 
         private val tick = object : Runnable {
@@ -33,7 +34,15 @@ class GratitudeWallpaperService : WallpaperService() {
 
         private fun nextPhrase() {
             phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
-            bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
+            val ctx = this@GratitudeWallpaperService
+            val stamp = Prefs.pickStamp(ctx)
+            bgId = if (stamp != seenStamp) {
+                // 방금 "적용"한 배경은 랜덤 모드여도 먼저 보여 줘요
+                seenStamp = stamp
+                Backgrounds.byId(Prefs.bgId(ctx)).id
+            } else {
+                Backgrounds.forWallpaper(ctx, bgId).id
+            }
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
