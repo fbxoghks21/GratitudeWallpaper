@@ -1,5 +1,6 @@
 package com.lien.gratitudewall
 
+import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
 import android.service.wallpaper.WallpaperService
@@ -24,6 +25,26 @@ class GratitudeWallpaperService : WallpaperService() {
         private var seenStamp = -1L
         private val intervalMs = 30L * 60L * 1000L
 
+        // 앱에서 새 배경을 "적용"하면 바로 다시 그려요 (미리보기 화면 포함)
+        private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "pick_stamp" || key == "bg") draw()
+        }
+
+        override fun onCreate(surfaceHolder: SurfaceHolder) {
+            super.onCreate(surfaceHolder)
+            getSharedPreferences("gratitude", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(prefsListener)
+        }
+
+        /** 방금 "적용"한 배경이 있으면 랜덤 모드여도 그걸 먼저 보여 줘요 */
+        private fun takeNewPick(): Boolean {
+            val ctx = this@GratitudeWallpaperService
+            val stamp = Prefs.pickStamp(ctx)
+            if (stamp == seenStamp) return false
+            seenStamp = stamp
+            bgId = Backgrounds.byId(Prefs.bgId(ctx)).id
+            return true
+        }
+
         private val tick = object : Runnable {
             override fun run() {
                 nextPhrase()
@@ -34,15 +55,7 @@ class GratitudeWallpaperService : WallpaperService() {
 
         private fun nextPhrase() {
             phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
-            val ctx = this@GratitudeWallpaperService
-            val stamp = Prefs.pickStamp(ctx)
-            bgId = if (stamp != seenStamp) {
-                // 방금 "적용"한 배경은 랜덤 모드여도 먼저 보여 줘요
-                seenStamp = stamp
-                Backgrounds.byId(Prefs.bgId(ctx)).id
-            } else {
-                Backgrounds.forWallpaper(ctx, bgId).id
-            }
+            if (!takeNewPick()) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
@@ -67,10 +80,13 @@ class GratitudeWallpaperService : WallpaperService() {
 
         override fun onDestroy() {
             handler.removeCallbacks(tick)
+            getSharedPreferences("gratitude", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(prefsListener)
             super.onDestroy()
         }
 
         private fun draw() {
+            takeNewPick()
+            if (phrase.isEmpty()) phrase = Phrases.random(this@GratitudeWallpaperService)
             val holder = surfaceHolder
             val canvas = (try { holder.lockCanvas() } catch (e: Exception) { null }) ?: return
             try {
