@@ -468,6 +468,71 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "An original Korean minhwa folk painting of a moranndo peony screen panel: large lush pink, red and white peonies growing from decorative garden rocks, a pair of small birds, painted with rich mineral pigments (jinchae) on textured hanji paper, soft aged paper tone, symbol of wealth and honor. Vertic"
+  },
+  {
+   "no": 37,
+   "id": "craft_kr_dancheong",
+   "ko": "단청 처마",
+   "vi": "Hoa văn Dancheong mái chùa",
+   "file": "review/20261212_15_craft_kr_dancheong.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork of Korean dancheong decorative painting seen from below: the underside of a curved traditional temple eave with layered wooden rafters painted in dancheong patterns — malachite green, cobalt blue, vermilion red, ochre and white lotus and geometric motifs — framed against a clear "
+  },
+  {
+   "no": 38,
+   "id": "craft_kr_jogakbo",
+   "ko": "조각보",
+   "vi": "Jogakbo – vải ghép Hàn Quốc",
+   "file": "review/20261212_15_craft_kr_jogakbo.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork of a Korean jogakbo patchwork wrapping cloth made of translucent ramie (mosi) pieces in soft jade, pale pink, indigo, butter yellow and ivory, stitched together with fine visible seams in an asymmetric modern-looking grid, hanging in a window so warm sunlight glows through the la"
+  },
+  {
+   "no": 39,
+   "id": "craft_jp_maki_e",
+   "ko": "마키에 학과 단풍",
+   "vi": "Maki-e: hạc và lá phong",
+   "file": "review/20261212_15_craft_jp_maki_e.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Japanese maki-e lacquerware: sprinkled gold and silver powder designs on deep glossy black urushi lacquer, a pair of cranes flying over flowing stylized water with scattered red and gold maple leaves, fine raised takamaki-e relief, soft glow of gold. Vertical 9:16"
+  },
+  {
+   "no": 40,
+   "id": "craft_cn_blue_white",
+   "ko": "청화백자 문양",
+   "vi": "Gốm hoa lam Trung Hoa",
+   "file": "review/20261212_15_craft_cn_blue_white.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Chinese blue-and-white porcelain painting: cobalt blue underglaze brushwork on smooth glossy white porcelain surface, a graceful composition of lotus, winding scrolls and a pair of mandarin ducks on rippling water, subtle crackle and soft porcelain sheen. Vertical"
+  },
+  {
+   "no": 41,
+   "id": "craft_cn_jianzhi",
+   "ko": "전지 종이오림",
+   "vi": "Cắt giấy Trung Hoa",
+   "file": "review/20261212_15_craft_cn_jianzhi.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Chinese jianzhi paper cutting: a single sheet of vivid red paper intricately cut into a lacy design of plum blossoms, a pair of magpies and a round window motif, placed on a warm cream background so the cut-outs cast soft shadows, delicate swirling patterns. Verti"
   }
  ]
 }
