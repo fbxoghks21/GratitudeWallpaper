@@ -271,7 +271,8 @@
    "chapter": "자개(나전칠기) 우리나라 상징",
    "made": "2026-12-12",
    "tool": "gemini",
-   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진",
+   "published": "2026-12-12"
   },
   {
    "no": 22,
@@ -283,7 +284,8 @@
    "chapter": "자개(나전칠기) 우리나라 상징",
    "made": "2026-12-12",
    "tool": "gemini",
-   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진",
+   "published": "2026-12-12"
   },
   {
    "no": 23,
@@ -295,7 +297,8 @@
    "chapter": "자개(나전칠기) 우리나라 상징",
    "made": "2026-12-12",
    "tool": "gemini",
-   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진",
+   "published": "2026-12-12"
   },
   {
    "no": 24,
@@ -307,7 +310,8 @@
    "chapter": "자개(나전칠기) 우리나라 상징",
    "made": "2026-12-12",
    "tool": "gemini",
-   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진",
+   "published": "2026-12-12"
   },
   {
    "no": 25,
@@ -319,7 +323,8 @@
    "chapter": "자개(나전칠기) 우리나라 상징",
    "made": "2026-12-12",
    "tool": "gemini",
-   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진",
+   "published": "2026-12-12"
   },
   {
    "no": 26,
@@ -329,6 +334,67 @@
    "file": "review/20261212_1240_art_najeon_palace.jpg",
    "cat": "art",
    "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진",
+   "published": "2026-12-12"
+  },
+  {
+   "no": 27,
+   "id": "art_najeon_vn_lotus",
+   "ko": "자개 베트남 연꽃",
+   "vi": "Hoa sen khảm xà cừ",
+   "file": "review/20261212_1245_art_najeon_vn_lotus.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 베트남 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 28,
+   "id": "art_najeon_vn_halong",
+   "ko": "자개 하롱베이",
+   "vi": "Vịnh Hạ Long khảm xà cừ",
+   "file": "review/20261212_1245_art_najeon_vn_halong.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 베트남 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 29,
+   "id": "art_najeon_vn_aodai",
+   "ko": "자개 아오자이 여인",
+   "vi": "Thiếu nữ áo dài khảm xà cừ",
+   "file": "review/20261212_1245_art_najeon_vn_aodai.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 베트남 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 30,
+   "id": "art_najeon_vn_hoian",
+   "ko": "자개 호이안 등불 거리",
+   "vi": "Phố đèn lồng Hội An khảm xà cừ",
+   "file": "review/20261212_1245_art_najeon_vn_hoian.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 베트남 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 31,
+   "id": "art_najeon_vn_turtle",
+   "ko": "자개 호안끼엠 거북탑",
+   "vi": "Tháp Rùa Hồ Gươm khảm xà cừ",
+   "file": "review/20261212_1245_art_najeon_vn_turtle.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 베트남 상징",
    "made": "2026-12-12",
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
