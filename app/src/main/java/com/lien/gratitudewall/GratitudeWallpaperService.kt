@@ -23,6 +23,7 @@ class GratitudeWallpaperService : WallpaperService() {
         private var phrase: String = ""
         private var bgId: String? = null
         private var seenStamp = -1L
+        private var hiddenSince = 0L   // 화면이 꺼진 시각 (0 = 아직 한 번도 안 꺼짐)
         private val intervalMs = 30L * 60L * 1000L
 
         // 앱에서 새 배경을 "적용"하면 바로 다시 그려요 (미리보기 화면 포함)
@@ -53,17 +54,24 @@ class GratitudeWallpaperService : WallpaperService() {
             }
         }
 
-        private fun nextPhrase() {
+        /** 새 문구로. changeBg면 (랜덤 모드일 때) 배경도 바꿔요. 방금 적용한 배경이 있으면 그게 우선 */
+        private fun nextPhrase(changeBg: Boolean = true) {
             phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
-            if (!takeNewPick()) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
+            if (takeNewPick()) return
+            if (changeBg || bgId == null) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
             handler.removeCallbacks(tick)
             if (visible) {
-                nextPhrase()
+                // 미리보기·설정 직후처럼 처음 보일 때는 배경을 그대로 두고,
+                // 화면이 꺼졌다가(1초 이상) 다시 켜질 때만 랜덤 배경으로 바꿔요
+                val reallyReopened = hiddenSince > 0L && System.currentTimeMillis() - hiddenSince > 1000L
+                nextPhrase(changeBg = reallyReopened)
                 draw()
                 handler.postDelayed(tick, intervalMs)
+            } else {
+                hiddenSince = System.currentTimeMillis()
             }
         }
 
