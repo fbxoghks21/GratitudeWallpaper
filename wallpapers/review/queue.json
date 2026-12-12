@@ -196,6 +196,54 @@
    "made": "2026-12-12 08:15",
    "tool": "chatgpt",
    "prompt": "fit woman in yoga dancer pose on a cliff above the sea at golden hour, rim-lit silhouette"
+  },
+  {
+   "no": 17,
+   "id": "art_poster_child",
+   "ko": "코발트 단발 아이",
+   "vi": "Bé tóc xanh ôm gấu",
+   "file": "review/20261212_1110_art_poster_child.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (진한 색연필)",
+   "made": "2026-12-12 11:10",
+   "tool": "gemini",
+   "ref": "colors: 사용자 제공 색연필 캡처(2026-12-12) + 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 18,
+   "id": "art_poster_puppy",
+   "ko": "파란 목도리 강아지",
+   "vi": "Cún khăn xanh",
+   "file": "review/20261212_1110_art_poster_puppy.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (진한 색연필)",
+   "made": "2026-12-12 11:10",
+   "tool": "gemini",
+   "ref": "colors: 사용자 제공 색연필 캡처(2026-12-12) + 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 19,
+   "id": "art_poster_kitten",
+   "ko": "빨간 찻잔 고양이",
+   "vi": "Mèo con tách đỏ",
+   "file": "review/20261212_1110_art_poster_kitten.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (진한 색연필)",
+   "made": "2026-12-12 11:10",
+   "tool": "gemini",
+   "ref": "colors: 사용자 제공 색연필 캡처(2026-12-12) + 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
+  },
+  {
+   "no": 20,
+   "id": "art_poster_succulent",
+   "ko": "파란 화분 다육이",
+   "vi": "Sen đá chậu xanh",
+   "file": "review/20261212_1110_art_poster_succulent.jpg",
+   "cat": "art",
+   "chapter": "사랑스러운 아가와 반려 (진한 색연필)",
+   "made": "2026-12-12 11:10",
+   "tool": "gemini",
+   "ref": "colors: 사용자 제공 색연필 캡처(2026-12-12) + 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0"
   }
  ]
 }
