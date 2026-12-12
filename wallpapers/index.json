@@ -330,6 +330,83 @@
    "vi": "Tháp Rùa Hồ Gươm khảm xà cừ",
    "file": "art_najeon_vn_turtle.jpg",
    "cat": "najeon"
+  },
+  {
+   "id": "craft_vn_dongho_buffalo",
+   "ko": "동호 목판화 물소 탄 아이",
+   "vi": "Tranh Đông Hồ: em bé cưỡi trâu",
+   "file": "craft_vn_dongho_buffalo.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_vn_dongho_carp",
+   "ko": "동호 목판화 잉어 안은 아이",
+   "vi": "Tranh Đông Hồ: em bé ôm cá chép",
+   "file": "craft_vn_dongho_carp.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_vn_terrace",
+   "ko": "자개 베트남 계단식 논",
+   "vi": "Ruộng bậc thang khảm xà cừ",
+   "file": "art_najeon_vn_terrace.jpg",
+   "cat": "najeon"
+  },
+  {
+   "id": "craft_kr_minhwa_chaekgado",
+   "ko": "민화 책가도",
+   "vi": "Tranh dân gian Hàn: kệ sách",
+   "file": "craft_kr_minhwa_chaekgado.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_kr_minhwa_peony",
+   "ko": "민화 모란도",
+   "vi": "Tranh dân gian Hàn: hoa mẫu đơn",
+   "file": "craft_kr_minhwa_peony.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_kr_dancheong",
+   "ko": "단청 처마",
+   "vi": "Hoa văn Dancheong mái chùa",
+   "file": "craft_kr_dancheong.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_kr_jogakbo",
+   "ko": "조각보",
+   "vi": "Jogakbo – vải ghép Hàn Quốc",
+   "file": "craft_kr_jogakbo.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_jp_maki_e",
+   "ko": "마키에 학과 단풍",
+   "vi": "Maki-e: hạc và lá phong",
+   "file": "craft_jp_maki_e.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_cn_blue_white",
+   "ko": "청화백자 문양",
+   "vi": "Gốm hoa lam Trung Hoa",
+   "file": "craft_cn_blue_white.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_cn_jianzhi",
+   "ko": "전지 종이오림",
+   "vi": "Cắt giấy Trung Hoa",
+   "file": "craft_cn_jianzhi.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_tr_iznik",
+   "ko": "이즈닉 타일 튤립",
+   "vi": "Gạch men Iznik hoa tulip",
+   "file": "craft_tr_iznik.jpg",
+   "cat": "art"
   }
  ]
 }
