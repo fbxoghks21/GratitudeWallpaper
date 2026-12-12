@@ -23,6 +23,7 @@ class GratitudeWallpaperService : WallpaperService() {
         private var phrase: String = ""
         private var bgId: String? = null
         private var seenStamp = -1L
+        private var holdPick = false   // 방금 적용한 배경을 한 번 더 지켜 줘요
         private var hiddenSince = 0L   // 화면이 꺼진 시각 (0 = 아직 한 번도 안 꺼짐)
         private val intervalMs = 30L * 60L * 1000L
 
@@ -43,6 +44,7 @@ class GratitudeWallpaperService : WallpaperService() {
             if (stamp == seenStamp) return false
             seenStamp = stamp
             bgId = Backgrounds.byId(Prefs.bgId(ctx)).id
+            holdPick = true
             return true
         }
 
@@ -58,7 +60,11 @@ class GratitudeWallpaperService : WallpaperService() {
         private fun nextPhrase(changeBg: Boolean = true) {
             phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
             if (takeNewPick()) return
-            if (changeBg || bgId == null) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
+            if (bgId == null) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, null).id
+            else if (changeBg) {
+                if (holdPick) holdPick = false   // 적용 직후 첫 번째로 다시 보일 때는 그대로
+                else bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, bgId).id
+            }
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
