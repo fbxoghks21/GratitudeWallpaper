@@ -827,6 +827,45 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
    "prompt": "Turkish İznik ceramic tiles with cobalt, turquoise, emerald and bole red on white. Scene: Istanbul skyline with a great mosque dome and slender minarets above the Bosphorus with a ferry and seagulls, tulip borders. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, n"
+  },
+  {
+   "no": 63,
+   "id": "scape_in_madhubani_tajmahal",
+   "ko": "마두바니 타지마할",
+   "vi": "Tranh Madhubani: Taj Mahal",
+   "file": "review/20261213_scape_in_madhubani_tajmahal.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Indian Madhubani folk painting with fine double lines, cross-hatching and natural colors on handmade paper. Scene: the Taj Mahal with its long garden water channel, cypress trees, peacocks and lotuses. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of "
+  },
+  {
+   "no": 64,
+   "id": "scape_nl_delft_amsterdam",
+   "ko": "델프트 블루 암스테르담",
+   "vi": "Gốm Delft: Amsterdam",
+   "file": "review/20261213_scape_nl_delft_amsterdam.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Dutch Delft Blue hand-painted tiles, cobalt on white tin glaze with visible tile joints. Scene: Amsterdam canal with narrow gabled houses, a small arched bridge, bicycles and a canal boat. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of any existing "
+  },
+  {
+   "no": 65,
+   "id": "scape_mx_talavera_guanajuato",
+   "ko": "탈라베라 과나후아토",
+   "vi": "Gốm Talavera: Guanajuato",
+   "file": "review/20261213_scape_mx_talavera_guanajuato.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Mexican Talavera pottery painting in cobalt, yellow, orange and green on glossy white glaze. Scene: Guanajuato's colorful houses climbing the hillside with a domed church. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of any existing artwork or photo."
   }
  ]
 }
