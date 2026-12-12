@@ -295,6 +295,41 @@
    "vi": "Lầu Gyeonghoeru khảm xà cừ",
    "file": "art_najeon_palace.jpg",
    "cat": "art"
+  },
+  {
+   "id": "art_najeon_vn_lotus",
+   "ko": "자개 베트남 연꽃",
+   "vi": "Hoa sen khảm xà cừ",
+   "file": "art_najeon_vn_lotus.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_vn_halong",
+   "ko": "자개 하롱베이",
+   "vi": "Vịnh Hạ Long khảm xà cừ",
+   "file": "art_najeon_vn_halong.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_vn_aodai",
+   "ko": "자개 아오자이 여인",
+   "vi": "Thiếu nữ áo dài khảm xà cừ",
+   "file": "art_najeon_vn_aodai.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_vn_hoian",
+   "ko": "자개 호이안 등불 거리",
+   "vi": "Phố đèn lồng Hội An khảm xà cừ",
+   "file": "art_najeon_vn_hoian.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_vn_turtle",
+   "ko": "자개 호안끼엠 거북탑",
+   "vi": "Tháp Rùa Hồ Gươm khảm xà cừ",
+   "file": "art_najeon_vn_turtle.jpg",
+   "cat": "art"
   }
  ]
 }
