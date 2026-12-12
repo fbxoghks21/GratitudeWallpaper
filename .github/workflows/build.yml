@@ -33,7 +33,14 @@ jobs:
           base64 -d app/ci-debug.keystore.b64 > app/debug.keystore
 
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+        run: |
+          if [ -z "$FIREBASE_API_KEY" ]; then
+            echo "::error::FIREBASE_API_KEY 시크릿이 없어요. 저장소 Settings > Secrets and variables > Actions 에 추가해 주세요."
+            exit 1
+          fi
+          gradle assembleDebug --stacktrace
 
       - name: Rename APK
         run: cp app/build/outputs/apk/debug/app-debug.apk GratitudeWallpaper.apk
