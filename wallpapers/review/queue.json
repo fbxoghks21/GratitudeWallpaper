@@ -622,6 +622,71 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "An original artwork in the style of Korean Goryeo celadon with sanggam inlay: a smooth jade-green crackled glaze surface with inlaid white and black designs of cranes flying among clouds and willow branches over water, delicate and serene, close-up of the curved vessel surface with soft studio light"
+  },
+  {
+   "no": 48,
+   "id": "craft_ir_miniature",
+   "ko": "페르시아 미니어처 정원",
+   "vi": "Tranh tiểu họa Ba Tư: khu vườn",
+   "file": "review/20261212_20_craft_ir_miniature.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Persian miniature painting: an enclosed paradise garden with a flowing stream, cypress and blossoming fruit trees, nightingales, a small pavilion with tiled dome, flat perspective, jewel-like lapis blue, turquoise, gold leaf and rose colors, fine detailed brushwor"
+  },
+  {
+   "no": 49,
+   "id": "craft_ma_zellige",
+   "ko": "모로코 젤리즈 타일",
+   "vi": "Gạch Zellige Maroc",
+   "file": "review/20261212_20_craft_ma_zellige.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Moroccan zellige mosaic tilework: hand-cut glazed terracotta pieces in emerald green, cobalt blue, saffron yellow, white and black arranged into an intricate eight-pointed star geometric pattern, slightly uneven glossy surfaces catching warm light, with a carved s"
+  },
+  {
+   "no": 50,
+   "id": "craft_vn_sonmai_eggshell",
+   "ko": "썬마이 계란껍질 옻칠",
+   "vi": "Sơn mài khảm vỏ trứng",
+   "file": "review/20261212_20_craft_vn_sonmai_eggshell.jpg",
+   "cat": "najeon",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Vietnamese sơn mài lacquer painting with crushed duck-eggshell inlay and gold and silver leaf: deep glossy black and cinnabar red lacquer layers polished to a mirror shine, a group of white cranes standing among lotus leaves and bamboo, the cranes made of finely c"
+  },
+  {
+   "no": 51,
+   "id": "craft_id_batik",
+   "ko": "인도네시아 바틱",
+   "vi": "Vải Batik Indonesia",
+   "file": "review/20261212_20_craft_id_batik.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Indonesian hand-drawn batik tulis: wax-resist dyed cotton cloth with fine crackle veins, indigo, soga brown and cream colors, flowing patterns of phoenix-like birds, frangipani flowers and swirling cloud motifs (mega mendung inspired), soft fabric folds and textur"
+  },
+  {
+   "no": 52,
+   "id": "craft_pe_textile",
+   "ko": "페루 안데스 직물",
+   "vi": "Dệt Andes Peru",
+   "file": "review/20261212_20_craft_pe_textile.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "An original artwork in the style of Peruvian Andean handwoven textile: tightly woven alpaca wool with vibrant red, magenta, orange, golden yellow and deep green bands, geometric diamond motifs, stylized llamas, condors and mountain shapes, visible weave texture and fringe-free edges, warm natural li"
   }
  ]
 }
