@@ -762,6 +762,71 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
    "prompt": "Vietnamese Đông Hồ folk woodblock print on dó paper coated with shimmering điệp seashell powder, natural mineral colors and bold black outlines. Scene: Hanoi's Hoan Kiem Lake with the Turtle Tower on its islet, the red Huc bridge, willow branches and flame-tree blossoms. Vertical 9:16 phone wallpape"
+  },
+  {
+   "no": 58,
+   "id": "scape_vn_sonmai_hue",
+   "ko": "썬마이 후에 왕궁",
+   "vi": "Sơn mài: Kinh thành Huế",
+   "file": "review/20261213_scape_vn_sonmai_hue.jpg",
+   "cat": "najeon",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Vietnamese sơn mài lacquer painting with crushed eggshell inlay and gold and silver leaf on deep black and cinnabar lacquer. Scene: the Ngo Mon gate of Hue Imperial Citadel and the Perfume River with a dragon boat, lotus pond in front. Vertical 9:16 phone wallpaper. Recognizable real place but an or"
+  },
+  {
+   "no": 59,
+   "id": "scape_jp_makie_fuji",
+   "ko": "마키에 후지산",
+   "vi": "Maki-e: núi Phú Sĩ",
+   "file": "review/20261213_scape_jp_makie_fuji.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Japanese maki-e lacquerware with sprinkled gold and silver powder on glossy black urushi. Scene: Mount Fuji reflected in a calm lake with red and gold autumn maple leaves along the shore. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of any existing a"
+  },
+  {
+   "no": 60,
+   "id": "scape_cn_bluewhite_guilin",
+   "ko": "청화백자 구이린",
+   "vi": "Gốm hoa lam: Quế Lâm",
+   "file": "review/20261213_scape_cn_bluewhite_guilin.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Chinese blue-and-white porcelain painting, cobalt underglaze on glossy white porcelain. Scene: Guilin karst peaks along the Li River with a bamboo raft fisherman and misty layers. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of any existing artwork o"
+  },
+  {
+   "no": 61,
+   "id": "scape_cn_jianzhi_beijing",
+   "ko": "전지 자금성",
+   "vi": "Cắt giấy: Tử Cấm Thành",
+   "file": "review/20261213_scape_cn_jianzhi_beijing.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Chinese jianzhi red paper-cut on warm cream background with soft shadows. Scene: the Forbidden City's layered roofs in Beijing with hanging round lanterns and plum blossoms. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of any existing artwork or phot"
+  },
+  {
+   "no": 62,
+   "id": "scape_tr_iznik_istanbul",
+   "ko": "이즈닉 이스탄불",
+   "vi": "Gạch Iznik: Istanbul",
+   "file": "review/20261213_scape_tr_iznik_istanbul.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Turkish İznik ceramic tiles with cobalt, turquoise, emerald and bole red on white. Scene: Istanbul skyline with a great mosque dome and slender minarets above the Bosphorus with a ferry and seagulls, tulip borders. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, n"
   }
  ]
 }
