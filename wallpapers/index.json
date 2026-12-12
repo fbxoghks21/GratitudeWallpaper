@@ -1,39 +1,300 @@
 {
-  "walls": [
-    {"id": "jeju_sunrise", "ko": "제주 해안 일출", "vi": "Bình minh biển Jeju", "file": "jeju_sunrise.jpg", "cat": "photo", "best": true},
-    {"id": "jeju_haenyeo", "ko": "제주 해녀", "vi": "Haenyeo Jeju", "file": "jeju_haenyeo.jpg", "cat": "photo", "best": true},
-    {"id": "jeju_seongsan", "ko": "성산일출봉", "vi": "Đỉnh Seongsan", "file": "jeju_seongsan.jpg", "cat": "photo", "best": true},
-    {"id": "jeju_hallabong", "ko": "제주 한라봉", "vi": "Hallabong Jeju", "file": "jeju_hallabong.jpg", "cat": "photo"},
-    {"id": "paint_camellia", "ko": "동백꽃 유화", "vi": "Hoa trà sơn dầu", "file": "paint_camellia.jpg", "cat": "art", "best": true},
-    {"id": "paint_canola", "ko": "유채꽃 언덕", "vi": "Đồi hoa cải vàng", "file": "paint_canola.jpg", "cat": "art"},
-    {"id": "paint_basalt_waves", "ko": "현무암 파도", "vi": "Sóng và đá bazan", "file": "paint_basalt_waves.jpg", "cat": "art"},
-    {"id": "paint_oreum_sunset", "ko": "오름 노을", "vi": "Hoàng hôn trên đồi Oreum", "file": "paint_oreum_sunset.jpg", "cat": "art", "best": true},
-    {"id": "paint_palm_sunset", "ko": "야자수 노을", "vi": "Hoàng hôn hàng dừa", "file": "paint_palm_sunset.jpg", "cat": "art", "best": true},
-    {"id": "paint_jejuma", "ko": "제주마", "vi": "Ngựa Jeju", "file": "paint_jejuma.jpg", "cat": "animal", "best": true},
-    {"id": "paint_dolphins", "ko": "남방큰돌고래", "vi": "Cá heo Jeju", "file": "paint_dolphins.jpg", "cat": "animal", "best": true},
-    {"id": "paint_roe_deer", "ko": "한라산 노루", "vi": "Hoẵng núi Hallasan", "file": "paint_roe_deer.jpg", "cat": "animal"},
-    {"id": "paint_black_pig", "ko": "제주 흑돼지", "vi": "Heo đen Jeju", "file": "paint_black_pig.jpg", "cat": "animal"},
-    {"id": "paint_fairy_pitta", "ko": "팔색조", "vi": "Chim đuôi cụt tám màu", "file": "paint_fairy_pitta.jpg", "cat": "animal"},
-    {"id": "paint_black_cattle", "ko": "제주 흑우", "vi": "Bò đen Jeju", "file": "paint_black_cattle.jpg", "cat": "animal"},
-    {"id": "paint_haenyeo", "ko": "물질하는 해녀", "vi": "Haenyeo lặn biển", "file": "paint_haenyeo.jpg", "cat": "art", "best": true},
-    {"id": "anime_baby_bunny", "ko": "토끼옷 아기", "vi": "Em bé áo thỏ", "file": "anime_baby_bunny.jpg", "cat": "anime"},
-    {"id": "animal_puppy_scarf", "ko": "목도리 강아지", "vi": "Cún con quàng khăn", "file": "animal_puppy_scarf.jpg", "cat": "animal"},
-    {"id": "animal_kitten_teacup", "ko": "찻잔 아기 고양이", "vi": "Mèo con trong tách trà", "file": "animal_kitten_teacup.jpg", "cat": "animal"},
-    {"id": "anime_plant_succulent", "ko": "반려 다육이", "vi": "Cây sen đá dễ thương", "file": "anime_plant_succulent.jpg", "cat": "anime"},
-    {"id": "art_poster_child", "ko": "코발트 단발 아이", "vi": "Bé tóc xanh ôm gấu", "file": "art_poster_child.jpg", "cat": "art"},
-    {"id": "art_poster_puppy", "ko": "파란 목도리 강아지", "vi": "Cún khăn xanh", "file": "art_poster_puppy.jpg", "cat": "art"},
-    {"id": "art_poster_kitten", "ko": "빨간 찻잔 고양이", "vi": "Mèo con tách đỏ", "file": "art_poster_kitten.jpg", "cat": "art"},
-    {"id": "art_poster_succulent", "ko": "파란 화분 다육이", "vi": "Sen đá chậu xanh", "file": "art_poster_succulent.jpg", "cat": "art"},
-    {"id": "photo_runner_woman_sunrise", "ko": "해 뜨는 바닷길 러너", "vi": "Chạy bộ lúc bình minh", "file": "photo_runner_woman_sunrise.jpg", "cat": "photo"},
-    {"id": "photo_jump_man_sunset", "ko": "노을 능선 점프", "vi": "Bật nhảy trên đỉnh núi", "file": "photo_jump_man_sunset.jpg", "cat": "photo"},
-    {"id": "photo_xmas_village", "ko": "크리스마스 이브 눈 마을", "vi": "Làng tuyết đêm Giáng sinh", "file": "photo_xmas_village.jpg", "cat": "photo"},
-    {"id": "art_snow_cabin", "ko": "눈 숲속 오두막", "vi": "Căn nhà gỗ trong rừng tuyết", "file": "art_snow_cabin.jpg", "cat": "art"},
-    {"id": "anime_cocoa_window", "ko": "눈 오는 창가 코코아", "vi": "Ca cacao bên cửa sổ tuyết", "file": "anime_cocoa_window.jpg", "cat": "anime"},
-    {"id": "animal_snow_fox", "ko": "눈 속 붉은 여우", "vi": "Cáo đỏ trong tuyết", "file": "animal_snow_fox.jpg", "cat": "animal"},
-    {"id": "art_pencil_baby", "ko": "색연필 토끼옷 아기", "vi": "Em bé áo thỏ (bút chì màu)", "file": "art_pencil_baby.jpg", "cat": "art"},
-    {"id": "art_pencil_puppy", "ko": "색연필 목도리 강아지", "vi": "Cún con quàng khăn (bút chì màu)", "file": "art_pencil_puppy.jpg", "cat": "art"},
-    {"id": "art_pencil_kitten", "ko": "색연필 찻잔 고양이", "vi": "Mèo con tách trà (bút chì màu)", "file": "art_pencil_kitten.jpg", "cat": "art"},
-    {"id": "art_pencil_succulent", "ko": "색연필 반려 다육이", "vi": "Sen đá dễ thương (bút chì màu)", "file": "art_pencil_succulent.jpg", "cat": "art"},
-    {"id": "photo_yoga_woman_cliff", "ko": "절벽 위 요가", "vi": "Yoga trên vách đá", "file": "photo_yoga_woman_cliff.jpg", "cat": "photo"}
-  ]
+ "walls": [
+  {
+   "id": "jeju_sunrise",
+   "ko": "제주 해안 일출",
+   "vi": "Bình minh biển Jeju",
+   "file": "jeju_sunrise.jpg",
+   "cat": "photo",
+   "best": true
+  },
+  {
+   "id": "jeju_haenyeo",
+   "ko": "제주 해녀",
+   "vi": "Haenyeo Jeju",
+   "file": "jeju_haenyeo.jpg",
+   "cat": "photo",
+   "best": true
+  },
+  {
+   "id": "jeju_seongsan",
+   "ko": "성산일출봉",
+   "vi": "Đỉnh Seongsan",
+   "file": "jeju_seongsan.jpg",
+   "cat": "photo",
+   "best": true
+  },
+  {
+   "id": "jeju_hallabong",
+   "ko": "제주 한라봉",
+   "vi": "Hallabong Jeju",
+   "file": "jeju_hallabong.jpg",
+   "cat": "photo"
+  },
+  {
+   "id": "paint_camellia",
+   "ko": "동백꽃 유화",
+   "vi": "Hoa trà sơn dầu",
+   "file": "paint_camellia.jpg",
+   "cat": "art",
+   "best": true
+  },
+  {
+   "id": "paint_canola",
+   "ko": "유채꽃 언덕",
+   "vi": "Đồi hoa cải vàng",
+   "file": "paint_canola.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "paint_basalt_waves",
+   "ko": "현무암 파도",
+   "vi": "Sóng và đá bazan",
+   "file": "paint_basalt_waves.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "paint_oreum_sunset",
+   "ko": "오름 노을",
+   "vi": "Hoàng hôn trên đồi Oreum",
+   "file": "paint_oreum_sunset.jpg",
+   "cat": "art",
+   "best": true
+  },
+  {
+   "id": "paint_palm_sunset",
+   "ko": "야자수 노을",
+   "vi": "Hoàng hôn hàng dừa",
+   "file": "paint_palm_sunset.jpg",
+   "cat": "art",
+   "best": true
+  },
+  {
+   "id": "paint_jejuma",
+   "ko": "제주마",
+   "vi": "Ngựa Jeju",
+   "file": "paint_jejuma.jpg",
+   "cat": "animal",
+   "best": true
+  },
+  {
+   "id": "paint_dolphins",
+   "ko": "남방큰돌고래",
+   "vi": "Cá heo Jeju",
+   "file": "paint_dolphins.jpg",
+   "cat": "animal",
+   "best": true
+  },
+  {
+   "id": "paint_roe_deer",
+   "ko": "한라산 노루",
+   "vi": "Hoẵng núi Hallasan",
+   "file": "paint_roe_deer.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "paint_black_pig",
+   "ko": "제주 흑돼지",
+   "vi": "Heo đen Jeju",
+   "file": "paint_black_pig.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "paint_fairy_pitta",
+   "ko": "팔색조",
+   "vi": "Chim đuôi cụt tám màu",
+   "file": "paint_fairy_pitta.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "paint_black_cattle",
+   "ko": "제주 흑우",
+   "vi": "Bò đen Jeju",
+   "file": "paint_black_cattle.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "paint_haenyeo",
+   "ko": "물질하는 해녀",
+   "vi": "Haenyeo lặn biển",
+   "file": "paint_haenyeo.jpg",
+   "cat": "art",
+   "best": true
+  },
+  {
+   "id": "anime_baby_bunny",
+   "ko": "토끼옷 아기",
+   "vi": "Em bé áo thỏ",
+   "file": "anime_baby_bunny.jpg",
+   "cat": "anime"
+  },
+  {
+   "id": "animal_puppy_scarf",
+   "ko": "목도리 강아지",
+   "vi": "Cún con quàng khăn",
+   "file": "animal_puppy_scarf.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "animal_kitten_teacup",
+   "ko": "찻잔 아기 고양이",
+   "vi": "Mèo con trong tách trà",
+   "file": "animal_kitten_teacup.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "anime_plant_succulent",
+   "ko": "반려 다육이",
+   "vi": "Cây sen đá dễ thương",
+   "file": "anime_plant_succulent.jpg",
+   "cat": "anime"
+  },
+  {
+   "id": "art_poster_child",
+   "ko": "코발트 단발 아이",
+   "vi": "Bé tóc xanh ôm gấu",
+   "file": "art_poster_child.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_poster_puppy",
+   "ko": "파란 목도리 강아지",
+   "vi": "Cún khăn xanh",
+   "file": "art_poster_puppy.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_poster_kitten",
+   "ko": "빨간 찻잔 고양이",
+   "vi": "Mèo con tách đỏ",
+   "file": "art_poster_kitten.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_poster_succulent",
+   "ko": "파란 화분 다육이",
+   "vi": "Sen đá chậu xanh",
+   "file": "art_poster_succulent.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "photo_runner_woman_sunrise",
+   "ko": "해 뜨는 바닷길 러너",
+   "vi": "Chạy bộ lúc bình minh",
+   "file": "photo_runner_woman_sunrise.jpg",
+   "cat": "photo"
+  },
+  {
+   "id": "photo_jump_man_sunset",
+   "ko": "노을 능선 점프",
+   "vi": "Bật nhảy trên đỉnh núi",
+   "file": "photo_jump_man_sunset.jpg",
+   "cat": "photo"
+  },
+  {
+   "id": "photo_xmas_village",
+   "ko": "크리스마스 이브 눈 마을",
+   "vi": "Làng tuyết đêm Giáng sinh",
+   "file": "photo_xmas_village.jpg",
+   "cat": "photo"
+  },
+  {
+   "id": "art_snow_cabin",
+   "ko": "눈 숲속 오두막",
+   "vi": "Căn nhà gỗ trong rừng tuyết",
+   "file": "art_snow_cabin.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "anime_cocoa_window",
+   "ko": "눈 오는 창가 코코아",
+   "vi": "Ca cacao bên cửa sổ tuyết",
+   "file": "anime_cocoa_window.jpg",
+   "cat": "anime"
+  },
+  {
+   "id": "animal_snow_fox",
+   "ko": "눈 속 붉은 여우",
+   "vi": "Cáo đỏ trong tuyết",
+   "file": "animal_snow_fox.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "art_pencil_baby",
+   "ko": "색연필 토끼옷 아기",
+   "vi": "Em bé áo thỏ (bút chì màu)",
+   "file": "art_pencil_baby.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_pencil_puppy",
+   "ko": "색연필 목도리 강아지",
+   "vi": "Cún con quàng khăn (bút chì màu)",
+   "file": "art_pencil_puppy.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_pencil_kitten",
+   "ko": "색연필 찻잔 고양이",
+   "vi": "Mèo con tách trà (bút chì màu)",
+   "file": "art_pencil_kitten.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_pencil_succulent",
+   "ko": "색연필 반려 다육이",
+   "vi": "Sen đá dễ thương (bút chì màu)",
+   "file": "art_pencil_succulent.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "photo_yoga_woman_cliff",
+   "ko": "절벽 위 요가",
+   "vi": "Yoga trên vách đá",
+   "file": "photo_yoga_woman_cliff.jpg",
+   "cat": "photo"
+  },
+  {
+   "id": "art_najeon_mugunghwa",
+   "ko": "자개 무궁화",
+   "vi": "Hoa Mugunghwa khảm xà cừ",
+   "file": "art_najeon_mugunghwa.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_crane",
+   "ko": "자개 학과 소나무",
+   "vi": "Hạc và thông khảm xà cừ",
+   "file": "art_najeon_crane.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_tiger",
+   "ko": "자개 까치호랑이",
+   "vi": "Hổ và chim ác là khảm xà cừ",
+   "file": "art_najeon_tiger.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_phoenix",
+   "ko": "자개 봉황과 모란",
+   "vi": "Phượng hoàng và mẫu đơn khảm xà cừ",
+   "file": "art_najeon_phoenix.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_moonjar",
+   "ko": "자개 달항아리",
+   "vi": "Bình trăng khảm xà cừ",
+   "file": "art_najeon_moonjar.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "art_najeon_palace",
+   "ko": "자개 경회루",
+   "vi": "Lầu Gyeonghoeru khảm xà cừ",
+   "file": "art_najeon_palace.jpg",
+   "cat": "art"
+  }
+ ]
 }
