@@ -24,6 +24,10 @@ object Prefs {
     fun bgId(ctx: Context): String = sp(ctx).getString("bg", "sunset") ?: "sunset"
     fun setBgId(ctx: Context, v: String) = sp(ctx).edit().putString("bg", v).apply()
 
+    /** 배경을 "적용"할 때마다 1씩 올라가요. 배경화면이 이걸 보고 방금 고른 그림을 먼저 보여 줘요 */
+    fun pickStamp(ctx: Context): Long = sp(ctx).getLong("pick_stamp", 0L)
+    fun bumpPickStamp(ctx: Context) { sp(ctx).edit().putLong("pick_stamp", pickStamp(ctx) + 1).commit() }
+
     fun custom(ctx: Context): List<String> =
         (sp(ctx).getString("custom", "") ?: "").split("\n").filter { it.isNotBlank() }
     fun setCustom(ctx: Context, list: List<String>) =
