@@ -697,6 +697,71 @@
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "An original artwork in the style of Peruvian Andean handwoven textile: tightly woven alpaca wool with vibrant red, magenta, orange, golden yellow and deep green bands, geometric diamond motifs, stylized llamas, condors and mountain shapes, visible weave texture and fringe-free edges, warm natural li",
    "published": "2026-12-13"
+  },
+  {
+   "no": 53,
+   "id": "scape_kr_najeon_seoul",
+   "ko": "자개 경복궁 달밤",
+   "vi": "Cảnh Phúc Cung đêm trăng khảm xà cừ",
+   "file": "review/20261213_scape_kr_najeon_seoul.jpg",
+   "cat": "najeon",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Korean traditional najeonchilgi (mother-of-pearl inlay on black lacquer): deep glossy jet-black lacquer, all motifs made of iridescent abalone and pearl shell pieces with fine cracked-shell texture and thin cut-thread lines, shimmering pink, mint, lavender and silver-blue nacre, subtle gold accents."
+  },
+  {
+   "no": 54,
+   "id": "scape_kr_minhwa_jeju",
+   "ko": "민화 성산일출봉",
+   "vi": "Tranh dân gian: núi Seongsan Ilchulbong",
+   "file": "review/20261213_scape_kr_minhwa_jeju.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Korean minhwa folk painting with rich mineral pigments (jinchae) on textured hanji paper. Scene: Jeju's Seongsan Ilchulbong crater peak rising from the sea at sunrise, a field of yellow canola flowers in front, stylized waves and auspicious clouds. Vertical 9:16 phone wallpaper. Recognizable real pl"
+  },
+  {
+   "no": 55,
+   "id": "scape_kr_jogakbo_busan",
+   "ko": "조각보 감천문화마을",
+   "vi": "Jogakbo: làng văn hóa Gamcheon Busan",
+   "file": "review/20261213_scape_kr_jogakbo_busan.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Korean jogakbo patchwork of translucent ramie (mosi) pieces stitched together with fine seams, sunlight glowing through. Scene: Busan Gamcheon Culture Village's colorful hillside houses stepping down to the blue sea, each house a pastel fabric patch. Vertical 9:16 phone wallpaper. Recognizable real "
+  },
+  {
+   "no": 56,
+   "id": "scape_kr_celadon_gyeongju",
+   "ko": "청자 상감 불국사",
+   "vi": "Gốm men ngọc: chùa Bulguksa",
+   "file": "review/20261213_scape_kr_celadon_gyeongju.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Korean Goryeo celadon with sanggam inlay: jade-green crackled glaze with inlaid white and black lines. Scene: Gyeongju Bulguksa temple's stone stairways and the Dabotap and Seokgatap stone pagodas, pine trees and drifting clouds, as if inlaid on a curved vessel. Vertical 9:16 phone wallpaper. Recogn"
+  },
+  {
+   "no": 57,
+   "id": "scape_vn_dongho_hanoi",
+   "ko": "동호 목판화 호안끼엠",
+   "vi": "Tranh Đông Hồ: Hồ Gươm",
+   "file": "review/20261213_scape_vn_dongho_hanoi.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Vietnamese Đông Hồ folk woodblock print on dó paper coated with shimmering điệp seashell powder, natural mineral colors and bold black outlines. Scene: Hanoi's Hoan Kiem Lake with the Turtle Tower on its islet, the red Huc bridge, willow branches and flame-tree blossoms. Vertical 9:16 phone wallpape"
   }
  ]
 }
