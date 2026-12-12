@@ -95,6 +95,7 @@ class MainActivity : Activity() {
             "cat_animal" to "🐾 동물",
             "cat_photo" to "📷 사진",
             "cat_art" to "🎨 그림",
+            "cat_najeon" to "🐚 자개",
             "cat_anime" to "✨ 애니",
             "cat_live" to "🌊 라이브",
             "cat_simple" to "🌿 심플",
@@ -158,6 +159,7 @@ class MainActivity : Activity() {
             "cat_animal" to "🐾 Động vật",
             "cat_photo" to "📷 Ảnh",
             "cat_art" to "🎨 Tranh",
+            "cat_najeon" to "🐚 Khảm xà cừ",
             "cat_anime" to "✨ Hoạt hình",
             "cat_live" to "🌊 Động",
             "cat_simple" to "🌿 Đơn giản",
@@ -185,7 +187,7 @@ class MainActivity : Activity() {
     private var cat = "all"
     private var newComments = 0
     private var pendingApply = false
-    private val cats = listOf("best", "photo", "art", "anime", "animal", "simple")
+    private val cats = listOf("best", "photo", "art", "najeon", "anime", "animal", "simple")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -255,6 +257,7 @@ class MainActivity : Activity() {
         cats.chunked(3).forEach { rowKeys ->
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             rowKeys.forEach { key -> row.addView(catTile(key, bg), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }
+            repeat(3 - rowKeys.size) { row.addView(View(this), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }
             col.addView(row, full(top = 8))
         }
 
@@ -407,8 +410,8 @@ class MainActivity : Activity() {
             setPadding(dp(4), 0, dp(4), 0)
         }
         // 사진 대신 아이콘: 비슷한 사진이 여러 장 겹쳐 보이지 않게
-        val icons = mapOf("best" to "⭐", "photo" to "📷", "art" to "🎨", "anime" to "🎬", "animal" to "🐾", "simple" to "🌿")
-        val tints = mapOf("best" to "#FBEFC8", "photo" to "#DCE8F2", "art" to "#F6E3CF", "anime" to "#EFE0F3", "animal" to "#D7EEEA", "simple" to "#E2EEDB")
+        val icons = mapOf("best" to "⭐", "photo" to "📷", "art" to "🎨", "najeon" to "🐚", "anime" to "🎬", "animal" to "🐾", "simple" to "🌿")
+        val tints = mapOf("best" to "#FBEFC8", "photo" to "#DCE8F2", "art" to "#F6E3CF", "najeon" to "#2B2622", "anime" to "#EFE0F3", "animal" to "#D7EEEA", "simple" to "#E2EEDB")
         val icon = TextView(this).apply {
             text = icons[key] ?: "🖼️"
             textSize = 34f
