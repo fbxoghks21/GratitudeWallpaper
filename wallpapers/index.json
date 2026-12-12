@@ -407,6 +407,76 @@
    "vi": "Gạch men Iznik hoa tulip",
    "file": "craft_tr_iznik.jpg",
    "cat": "art"
+  },
+  {
+   "id": "craft_in_madhubani",
+   "ko": "마두바니 공작새",
+   "vi": "Tranh Madhubani: chim công",
+   "file": "craft_in_madhubani.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_nl_delft",
+   "ko": "델프트 블루 풍차",
+   "vi": "Gốm Delft xanh: cối xay gió",
+   "file": "craft_nl_delft.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_mx_talavera",
+   "ko": "탈라베라 도자기 문양",
+   "vi": "Gốm Talavera Mexico",
+   "file": "craft_mx_talavera.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_ua_petrykivka",
+   "ko": "페트리킵카 꽃그림",
+   "vi": "Tranh hoa Petrykivka",
+   "file": "craft_ua_petrykivka.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_kr_celadon",
+   "ko": "고려청자 상감 학",
+   "vi": "Gốm men ngọc Goryeo khảm hạc",
+   "file": "craft_kr_celadon.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_ir_miniature",
+   "ko": "페르시아 미니어처 정원",
+   "vi": "Tranh tiểu họa Ba Tư: khu vườn",
+   "file": "craft_ir_miniature.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_ma_zellige",
+   "ko": "모로코 젤리즈 타일",
+   "vi": "Gạch Zellige Maroc",
+   "file": "craft_ma_zellige.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_vn_sonmai_eggshell",
+   "ko": "썬마이 계란껍질 옻칠",
+   "vi": "Sơn mài khảm vỏ trứng",
+   "file": "craft_vn_sonmai_eggshell.jpg",
+   "cat": "najeon"
+  },
+  {
+   "id": "craft_id_batik",
+   "ko": "인도네시아 바틱",
+   "vi": "Vải Batik Indonesia",
+   "file": "craft_id_batik.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_pe_textile",
+   "ko": "페루 안데스 직물",
+   "vi": "Dệt Andes Peru",
+   "file": "craft_pe_textile.jpg",
+   "cat": "art"
   }
  ]
 }
