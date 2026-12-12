@@ -260,6 +260,78 @@
    "tool": "gemini",
    "ref": "colors: 사용자 제공 색연필 캡처(2026-12-12) + 롱이살림 쇼츠 https://www.youtube.com/shorts/HajX9sYqxT0",
    "published": "2026-12-12"
+  },
+  {
+   "no": 21,
+   "id": "art_najeon_mugunghwa",
+   "ko": "자개 무궁화",
+   "vi": "Hoa Mugunghwa khảm xà cừ",
+   "file": "review/20261212_1240_art_najeon_mugunghwa.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 22,
+   "id": "art_najeon_crane",
+   "ko": "자개 학과 소나무",
+   "vi": "Hạc và thông khảm xà cừ",
+   "file": "review/20261212_1240_art_najeon_crane.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 23,
+   "id": "art_najeon_tiger",
+   "ko": "자개 까치호랑이",
+   "vi": "Hổ và chim ác là khảm xà cừ",
+   "file": "review/20261212_1240_art_najeon_tiger.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 24,
+   "id": "art_najeon_phoenix",
+   "ko": "자개 봉황과 모란",
+   "vi": "Phượng hoàng và mẫu đơn khảm xà cừ",
+   "file": "review/20261212_1240_art_najeon_phoenix.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 25,
+   "id": "art_najeon_moonjar",
+   "ko": "자개 달항아리",
+   "vi": "Bình trăng khảm xà cừ",
+   "file": "review/20261212_1240_art_najeon_moonjar.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
+  },
+  {
+   "no": 26,
+   "id": "art_najeon_palace",
+   "ko": "자개 경회루",
+   "vi": "Lầu Gyeonghoeru khảm xà cừ",
+   "file": "review/20261212_1240_art_najeon_palace.jpg",
+   "cat": "art",
+   "chapter": "자개(나전칠기) 우리나라 상징",
+   "made": "2026-12-12",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 소나무·사슴 나전칠기 사진"
   }
  ]
 }
