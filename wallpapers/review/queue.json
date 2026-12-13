@@ -1056,6 +1056,71 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "Korean traditional embroidery (jasu) close-up: on deep indigo-navy silk, lush peonies in pink, crimson and white with soft green leaves, and two butterflies, stitched with glossy silk floss in long an"
+  },
+  {
+   "no": 79,
+   "id": "craft_cn_cloisonne",
+   "ko": "중국 칠보 연꽃 넝쿨",
+   "vi": "Men lam Cảnh Thái Trung Quốc: dây sen",
+   "file": "review/20261213_craft_cn_cloisonne.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Chinese cloisonné enamel close-up: a round vase surface where thin raised gold wires form scrolling lotus vines, filled with glossy turquoise-blue enamel ground, lotus blossoms in coral red, pink, whi"
+  },
+  {
+   "no": 80,
+   "id": "craft_in_blockprint",
+   "ko": "인도 목판 날염 면직물",
+   "vi": "Vải in khuôn gỗ Ấn Độ",
+   "file": "review/20261213_craft_in_blockprint.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Indian hand block-printed cotton fabric (dabu/bagru style) laid flat: repeating motifs of small flowers, vines and paisley-like buds printed with carved wooden blocks in indigo blue and madder red on "
+  },
+  {
+   "no": 81,
+   "id": "space_najeon_milkyway",
+   "ko": "자개 나전칠기 은하수와 별자리",
+   "vi": "Dải Ngân Hà khảm xà cừ sơn mài",
+   "file": "review/20261213_space_najeon_milkyway.jpg",
+   "cat": "najeon",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "Korean najeon mother-of-pearl lacquerware depicting the cosmos: on a glossy deep black lacquer panel, the Milky Way flows diagonally across the upper part as a river of inlaid iridescent abalone and m"
+  },
+  {
+   "no": 82,
+   "id": "space_bluewhite_nebula",
+   "ko": "청화백자 소용돌이 성운",
+   "vi": "Tinh vân xoáy vẽ men lam gốm trắng",
+   "file": "review/20261213_space_bluewhite_nebula.jpg",
+   "cat": "art",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "a swirling spiral nebula painted like Korean/Chinese blue-and-white porcelain (cheonghwa baekja): expressive cobalt-blue brushstrokes and washes of varying depth on a smooth milky-white glazed porcela"
+  },
+  {
+   "no": 83,
+   "id": "space_stainedglass_solar",
+   "ko": "스테인드글라스 태양계",
+   "vi": "Hệ Mặt Trời kính màu",
+   "file": "review/20261213_space_stainedglass_solar.jpg",
+   "cat": "art",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "a stained glass window of the solar system: a glowing golden-orange sun near the top, colorful planets of jewel-toned glass (ruby, amber, emerald, sapphire, violet) on concentric curved orbit lines ma"
   }
  ]
 }
