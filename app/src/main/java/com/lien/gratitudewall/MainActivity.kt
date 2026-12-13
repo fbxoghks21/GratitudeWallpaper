@@ -524,13 +524,8 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 광고 보고 보관함에 담기 (가득 차면 보관함 열기) */
+    /** 광고 보고 보관함에 담기 (개수 제한 없음) */
     private fun collect(bg: Bg) {
-        if (Prefs.saved(this).size >= Prefs.MAX_SAVED) {
-            toast(s("full").format(Prefs.MAX_SAVED))
-            openCollection()
-            return
-        }
         withRewardedAd {
             Prefs.addSaved(this, bg.id)
             toast(s("collected"))
