@@ -32,6 +32,21 @@ object Prefs {
     }
     fun pickPhrase(ctx: Context): String = sp(ctx).getString("pick_phrase", "") ?: ""
 
+    /** 배경 선물: 광고를 끝까지 볼 때마다 한 칸씩, GIFT_GOAL칸을 채우면 배경 하나를 골라 받아요 */
+    const val GIFT_GOAL = 5
+    fun giftProgress(ctx: Context): Int = sp(ctx).getInt("gift_progress", 0).coerceIn(0, GIFT_GOAL - 1)
+    fun giftsReady(ctx: Context): Int = sp(ctx).getInt("gifts_ready", 0)
+    /** 한 칸 채우기. 다 채우면 true (선물 하나가 생기고 진행은 0으로) */
+    fun addGiftStep(ctx: Context): Boolean {
+        var p = giftProgress(ctx) + 1
+        var ready = giftsReady(ctx)
+        val done = p >= GIFT_GOAL
+        if (done) { p = 0; ready += 1 }
+        sp(ctx).edit().putInt("gift_progress", p).putInt("gifts_ready", ready).apply()
+        return done
+    }
+    fun useGift(ctx: Context) = sp(ctx).edit().putInt("gifts_ready", (giftsReady(ctx) - 1).coerceAtLeast(0)).apply()
+
     fun custom(ctx: Context): List<String> =
         (sp(ctx).getString("custom", "") ?: "").split("\n").filter { it.isNotBlank() }
     fun setCustom(ctx: Context, list: List<String>) =
@@ -297,7 +312,12 @@ object Renderer {
         if (text.isBlank()) return
         val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
-            textSize = w * 0.046f
+            // 긴 문장은 글자를 조금 줄여 3~4줄 안에 들어가게
+            textSize = w * when {
+                text.length > 60 -> 0.038f
+                text.length > 40 -> 0.042f
+                else -> 0.046f
+            }
             typeface = Typeface.create(Typeface.SERIF, Typeface.NORMAL)
             setShadowLayer(w * 0.01f, 0f, 0f, Color.argb(90, 0, 0, 0))
         }
@@ -311,7 +331,7 @@ object Renderer {
         val bottom = h * 0.86f          // 잠금화면 아래쪽 손전등/카메라 버튼 위
         val top = bottom - (layout.height + pad * 2)
         val left = (w - boxW) / 2f
-        val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(50, 0, 0, 0) }
+        val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(110, 0, 0, 0) }   // 밝은 배경에서도 글이 잘 보이게 (약 43%)
         c.drawRoundRect(RectF(left, top, left + boxW, bottom), w * 0.05f, w * 0.05f, boxPaint)
         c.save()
         c.translate(left + (boxW - textW) / 2f, top + pad)

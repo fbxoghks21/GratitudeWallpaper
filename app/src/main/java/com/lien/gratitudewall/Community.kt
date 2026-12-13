@@ -217,6 +217,29 @@ object Community {
         }
     }
 
+    /**
+     * 이번 주(월요일부터) 배경별로 몇 번 적용됐는지. BEST를 '많이 고른 순'으로 줄 세우는 데만 써요.
+     * 숫자는 화면에 보여 주지 않아요. 읽지 못하면(인터넷, 보안 규칙) null.
+     */
+    fun weeklyApplies(ctx: Context, done: (Map<String, Int>?) -> Unit) {
+        init(ctx)
+        val (start, _) = weekRange(0)
+        db().collection("views")
+            .whereGreaterThanOrEqualTo("at", start)
+            .limit(3000)
+            .get()
+            .addOnSuccessListener { snap ->
+                val counts = HashMap<String, Int>()
+                snap.documents.forEach { d ->
+                    if (d.getString("kind") != "live") return@forEach
+                    val bg = d.getString("bg") ?: return@forEach
+                    counts[bg] = (counts[bg] ?: 0) + 1
+                }
+                done(counts)
+            }
+            .addOnFailureListener { done(null) }
+    }
+
     fun like(ctx: Context, postId: String, done: (Boolean) -> Unit) = bump(ctx, postId, "likes", "likes", done)
     fun report(ctx: Context, postId: String, done: (Boolean) -> Unit) = bump(ctx, postId, "reports", "reports", done)
 
