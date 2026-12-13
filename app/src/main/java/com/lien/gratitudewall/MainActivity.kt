@@ -82,6 +82,7 @@ class MainActivity : Activity() {
             "apply" to "③ 적용하기",
             "live" to "▶ 광고 보고 이 배경 받기",
             "applyFree" to "배경화면 적용하기",
+            "backAgain" to "한 번 더 누르면 앱이 닫혀요",
             "ownedNote" to "받은 배경이라 광고 없이 적용돼요",
             "adStep" to "%d/%d · %d번 더 보면 이 배경을 받아요",
             "unlocked" to "배경을 받았어요 ✓ 보관함에서 광고 없이 다시 쓸 수 있어요",
@@ -194,6 +195,7 @@ class MainActivity : Activity() {
             "apply" to "③ Áp dụng",
             "live" to "▶ Xem quảng cáo để nhận hình nền này",
             "applyFree" to "Áp dụng hình nền",
+            "backAgain" to "Bấm lại một lần nữa để thoát",
             "ownedNote" to "Hình nền đã nhận, áp dụng không cần quảng cáo",
             "adStep" to "%d/%d · Xem thêm %d lần để nhận hình nền này",
             "unlocked" to "Đã nhận hình nền ✓ Có thể dùng lại trong bộ sưu tập mà không cần quảng cáo",
@@ -300,6 +302,8 @@ class MainActivity : Activity() {
     private var rewardedAd: RewardedAd? = null
     private var adLoading = false
     private var tab = TAB_TODAY                 // 아래 탭: today / bg / phrase / share
+    private val tabHistory = ArrayDeque<String>()   // 뒤로가기로 하나씩 돌아갈 탭 순서
+    private var lastBackAt = 0L                 // 첫 화면에서 뒤로가기를 두 번 눌러야 나가요
     private var bgCat = "best"                  // 배경 탭에서 고른 카테고리
     private var applyCounts: Map<String, Int>? = null   // BEST 정렬용 (이번 주 적용 수, 숫자는 안 보여요)
     private var countsAsked = false
@@ -368,7 +372,7 @@ class MainActivity : Activity() {
         pendingPreview = null
         phrase = preview ?: Phrases.random(this, phrase)
         // 보관함·내 문장에서 고르고 돌아오면 오늘 탭 미리보기로 (적용 버튼이 바로 아래에 있어요)
-        if (preview != null || pendingApply) tab = TAB_TODAY
+        if (preview != null || pendingApply) goTab(TAB_TODAY)
         pendingApply = false
         build()
         Community.countNewComments(this) { n ->
@@ -379,11 +383,35 @@ class MainActivity : Activity() {
         }
     }
 
+    /** 탭 옮기기: 지금 탭을 기억해 두었다가 뒤로가기로 돌아와요 */
+    private fun goTab(t: String) {
+        if (t == tab) return
+        tabHistory.addLast(tab)
+        while (tabHistory.size > 10) tabHistory.removeFirst()
+        tab = t
+        build()
+    }
+
+    /** 뒤로가기: 앞에 보던 탭으로 하나씩 → 오늘 탭 → 오늘 탭에서 2초 안에 한 번 더 누르면 나가요 */
     override fun onBackPressed() {
+        val prev = tabHistory.removeLastOrNull()
+        if (prev != null) {
+            tab = prev
+            build()
+            return
+        }
         if (tab != TAB_TODAY) {
             tab = TAB_TODAY
             build()
-        } else super.onBackPressed()
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (now - lastBackAt < 2000) {
+            super.onBackPressed()
+        } else {
+            lastBackAt = now
+            toast(s("backAgain"))
+        }
     }
 
     // ---------------- 화면 ----------------
@@ -423,10 +451,7 @@ class MainActivity : Activity() {
                 minimumHeight = dp(52)
                 contentDescription = s("tab_$key")
                 setOnClickListener {
-                    if (tab != key) {
-                        tab = key
-                        build()
-                    }
+                    goTab(key)
                 }
             }
             item.addView(label(icon, 20f, if (on) ACCENT else MUTED).apply { gravity = Gravity.CENTER })
@@ -484,7 +509,7 @@ class MainActivity : Activity() {
         }
 
         // 오늘 감사 한 줄 → 문장 탭 입력창
-        col.addView(rowCard(s("writeToday"), s("go")) { tab = TAB_PHRASE; focusWrite = true; build() }, full(top = 16))
+        col.addView(rowCard(s("writeToday"), s("go")) { focusWrite = true; goTab(TAB_PHRASE) }, full(top = 16))
 
         // 나눔 소식 한 줄 (광고를 보면 기부된다는 말은 쓰지 않아요)
         val who = Donation.recipient(lang)
@@ -492,7 +517,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             maxLines = 1; ellipsize = TextUtils.TruncateAt.END
             minHeight = dp(48)
-            setOnClickListener { tab = TAB_SHARE; build() }
+            setOnClickListener { goTab(TAB_SHARE) }
         }, full(top = 6))
 
         // 테스트 광고를 쓰는 동안에만 보여요 (진짜 광고 단위로 바꾸면 자동으로 사라져요)
@@ -580,8 +605,7 @@ class MainActivity : Activity() {
             contentDescription = b.name(lang)
             setOnClickListener {
                 Prefs.setBgId(this@MainActivity, b.id)
-                tab = TAB_TODAY
-                build()
+                goTab(TAB_TODAY)
             }
             setOnLongClickListener { showBigPreview(b); true }
         }, LinearLayout.LayoutParams(MATCH_PARENT, dp(300)))
@@ -613,8 +637,7 @@ class MainActivity : Activity() {
         box.addView(button(s("pickThis"), GOLD) {
             dialog.dismiss()
             Prefs.setBgId(this, b.id)
-            tab = TAB_TODAY
-            build()
+            goTab(TAB_TODAY)
         }, full(top = 10))
         dialog.show()
     }
