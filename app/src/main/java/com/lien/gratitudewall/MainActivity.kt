@@ -61,7 +61,7 @@ class MainActivity : Activity() {
         "ko" to mapOf(
             "title" to "감사 배경화면",
             "tag" to "화면을 켤 때마다, 감사 한 줄",
-            "tapPreview" to "미리보기를 누르면 문구가 바뀌어요",
+            "tapPreview" to "미리보기를 누르면 문장이 바뀌어요",
             "pick" to "① 배경 고르기",
             "mine" to "② 나만의 감사 추가",
             "hint" to "예) 아이가 웃으며 깨어나서 감사합니다",
@@ -72,12 +72,13 @@ class MainActivity : Activity() {
             "live" to "▶ 광고 보고 배경화면 적용하기",
             "applyThis" to "📲 이 배경 적용하기",
             "close" to "닫기",
-            "liveSub" to "화면을 켤 때마다 감사 문구가 바뀌어요",
+            "liveSub" to "화면을 켤 때마다 감사 문장이 바뀌어요",
             "photo" to "▶ 광고 보고 사진으로 저장",
             "liveGuide" to "‘배경화면 설정’을 누르고 잠금화면 / 홈 화면을 고르세요",
             "saved" to "사진첩(Pictures/GratitudeWallpaper)에 저장했어요",
             "saveFail" to "저장하지 못했어요",
             "adFail" to "광고를 불러오지 못해 바로 진행해요 (테스트 버전)",
+            "adFailLive" to "광고를 불러오지 못해 이번에는 바로 진행해요",
             "note" to "※ 테스트 버전: 구글 테스트 광고가 나와요.",
             "share" to "공감 게시판에도 올리기",
             "shared" to "공감 게시판에 올렸어요. 다른 분들이 공감을 눌러 줄 거예요",
@@ -85,7 +86,7 @@ class MainActivity : Activity() {
             "sharedMark" to "✓ 공유됨",
             "shareFail" to "공감 게시판에 올리지 못했어요 (인터넷 확인)",
             "board" to "💬 공감 게시판",
-            "boardSub" to "매주 공감 1~3위 감사글이 모두의 배경화면 문구로 올라가요",
+            "boardSub" to "매주 공감을 가장 많이 받은 감사글 1~3위가 공감글로 뽑혀 모두의 배경화면에 올라가요",
             "p_empty" to "내용을 입력해 주세요",
             "p_long" to "80자까지 쓸 수 있어요",
             "p_bad" to "다른 사람이 불편할 수 있는 표현이 있어요",
@@ -94,8 +95,8 @@ class MainActivity : Activity() {
             "collected" to "보관함에 담았어요 ✓",
             "inBox" to "✓ 내 보관함에 있는 배경이에요",
             "random" to "보관함 배경 랜덤으로 보기",
-            "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
-            "randomNeed" to "보관함에 배경을 2개 이상 담으면 켤 수 있어요 (지금 %d개)",
+            "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d장)",
+            "randomNeed" to "보관함에 배경을 2장 이상 담으면 켤 수 있어요 (지금 %d장)",
             "box" to "🗂 내 보관함 열기 (%d/%d)",
             "full" to "보관함이 가득 찼어요 (%d장). 하나를 지우고 담아 주세요",
             "cat_all" to "전체",
@@ -111,10 +112,10 @@ class MainActivity : Activity() {
             "nowBg" to "지금 배경: %s · 카테고리를 눌러 골라 보세요",
             "tileCount" to "%d장",
             "tileSoon" to "곧 공개",
-            "mode_gratitude" to "🙏 감사 문구",
+            "mode_gratitude" to "🙏 감사",
             "mode_quotes" to "📜 명언",
             "mode_mix" to "🔀 섞어서",
-            "kind_gratitude" to "🙏 감사인사",
+            "kind_gratitude" to "🙏 감사",
             "kind_comfort" to "🤗 위로",
             "kind_quotes" to "📜 명언",
             "kind_growth" to "💪 격려",
@@ -122,13 +123,14 @@ class MainActivity : Activity() {
             "joinSoon" to "가입은 곧 준비돼요. 지금은 이 폰에 저장돼요",
             "newC" to "  🔔 새 댓글 %d",
             "myPhrases" to "♡ 내 문장 (%d)",
-            "myPhrasesSub" to "마음에 드는 문구를 담아 두고 따로 볼 수 있어요",
+            "myPhrasesSub" to "마음에 드는 문장을 담아 두고 따로 볼 수 있어요",
             "justShown" to "방금 화면에 나온 문장",
             "myPhrasesRow" to "♡ 내 문장 %d개",
             "open" to "열기 ›",
             "phraseAdded" to "♥ 내 문장에 담았어요",
             "phraseRemoved" to "담기를 취소했어요",
             "donBand" to "🌊 이 앱은 매달 수익의 일부를 기부해요",
+            "donBandSoon" to "🌊 이 앱은 수익의 일부를 기부하려고 준비하고 있어요",
             "donWho" to "이번 달 기부처: %s · 자세히 ›",
             "donSoon" to "기부처는 곧 정해져요 · 자세히 ›",
             "giftReady" to "🎁 배경 선물이 도착했어요 (%d)",
@@ -164,6 +166,7 @@ class MainActivity : Activity() {
             "saved" to "Đã lưu vào Ảnh (Pictures/GratitudeWallpaper)",
             "saveFail" to "Không lưu được",
             "adFail" to "Không tải được quảng cáo, tiếp tục luôn (bản thử)",
+            "adFailLive" to "Không tải được quảng cáo, lần này tiếp tục luôn",
             "note" to "※ Bản thử: hiển thị quảng cáo thử nghiệm của Google.",
             "share" to "Đăng lên bảng đồng cảm",
             "shared" to "Đã đăng lên bảng đồng cảm. Mọi người có thể bày tỏ đồng cảm",
@@ -215,6 +218,7 @@ class MainActivity : Activity() {
             "phraseAdded" to "♥ Đã lưu vào câu của tôi",
             "phraseRemoved" to "Đã bỏ lưu",
             "donBand" to "🌊 Ứng dụng này quyên góp một phần doanh thu mỗi tháng",
+            "donBandSoon" to "🌊 Ứng dụng đang chuẩn bị quyên góp một phần doanh thu",
             "donWho" to "Nơi nhận tháng này: %s · Xem thêm ›",
             "donSoon" to "Nơi nhận sẽ sớm được chọn · Xem thêm ›",
             "giftReady" to "🎁 Bạn có quà hình nền (%d)",
@@ -241,6 +245,8 @@ class MainActivity : Activity() {
     private var pendingApply = false
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (적용 창을 이 문장으로)
     private val cats = listOf("best", "photo", "art", "najeon", "anime", "animal", "simple")
+
+    private val isTestAds = REWARDED_AD_UNIT.startsWith("ca-app-pub-3940256099942544/")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -426,7 +432,8 @@ class MainActivity : Activity() {
         col.addView(label(s("boardSub"), 12f, MUTED), full(top = 4))
 
         // 적용하기는 배경 사진을 누르면 뜨는 창에서 (사진 저장 버튼은 없앰)
-        col.addView(label(s("note"), 12f, MUTED), full(top = 16))
+        // 테스트 광고를 쓰는 동안에만 보여요 (진짜 광고 단위로 바꾸면 자동으로 사라져요)
+        if (isTestAds) col.addView(label(s("note"), 12f, MUTED), full(top = 16))
 
         setContentView(root)
     }
@@ -458,7 +465,7 @@ class MainActivity : Activity() {
             setPadding(dp(16), dp(12), dp(16), dp(12))
             setOnClickListener { startActivity(Intent(this@MainActivity, DonationActivity::class.java)) }
         }
-        band.addView(label(s("donBand"), 14f, INK, bold = true))
+        band.addView(label(s(if (Donation.TOTAL_KRW > 0) "donBand" else "donBandSoon"), 14f, INK, bold = true))
         val who = Donation.recipient(lang)
         band.addView(label(if (who.isBlank()) s("donSoon") else s("donWho").format(who), 13f, ACCENT).apply {
             maxLines = 1; ellipsize = TextUtils.TruncateAt.END
@@ -708,7 +715,7 @@ class MainActivity : Activity() {
         val ad = rewardedAd
         if (ad == null) {
             // 테스트 버전: 광고가 없으면 그냥 진행. 출시 버전에서는 "잠시 후 다시 시도"로 바꾸세요.
-            toast(s("adFail"))
+            toast(s(if (isTestAds) "adFail" else "adFailLive"))
             Prefs.addGiftStep(this)   // 테스트 버전에서만 (출시 때 이 진행 방식과 함께 바꾸세요)
             reward()
             loadAd()
