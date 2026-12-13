@@ -477,6 +477,153 @@
    "vi": "Dệt Andes Peru",
    "file": "craft_pe_textile.jpg",
    "cat": "art"
+  },
+  {
+   "id": "scape_kr_najeon_seoul",
+   "ko": "자개 경복궁 달밤",
+   "vi": "Cảnh Phúc Cung đêm trăng khảm xà cừ",
+   "file": "scape_kr_najeon_seoul.jpg",
+   "cat": "najeon"
+  },
+  {
+   "id": "scape_kr_minhwa_jeju",
+   "ko": "민화 성산일출봉",
+   "vi": "Tranh dân gian: núi Seongsan Ilchulbong",
+   "file": "scape_kr_minhwa_jeju.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_kr_jogakbo_busan",
+   "ko": "조각보 감천문화마을",
+   "vi": "Jogakbo: làng văn hóa Gamcheon Busan",
+   "file": "scape_kr_jogakbo_busan.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_kr_celadon_gyeongju",
+   "ko": "청자 상감 불국사",
+   "vi": "Gốm men ngọc: chùa Bulguksa",
+   "file": "scape_kr_celadon_gyeongju.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_vn_dongho_hanoi",
+   "ko": "동호 목판화 호안끼엠",
+   "vi": "Tranh Đông Hồ: Hồ Gươm",
+   "file": "scape_vn_dongho_hanoi.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_vn_sonmai_hue",
+   "ko": "썬마이 후에 왕궁",
+   "vi": "Sơn mài: Kinh thành Huế",
+   "file": "scape_vn_sonmai_hue.jpg",
+   "cat": "najeon"
+  },
+  {
+   "id": "scape_jp_makie_fuji",
+   "ko": "마키에 후지산",
+   "vi": "Maki-e: núi Phú Sĩ",
+   "file": "scape_jp_makie_fuji.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_cn_bluewhite_guilin",
+   "ko": "청화백자 구이린",
+   "vi": "Gốm hoa lam: Quế Lâm",
+   "file": "scape_cn_bluewhite_guilin.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_cn_jianzhi_beijing",
+   "ko": "전지 자금성",
+   "vi": "Cắt giấy: Tử Cấm Thành",
+   "file": "scape_cn_jianzhi_beijing.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_tr_iznik_istanbul",
+   "ko": "이즈닉 이스탄불",
+   "vi": "Gạch Iznik: Istanbul",
+   "file": "scape_tr_iznik_istanbul.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_in_madhubani_tajmahal",
+   "ko": "마두바니 타지마할",
+   "vi": "Tranh Madhubani: Taj Mahal",
+   "file": "scape_in_madhubani_tajmahal.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_nl_delft_amsterdam",
+   "ko": "델프트 블루 암스테르담",
+   "vi": "Gốm Delft: Amsterdam",
+   "file": "scape_nl_delft_amsterdam.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_mx_talavera_guanajuato",
+   "ko": "탈라베라 과나후아토",
+   "vi": "Gốm Talavera: Guanajuato",
+   "file": "scape_mx_talavera_guanajuato.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_ua_petrykivka_carpathian",
+   "ko": "페트리킵카 카르파티아",
+   "vi": "Petrykivka: núi Carpathian",
+   "file": "scape_ua_petrykivka_carpathian.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_ma_zellige_chefchaouen",
+   "ko": "젤리즈 셰프샤우엔",
+   "vi": "Gạch Zellige: Chefchaouen",
+   "file": "scape_ma_zellige_chefchaouen.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_ir_miniature_isfahan",
+   "ko": "페르시아 미니어처 이스파한",
+   "vi": "Tiểu họa Ba Tư: Isfahan",
+   "file": "scape_ir_miniature_isfahan.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_id_batik_bali",
+   "ko": "바틱 발리",
+   "vi": "Batik: Bali",
+   "file": "scape_id_batik_bali.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "scape_pe_textile_machupicchu",
+   "ko": "안데스 직물 마추픽추",
+   "vi": "Dệt Andes: Machu Picchu",
+   "file": "scape_pe_textile_machupicchu.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_pt_azulejo",
+   "ko": "포르투갈 아줄레주",
+   "vi": "Gạch Azulejo Bồ Đào Nha",
+   "file": "craft_pt_azulejo.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_ru_khokhloma",
+   "ko": "러시아 호흘로마",
+   "vi": "Khokhloma Nga",
+   "file": "craft_ru_khokhloma.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_pl_wycinanki",
+   "ko": "폴란드 비치난키 종이오림",
+   "vi": "Cắt giấy Wycinanki Ba Lan",
+   "file": "craft_pl_wycinanki.jpg",
+   "cat": "art"
   }
  ]
 }
