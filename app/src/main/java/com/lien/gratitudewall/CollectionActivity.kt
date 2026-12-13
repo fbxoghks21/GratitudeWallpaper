@@ -7,15 +7,22 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 
-/** 내 보관함: 담아 둔 배경 보기 · 지금 배경으로 지정 · 지우기 (최대 15장) */
+/**
+ * 내 보관함: 담아 둔 배경을 갤러리처럼 보기 (개수 제한 없음)
+ * - 최근에 담은 순서로 3칸씩
+ * - 누르면 지금 배경으로 적용
+ * - 길게 누르거나 '여러 장 고르기'로 골라서 한꺼번에 빼기
+ */
 class CollectionActivity : Activity() {
 
     companion object {
@@ -24,42 +31,55 @@ class CollectionActivity : Activity() {
         private val INK = Color.parseColor("#1F2421")
         private val MUTED = Color.parseColor("#6F746F")
         private val RED = Color.parseColor("#C0392B")
+        private val LINE = Color.parseColor("#E3DDD0")
     }
 
     private val strings = mapOf(
         "ko" to mapOf(
             "back" to "← 돌아가기",
-            "title" to "내 보관함 (%d/%d)",
-            "sub" to "누르면 지금 배경으로 지정돼요. 질리는 배경은 지우고 새 배경을 담아 보세요.",
-            "empty" to "아직 담은 배경이 없어요. 배경을 고르고 '광고 보고 보관함에 담기'를 눌러 보세요.",
-            "remove" to "지우기",
-            "removeQ" to "이 배경을 보관함에서 지울까요? 다시 담으려면 광고를 한 번 더 봐야 해요.",
-            "yes" to "지우기",
+            "title" to "내 보관함 (%d장)",
+            "sub" to "누르면 그 배경으로 적용돼요. 길게 누르면 여러 장을 골라 한꺼번에 뺄 수 있어요.",
+            "empty" to "아직 담은 배경이 없어요. 배경을 고르고 광고를 보면 보관함에 담겨요.",
+            "select" to "여러 장 고르기",
+            "cancel" to "취소",
+            "all" to "모두 고르기",
+            "removeN" to "고른 %d장 빼기",
+            "removeQ" to "고른 %d장을 보관함에서 뺄까요? 다시 담으려면 광고를 한 번 더 봐야 해요.",
+            "yes" to "빼기",
             "no" to "취소",
-            "removed" to "보관함에서 지웠어요",
-            "now" to "✓ 지금 배경",
-            "set" to "지금 배경으로 지정했어요"
+            "removed" to "%d장을 보관함에서 뺐어요",
+            "pickFirst" to "뺄 배경을 먼저 골라 주세요",
+            "now" to "✓ 지금 배경"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
-            "title" to "Bộ sưu tập (%d/%d)",
-            "sub" to "Chạm để đặt làm hình nền. Xóa hình đã chán và lưu hình mới.",
-            "empty" to "Chưa có hình nào. Hãy chọn hình và bấm 'Xem quảng cáo & lưu hình nền này'.",
-            "remove" to "Xóa",
-            "removeQ" to "Xóa hình này khỏi bộ sưu tập? Muốn lưu lại phải xem quảng cáo thêm lần nữa.",
+            "title" to "Bộ sưu tập (%d hình)",
+            "sub" to "Chạm để áp dụng hình nền. Nhấn giữ để chọn nhiều hình và xóa cùng lúc.",
+            "empty" to "Chưa có hình nào. Hãy chọn hình và xem quảng cáo để lưu vào bộ sưu tập.",
+            "select" to "Chọn nhiều hình",
+            "cancel" to "Hủy",
+            "all" to "Chọn tất cả",
+            "removeN" to "Xóa %d hình đã chọn",
+            "removeQ" to "Xóa %d hình đã chọn khỏi bộ sưu tập? Muốn lưu lại phải xem quảng cáo thêm lần nữa.",
             "yes" to "Xóa",
             "no" to "Hủy",
-            "removed" to "Đã xóa khỏi bộ sưu tập",
-            "now" to "✓ Đang dùng",
-            "set" to "Đã đặt làm hình nền"
+            "removed" to "Đã xóa %d hình khỏi bộ sưu tập",
+            "pickFirst" to "Hãy chọn hình muốn xóa trước",
+            "now" to "✓ Đang dùng"
         )
     )
 
     private var lang = "ko"
+    private var selecting = false
+    private val picked = linkedSetOf<String>()
+
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-    private fun rounded(color: Int, radius: Float) = GradientDrawable().apply { setColor(color); cornerRadius = radius }
+    private fun rounded(color: Int, radius: Float, stroke: Int = 0, strokeColor: Int = 0) = GradientDrawable().apply {
+        setColor(color); cornerRadius = radius
+        if (stroke > 0) setStroke(stroke, strokeColor)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,76 +88,153 @@ class CollectionActivity : Activity() {
         render()
     }
 
-    private fun render() {
-        val saved = Prefs.saved(this)
-        val items = Backgrounds.all.filter { saved.contains(it.id) }
-        val current = Prefs.bgId(this)
+    override fun onBackPressed() {
+        if (selecting) { selecting = false; picked.clear(); render() } else super.onBackPressed()
+    }
 
-        val root = ScrollView(this).apply { setBackgroundColor(BG) }
+    /** 최근에 담은 순서 (지금 앱에 없는 배경은 빼고) */
+    private fun items(): List<Bg> {
+        val all = Backgrounds.all
+        return Prefs.savedOrdered(this).mapNotNull { id -> all.firstOrNull { it.id == id } }
+    }
+
+    private fun render() {
+        val list = items()
+        val current = Prefs.bgId(this)
+        picked.retainAll(list.map { it.id }.toSet())
+
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(BG) }
+        val scroll = ScrollView(this)
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(24), dp(20), dp(40))
+            setPadding(dp(16), dp(24), dp(16), dp(24))
         }
-        root.addView(col)
+        scroll.addView(col)
+        root.addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
 
         col.addView(text(s("back"), 14f, ACCENT).apply {
             setPadding(0, dp(4), 0, dp(12))
-            setOnClickListener { finish() }
+            setOnClickListener { if (selecting) onBackPressed() else finish() }
         })
-        col.addView(text(s("title").format(items.size, Prefs.MAX_SAVED), 24f, ACCENT, bold = true))
-        col.addView(text(s("sub"), 13f, MUTED), lp(top = 6, bottom = 12))
+        col.addView(text(s("title").format(list.size), 24f, ACCENT, bold = true))
+        col.addView(text(s("sub"), 13f, MUTED), lp(top = 6, bottom = 10))
 
-        if (items.isEmpty()) {
+        if (list.isEmpty()) {
             col.addView(text(s("empty"), 14f, MUTED), lp(top = 16))
         } else {
-            items.chunked(3).forEach { rowItems ->
+            // 고르기 버튼 줄
+            val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            if (!selecting) {
+                bar.addView(chip(s("select"), false) { selecting = true; render() })
+            } else {
+                bar.addView(chip(s("all"), false) {
+                    if (picked.size == list.size) picked.clear() else picked.addAll(list.map { it.id })
+                    render()
+                })
+                bar.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
+                bar.addView(chip(s("cancel"), false) { selecting = false; picked.clear(); render() })
+            }
+            col.addView(bar, lp(bottom = 6))
+
+            list.chunked(3).forEach { rowItems ->
                 val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
                 rowItems.forEach { b -> row.addView(cell(b, b.id == current), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }
-                repeat(3 - rowItems.size) { row.addView(LinearLayout(this), LinearLayout.LayoutParams(0, 1, 1f)) }
+                repeat(3 - rowItems.size) { row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f)) }
                 col.addView(row, lp(top = 8))
             }
+        }
+
+        // 고르는 중이면 아래에 '빼기' 버튼 고정
+        if (selecting) {
+            root.addView(TextView(this).apply {
+                text = s("removeN").format(picked.size)
+                textSize = 16f
+                typeface = Typeface.DEFAULT_BOLD
+                gravity = Gravity.CENTER
+                setTextColor(Color.WHITE)
+                background = rounded(if (picked.isEmpty()) Color.parseColor("#D9A49D") else RED, dp(14).toFloat())
+                setOnClickListener { confirmRemove() }
+            }, LinearLayout.LayoutParams(MATCH_PARENT, dp(54)).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
         }
         setContentView(root)
     }
 
+    private fun confirmRemove() {
+        if (picked.isEmpty()) { toast(s("pickFirst")); return }
+        val n = picked.size
+        AlertDialog.Builder(this)
+            .setMessage(s("removeQ").format(n))
+            .setPositiveButton(s("yes")) { _, _ ->
+                Prefs.removeSavedAll(this, picked.toList())
+                picked.clear()
+                selecting = false
+                toast(s("removed").format(n))
+                render()
+            }
+            .setNegativeButton(s("no"), null)
+            .show()
+    }
+
     private fun cell(b: Bg, isCurrent: Boolean): LinearLayout {
+        val isPicked = picked.contains(b.id)
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(4), 0, dp(4), 0)
         }
-        box.addView(ImageView(this).apply {
-            setImageBitmap(Renderer.bitmap(b, 180, 390, null))
+        val frame = FrameLayout(this)
+        frame.addView(ImageView(this).apply {
+            setImageBitmap(Renderer.bitmap(b, 135, 292, null))
             scaleType = ImageView.ScaleType.CENTER_CROP
-            background = rounded(if (isCurrent) ACCENT else Color.TRANSPARENT, dp(14).toFloat())
+            background = rounded(
+                when { isPicked -> RED; isCurrent -> ACCENT; else -> Color.TRANSPARENT },
+                dp(14).toFloat()
+            )
             setPadding(dp(3), dp(3), dp(3), dp(3))
             clipToOutline = true
-            setOnClickListener {
+            alpha = if (selecting && !isPicked) 0.85f else 1f
+        }, FrameLayout.LayoutParams(MATCH_PARENT, dp(190)))
+        if (selecting) {
+            frame.addView(TextView(this).apply {
+                text = if (isPicked) "✓" else ""
+                textSize = 14f
+                typeface = Typeface.DEFAULT_BOLD
+                gravity = Gravity.CENTER
+                setTextColor(Color.WHITE)
+                background = rounded(if (isPicked) RED else Color.parseColor("#66000000"), dp(13).toFloat(), dp(2), Color.WHITE)
+            }, FrameLayout.LayoutParams(dp(26), dp(26)).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(8), dp(8), 0) })
+        }
+        frame.setOnClickListener {
+            if (selecting) {
+                if (!picked.add(b.id)) picked.remove(b.id)
+                render()
+            } else {
                 Prefs.setBgId(this@CollectionActivity, b.id)
                 setResult(RESULT_OK, android.content.Intent().putExtra(MainActivity.EXTRA_APPLY, true))
                 finish()
             }
-        }, LinearLayout.LayoutParams(MATCH_PARENT, dp(200)))
+        }
+        frame.setOnLongClickListener {
+            selecting = true
+            picked.add(b.id)
+            render()
+            true
+        }
+        box.addView(frame, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         box.addView(text(if (isCurrent) s("now") else b.name(lang), 12f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
             gravity = Gravity.CENTER
             maxLines = 1
         }, lp(top = 4))
-        box.addView(text(s("remove"), 12f, RED).apply {
-            gravity = Gravity.CENTER
-            setPadding(0, dp(6), 0, dp(8))
-            setOnClickListener {
-                AlertDialog.Builder(this@CollectionActivity)
-                    .setMessage(s("removeQ"))
-                    .setPositiveButton(s("yes")) { _, _ ->
-                        Prefs.removeSaved(this@CollectionActivity, b.id)
-                        toast(s("removed"))
-                        render()
-                    }
-                    .setNegativeButton(s("no"), null)
-                    .show()
-            }
-        }, lp())
         return box
+    }
+
+    private fun chip(label: String, on: Boolean, click: () -> Unit) = TextView(this).apply {
+        text = label
+        textSize = 14f
+        setTextColor(if (on) Color.WHITE else INK)
+        background = rounded(if (on) ACCENT else Color.WHITE, dp(20).toFloat(), dp(1), LINE)
+        setPadding(dp(16), dp(10), dp(16), dp(10))
+        setOnClickListener { click() }
     }
 
     private fun text(t: String, size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
