@@ -1173,6 +1173,45 @@
    "tool": "gemini",
    "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
    "prompt": "anime film style background art: a child seen from behind sitting on a grassy hilltop, small in the frame, watching a spectacular meteor shower streak across a deep blue-violet night sky full of stars"
+  },
+  {
+   "no": 88,
+   "id": "space_animal_cat_astronaut",
+   "ko": "달 위의 우주복 고양이",
+   "vi": "Mèo phi hành gia trên Mặt Trăng",
+   "file": "review/20261213_space_animal_cat_astronaut.jpg",
+   "cat": "animal",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "chatgpt",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "a cute chubby orange tabby cat wearing a small white space suit with a round clear helmet, sitting on the gray cratered surface of the moon, looking up happily at the stars, Earth small in the black s"
+  },
+  {
+   "no": 89,
+   "id": "space_embroidery_constellation",
+   "ko": "금실 자수 별자리 지도",
+   "vi": "Bản đồ chòm sao thêu chỉ vàng",
+   "file": "review/20261213_space_embroidery_constellation.jpg",
+   "cat": "art",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "chatgpt",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "a hand-embroidered star map on deep navy-indigo cotton cloth: constellations stitched with shimmering gold metallic thread, stars as tiny gold french knots and small star-shaped stitches, connecting l"
+  },
+  {
+   "no": 90,
+   "id": "space_makie_crescent",
+   "ko": "마키에 금가루 초승달과 별",
+   "vi": "Trăng lưỡi liềm và sao sơn mài rắc vàng Maki-e",
+   "file": "review/20261213_space_makie_crescent.jpg",
+   "cat": "art",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "chatgpt",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "Japanese maki-e lacquer art: a slender glowing crescent moon and scattered stars sprinkled in fine gold and silver powder on a deep glossy black urushi lacquer panel, soft gold-dust clouds trailing be"
   }
  ]
 }
