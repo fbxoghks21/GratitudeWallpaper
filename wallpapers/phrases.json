@@ -2183,6 +2183,182 @@
       "src_vi": "Victor Hugo",
       "ref": "Les Misérables V.9.5 (Jean Valjean). 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
       "checked": true
+    },
+    {
+      "ko": "삶이 있는 한 희망은 있어요",
+      "vi": "Còn sống là còn hy vọng",
+      "src_ko": "키케로",
+      "src_vi": "Cicero",
+      "ref": "Epistulae ad Atticum 9.10.3",
+      "checked": true
+    },
+    {
+      "ko": "행복의 문 하나가 닫히면 다른 문이 열려요",
+      "vi": "Khi một cánh cửa hạnh phúc đóng lại, cánh cửa khác sẽ mở ra",
+      "src_ko": "헬렌 켈러",
+      "src_vi": "Helen Keller",
+      "ref": "We Bereaved (1929)",
+      "checked": true
+    },
+    {
+      "ko": "나이가 아니라 이상을 잃을 때 늙어요",
+      "vi": "Ta già đi không vì tuổi tác mà vì đánh mất lý tưởng",
+      "src_ko": "사무엘 울만",
+      "src_vi": "Samuel Ullman",
+      "ref": "Youth (1918)",
+      "checked": true
+    },
+    {
+      "ko": "모든 사람에게서 배우는 이가 지혜로워요",
+      "vi": "Người khôn ngoan là người học hỏi từ mọi người",
+      "src_ko": "탈무드",
+      "src_vi": "Talmud",
+      "ref": "Pirkei Avot 4:1",
+      "checked": true
+    },
+    {
+      "ko": "가장 아까운 날은 웃지 않은 날이에요",
+      "vi": "Ngày phí hoài nhất là ngày không cười",
+      "src_ko": "샹포르",
+      "src_vi": "Chamfort",
+      "ref": "Maximes et pensées",
+      "checked": true
+    },
+    {
+      "ko": "작은 일에 성실한 이가 큰일에도 성실해요",
+      "vi": "Ai trung tín trong việc nhỏ cũng trung tín trong việc lớn",
+      "src_ko": "누가복음",
+      "src_vi": "Phúc Âm Luca",
+      "ref": "누가복음 16:10",
+      "checked": true
+    },
+    {
+      "ko": "진짜 여행은 새로운 눈을 갖는 거예요",
+      "vi": "Chuyến đi thật sự là có được đôi mắt mới",
+      "src_ko": "프루스트",
+      "src_vi": "Marcel Proust",
+      "ref": "갇힌 여인 (잃어버린 시간을 찾아서 5권)",
+      "checked": true
+    },
+    {
+      "ko": "두려워할 건 두려움 그 자체뿐이에요",
+      "vi": "Điều duy nhất ta phải sợ là chính nỗi sợ",
+      "src_ko": "프랭클린 루스벨트",
+      "src_vi": "Franklin D. Roosevelt",
+      "ref": "첫 취임 연설 (1933)",
+      "checked": true
+    },
+    {
+      "ko": "어른들도 모두 한때는 아이였어요",
+      "vi": "Người lớn nào cũng từng là trẻ con",
+      "src_ko": "생텍쥐페리",
+      "src_vi": "Saint-Exupéry",
+      "ref": "어린 왕자, 헌사",
+      "checked": true
+    },
+    {
+      "ko": "꽃을 위해 들인 시간이 꽃을 소중하게 해요",
+      "vi": "Thời gian dành cho bông hồng làm bông hồng trở nên quý giá",
+      "src_ko": "생텍쥐페리",
+      "src_vi": "Saint-Exupéry",
+      "ref": "어린 왕자 21장",
+      "checked": true
+    },
+    {
+      "ko": "마음과 직관은 이미 답을 알고 있어요",
+      "vi": "Trái tim và trực giác đã biết điều bạn thật sự muốn",
+      "src_ko": "스티브 잡스",
+      "src_vi": "Steve Jobs",
+      "ref": "스탠퍼드 졸업 연설 (2005)",
+      "checked": true
+    },
+    {
+      "ko": "시도하지 않은 슛은 백 퍼센트 빗나가요",
+      "vi": "Cú sút không thực hiện thì trượt một trăm phần trăm",
+      "src_ko": "웨인 그레츠키",
+      "src_vi": "Wayne Gretzky",
+      "ref": "The Hockey News (1983)",
+      "checked": true
+    },
+    {
+      "ko": "끝날 때까지 끝난 게 아니에요",
+      "vi": "Chưa kết thúc thì chưa phải là hết",
+      "src_ko": "요기 베라",
+      "src_vi": "Yogi Berra",
+      "ref": "1973 시즌 인터뷰",
+      "checked": true
+    },
+    {
+      "ko": "시작이 반이에요",
+      "vi": "Bắt đầu là đã xong một nửa",
+      "src_ko": "아리스토텔레스",
+      "src_vi": "Aristotle",
+      "ref": "정치학 5권 1303b (옛 속담 인용)",
+      "checked": true
+    },
+    {
+      "ko": "못 하는 일 때문에 할 수 있는 일을 놓치지 마요",
+      "vi": "Đừng để việc không làm được cản trở việc mình làm được",
+      "src_ko": "존 우든",
+      "src_vi": "John Wooden",
+      "ref": "Wooden (1997)",
+      "checked": true
+    },
+    {
+      "ko": "가는 말이 고와야 오는 말이 고와요",
+      "vi": "Lời nói đi có đẹp thì lời nói lại mới đẹp",
+      "src_ko": "한국 속담",
+      "src_vi": "Tục ngữ Hàn Quốc",
+      "ref": "한국 속담",
+      "checked": true
+    },
+    {
+      "ko": "사랑은 함께 같은 곳을 바라보는 거예요",
+      "vi": "Yêu là cùng nhau nhìn về một hướng",
+      "src_ko": "생텍쥐페리",
+      "src_vi": "Saint-Exupéry",
+      "ref": "인간의 대지 (1939)",
+      "checked": true
+    },
+    {
+      "ko": "용서는 강한 사람의 몫이에요",
+      "vi": "Tha thứ là phẩm chất của người mạnh mẽ",
+      "src_ko": "간디",
+      "src_vi": "Mahatma Gandhi",
+      "ref": "Young India (1931)",
+      "checked": true
+    },
+    {
+      "ko": "혼자 가면 빨리, 함께 가면 멀리 가요",
+      "vi": "Đi một mình thì nhanh, đi cùng nhau thì xa",
+      "src_ko": "속담",
+      "src_vi": "Tục ngữ",
+      "ref": "출처가 분명하지 않아 속담으로 표기",
+      "checked": true
+    },
+    {
+      "ko": "우정은 기쁨을 두 배로, 슬픔을 반으로 해요",
+      "vi": "Tình bạn nhân đôi niềm vui, chia nửa nỗi buồn",
+      "src_ko": "프랜시스 베이컨",
+      "src_vi": "Francis Bacon",
+      "ref": "수상록, 우정에 대하여 (1625)",
+      "checked": true
+    },
+    {
+      "ko": "내가 싫은 일은 남에게도 하지 않아요",
+      "vi": "Điều mình không muốn, chớ làm cho người khác",
+      "src_ko": "공자",
+      "src_vi": "Khổng Tử",
+      "ref": "논어 위령공 15:24",
+      "checked": true
+    },
+    {
+      "ko": "사랑은 모든 것을 이겨요",
+      "vi": "Tình yêu chiến thắng tất cả",
+      "src_ko": "베르길리우스",
+      "src_vi": "Virgil",
+      "ref": "Eclogae 10.69",
+      "checked": true
     }
   ]
 }
