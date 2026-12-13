@@ -2359,6 +2359,150 @@
       "src_vi": "Virgil",
       "ref": "Eclogae 10.69",
       "checked": true
+    },
+    {
+      "ko": "인생은 과감한 모험이거나 아무것도 아니에요",
+      "vi": "Cuộc đời là một cuộc phiêu lưu táo bạo, hoặc chẳng là gì cả",
+      "src_ko": "헬렌 켈러",
+      "src_vi": "Helen Keller",
+      "ref": "Let Us Have Faith (1940)",
+      "checked": true
+    },
+    {
+      "ko": "삶은 자전거 같아요, 계속 움직여야 균형이 잡혀요",
+      "vi": "Cuộc sống như đi xe đạp, phải tiếp tục đi mới giữ được thăng bằng",
+      "src_ko": "아인슈타인",
+      "src_vi": "Albert Einstein",
+      "ref": "아들 에두아르트에게 보낸 편지 (1930)",
+      "checked": true
+    },
+    {
+      "ko": "시간은 한정돼 있으니 남의 삶을 사느라 낭비하지 마요",
+      "vi": "Thời gian có hạn, đừng phí nó để sống cuộc đời người khác",
+      "src_ko": "스티브 잡스",
+      "src_vi": "Steve Jobs",
+      "ref": "스탠퍼드 졸업 연설 (2005)",
+      "checked": true
+    },
+    {
+      "ko": "삶이 살 만하다고 믿으면 그 믿음이 사실을 만들어요",
+      "vi": "Hãy tin cuộc sống đáng sống, niềm tin ấy sẽ tạo nên sự thật",
+      "src_ko": "윌리엄 제임스",
+      "src_vi": "William James",
+      "ref": "Is Life Worth Living? (1895)",
+      "checked": true
+    },
+    {
+      "ko": "나무와 별처럼 나도 여기 있을 권리가 있어요",
+      "vi": "Như cây cối và các vì sao, bạn có quyền ở đây",
+      "src_ko": "맥스 에흐만",
+      "src_vi": "Max Ehrmann",
+      "ref": "Desiderata (1927)",
+      "checked": true
+    },
+    {
+      "ko": "슬픔은 사랑에 치르는 값이에요",
+      "vi": "Nỗi buồn là cái giá ta trả cho tình yêu",
+      "src_ko": "엘리자베스 2세",
+      "src_vi": "Nữ hoàng Elizabeth II",
+      "ref": "9·11 추모 메시지 (2001)",
+      "checked": true
+    },
+    {
+      "ko": "물은 깊을수록 잔잔하게 흘러요",
+      "vi": "Nước càng sâu càng chảy êm",
+      "src_ko": "셰익스피어",
+      "src_vi": "William Shakespeare",
+      "ref": "헨리 6세 2부 3막 1장",
+      "checked": true
+    },
+    {
+      "ko": "실패는 더 현명하게 다시 시작할 기회예요",
+      "vi": "Thất bại là cơ hội để bắt đầu lại khôn ngoan hơn",
+      "src_ko": "헨리 포드",
+      "src_vi": "Henry Ford",
+      "ref": "My Life and Work (1922)",
+      "checked": true
+    },
+    {
+      "ko": "천 리 길도 한 걸음부터 시작해요",
+      "vi": "Hành trình ngàn dặm bắt đầu từ một bước chân",
+      "src_ko": "노자",
+      "src_vi": "Lão Tử",
+      "ref": "도덕경 64장",
+      "checked": true
+    },
+    {
+      "ko": "일곱 번 넘어져도 여덟 번 일어나요",
+      "vi": "Ngã bảy lần, đứng dậy tám lần",
+      "src_ko": "일본 속담",
+      "src_vi": "Tục ngữ Nhật Bản",
+      "ref": "일본 속담 (七転び八起き)",
+      "checked": true
+    },
+    {
+      "ko": "배는 항구에 머물려고 만든 게 아니에요",
+      "vi": "Con thuyền không được đóng ra để nằm mãi ở bến",
+      "src_ko": "존 A. 셰드",
+      "src_vi": "John A. Shedd",
+      "ref": "Salt from My Attic (1928)",
+      "checked": true
+    },
+    {
+      "ko": "폭풍이 두렵지 않아요, 배를 모는 법을 배우니까요",
+      "vi": "Tôi không sợ bão, vì tôi đang học cách lái con thuyền của mình",
+      "src_ko": "루이자 메이 올컷",
+      "src_vi": "Louisa May Alcott",
+      "ref": "작은 아씨들 (1868~1869)",
+      "checked": true
+    },
+    {
+      "ko": "연민은 모든 도덕의 바탕이에요",
+      "vi": "Lòng trắc ẩn là nền tảng của mọi đạo đức",
+      "src_ko": "쇼펜하우어",
+      "src_vi": "Arthur Schopenhauer",
+      "ref": "도덕의 기초에 대하여 (1840)",
+      "checked": true
+    },
+    {
+      "ko": "친구는 두 몸에 깃든 하나의 영혼이에요",
+      "vi": "Bạn bè là một tâm hồn trú trong hai thân thể",
+      "src_ko": "아리스토텔레스",
+      "src_vi": "Aristotle",
+      "ref": "디오게네스 라에르티오스, 철학자 열전 5.20",
+      "checked": true
+    },
+    {
+      "ko": "가장 아름다운 것은 마음으로만 느낄 수 있어요",
+      "vi": "Những điều đẹp nhất chỉ có thể cảm nhận bằng trái tim",
+      "src_ko": "헬렌 켈러",
+      "src_vi": "Helen Keller",
+      "ref": "The Story of My Life (1903)",
+      "checked": true
+    },
+    {
+      "ko": "상상력은 지식보다 중요해요",
+      "vi": "Trí tưởng tượng quan trọng hơn kiến thức",
+      "src_ko": "아인슈타인",
+      "src_vi": "Albert Einstein",
+      "ref": "The Saturday Evening Post 인터뷰 (1929)",
+      "checked": true
+    },
+    {
+      "ko": "지혜는 경험의 딸이에요",
+      "vi": "Trí tuệ là con gái của kinh nghiệm",
+      "src_ko": "레오나르도 다 빈치",
+      "src_vi": "Leonardo da Vinci",
+      "ref": "레오나르도의 노트 (포스터 코덱스)",
+      "checked": true
+    },
+    {
+      "ko": "아름다움이 세상을 구할 거예요",
+      "vi": "Cái đẹp sẽ cứu rỗi thế giới",
+      "src_ko": "도스토옙스키",
+      "src_vi": "Fyodor Dostoevsky",
+      "ref": "백치 (1869)",
+      "checked": true
     }
   ]
 }
