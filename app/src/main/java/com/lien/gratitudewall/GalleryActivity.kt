@@ -30,19 +30,22 @@ class GalleryActivity : Activity() {
             "back" to "← 돌아가기",
             "count" to "%s  (%d장)",
             "sub" to "마음에 드는 배경을 누르면 미리보기에 적용돼요. ✓는 보관함에 있는 배경이에요.",
-            "empty" to "이 카테고리는 곧 새 배경이 올라와요"
+            "empty" to "이 카테고리는 곧 새 배경이 올라와요",
+            "bestSort" to "이번 주 많이 고른 순이에요"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
             "count" to "%s  (%d hình)",
             "sub" to "Chạm vào hình bạn thích để xem trước. ✓ là hình đã có trong bộ sưu tập.",
-            "empty" to "Sắp có hình nền mới trong mục này"
+            "empty" to "Sắp có hình nền mới trong mục này",
+            "bestSort" to "Xếp theo số lần được chọn tuần này"
         )
     )
 
     private var lang = "ko"
     private var cat = "all"
     private var title = ""
+    private var applyCounts: Map<String, Int>? = null   // BEST 정렬용 (이번 주 적용 수, 화면에는 숫자 안 보여요)
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun rounded(color: Int, radius: Float) = GradientDrawable().apply { setColor(color); cornerRadius = radius }
@@ -54,10 +57,20 @@ class GalleryActivity : Activity() {
         title = intent.getStringExtra(EXTRA_TITLE) ?: ""
         RemoteWalls.init(this)
         render()
+        if (cat == "best") Community.weeklyApplies(this) { counts ->
+            if (counts != null && counts.isNotEmpty() && !isFinishing) {
+                applyCounts = counts
+                render()
+            }
+        }
     }
 
     private fun render() {
-        val items = Backgrounds.inCat(cat)
+        val counts = applyCounts
+        val items = Backgrounds.inCat(cat).let { list ->
+            // 원래 순서를 지키면서 이번 주 많이 적용된 배경을 앞으로 (sortedBy는 같은 값끼리 순서를 유지해요)
+            if (counts == null) list else list.sortedByDescending { counts[it.id] ?: 0 }
+        }
         val current = Prefs.bgId(this)
         val saved = Prefs.saved(this)
 
@@ -73,7 +86,8 @@ class GalleryActivity : Activity() {
             setOnClickListener { finish() }
         })
         col.addView(text(s("count").format(title, items.size), 22f, ACCENT, bold = true).apply { setPadding(dp(6), 0, 0, 0) })
-        col.addView(text(s("sub"), 13f, MUTED).apply { setPadding(dp(6), 0, dp(6), 0) }, lp(top = 6, bottom = 10))
+        col.addView(text(s("sub"), 13f, MUTED).apply { setPadding(dp(6), 0, dp(6), 0) }, lp(top = 6, bottom = if (counts != null) 0 else 10))
+        if (counts != null) col.addView(text("⭐ " + s("bestSort"), 13f, ACCENT, bold = true).apply { setPadding(dp(6), 0, dp(6), 0) }, lp(top = 4, bottom = 10))
 
         if (items.isEmpty()) {
             col.addView(text(s("empty"), 14f, MUTED).apply { setPadding(dp(6), 0, 0, 0) }, lp(top = 16))
@@ -102,6 +116,7 @@ class GalleryActivity : Activity() {
             background = rounded(if (isCurrent) ACCENT else Color.TRANSPARENT, dp(14).toFloat())
             setPadding(dp(3), dp(3), dp(3), dp(3))
             clipToOutline = true
+            contentDescription = b.name(lang)
             setOnClickListener {
                 // 고르면 첫 화면으로 돌아가 '적용하기' 창을 띄움
                 Prefs.setBgId(this@GalleryActivity, b.id)
@@ -113,6 +128,7 @@ class GalleryActivity : Activity() {
         box.addView(text(mark + b.name(lang), 12f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
             gravity = Gravity.CENTER
             maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
         }, lp(top = 4))
         return box
     }

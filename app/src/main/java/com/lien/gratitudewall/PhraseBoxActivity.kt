@@ -66,6 +66,8 @@ class PhraseBoxActivity : Activity() {
             "kind_growth" to "💪 격려",
             "kind_quotes" to "📜 명언",
             "kind_mine" to "✍️ 나의 감사",
+            "kind_winners" to "🏆 공감글",
+            "emptyWinners" to "아직 뽑힌 글이 없어요.\n매주 월요일, 공감 게시판에서 공감을 가장 많이 받은 글 1~3위가 여기에 올라와요.",
             "preview" to "이 문장으로 미리보기 ›"
         ),
         "vi" to mapOf(
@@ -97,6 +99,8 @@ class PhraseBoxActivity : Activity() {
             "kind_growth" to "💪 Động viên",
             "kind_quotes" to "📜 Danh ngôn",
             "kind_mine" to "✍️ Của tôi",
+            "kind_winners" to "🏆 Top tim",
+            "emptyWinners" to "Chưa có bài nào được chọn.\nMỗi thứ Hai, 3 bài được thả tim nhiều nhất trên bảng đồng cảm sẽ hiện ở đây.",
             "preview" to "Xem trước với câu này ›"
         )
     )
@@ -140,6 +144,7 @@ class PhraseBoxActivity : Activity() {
         }
         Phrases.builtIn(lang).forEach { m.putIfAbsent(it, "gratitude") }
         Prefs.custom(this).forEach { m.putIfAbsent(it, "mine") }
+        Prefs.winners(this, lang).forEach { m.putIfAbsent(it, "winners") }
         kindOf = m
     }
 
@@ -248,17 +253,19 @@ class PhraseBoxActivity : Activity() {
 
     private fun renderBrowse(col: LinearLayout) {
         val kinds = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        listOf("gratitude", "comfort", "growth", "quotes").forEach { k ->
+        listOf("gratitude", "comfort", "growth", "quotes", "winners").forEach { k ->
             kinds.addView(tabChip(s("kind_$k"), browseKind == k, small = true) {
                 browseKind = k; shown = PAGE; resetScroll = true; render()
             }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
         }
         col.addView(kinds, lp(bottom = 4))
         // 문구 파일을 아직 못 받았으면(첫 실행·인터넷 없음) 감사는 앱에 든 기본 문구로 보여 줘요
-        val list = Prefs.allPhrases(this, browseKind, lang)
-            .ifEmpty { if (browseKind == "gratitude") Phrases.builtIn(lang) else emptyList() }
+        // 🏆 공감글: 공감 게시판에서 매주 뽑힌 1~3위 글 (공감 수로만 뽑아요)
+        val list = if (browseKind == "winners") Prefs.winners(this, lang)
+            else Prefs.allPhrases(this, browseKind, lang)
+                .ifEmpty { if (browseKind == "gratitude") Phrases.builtIn(lang) else emptyList() }
         if (list.isEmpty()) {
-            col.addView(text(s("emptyBrowse"), 14f, MUTED), lp(top = 16))
+            col.addView(text(s(if (browseKind == "winners") "emptyWinners" else "emptyBrowse"), 14f, MUTED), lp(top = 16))
             return
         }
         list.take(shown).forEach { col.addView(card(it, selectable = false, showKind = false), lp(top = 8)) }

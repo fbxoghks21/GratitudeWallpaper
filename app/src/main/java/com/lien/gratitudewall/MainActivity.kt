@@ -12,6 +12,10 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.MediaStore
+import android.text.Editable
+import android.text.InputFilter
+import android.text.TextUtils
+import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -123,7 +127,22 @@ class MainActivity : Activity() {
             "myPhrasesRow" to "♡ 내 문장 %d개",
             "open" to "열기 ›",
             "phraseAdded" to "♥ 내 문장에 담았어요",
-            "phraseRemoved" to "담기를 취소했어요"
+            "phraseRemoved" to "담기를 취소했어요",
+            "donBand" to "🌊 이 앱은 매달 수익의 일부를 기부해요",
+            "donWho" to "이번 달 기부처: %s · 자세히 ›",
+            "donSoon" to "기부처는 곧 정해져요 · 자세히 ›",
+            "giftReady" to "🎁 배경 선물이 도착했어요 (%d)",
+            "giftPick" to "고르기 ›",
+            "giftTitle" to "선물로 받을 배경을 골라 주세요",
+            "giftSub" to "아직 보관함에 없는 배경만 보여요",
+            "giftDone" to "선물로 보관함에 담았어요 ✓",
+            "giftNone" to "담을 수 있는 배경이 없어요. 새 배경이 올라오면 골라 주세요",
+            "giftProgress" to "🎁 배경 선물까지 %s %d/%d",
+            "adNote" to "광고를 끝까지 보면 이 배경이 적용돼요",
+            "counter" to "%d/%d",
+            "del" to "삭제",
+            "descJoin" to "가입",
+            "descSettings" to "설정"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -194,7 +213,22 @@ class MainActivity : Activity() {
             "myPhrasesRow" to "♡ Câu đã lưu: %d",
             "open" to "Mở ›",
             "phraseAdded" to "♥ Đã lưu vào câu của tôi",
-            "phraseRemoved" to "Đã bỏ lưu"
+            "phraseRemoved" to "Đã bỏ lưu",
+            "donBand" to "🌊 Ứng dụng này quyên góp một phần doanh thu mỗi tháng",
+            "donWho" to "Nơi nhận tháng này: %s · Xem thêm ›",
+            "donSoon" to "Nơi nhận sẽ sớm được chọn · Xem thêm ›",
+            "giftReady" to "🎁 Bạn có quà hình nền (%d)",
+            "giftPick" to "Chọn ›",
+            "giftTitle" to "Chọn hình nền làm quà",
+            "giftSub" to "Chỉ hiện những hình chưa có trong bộ sưu tập",
+            "giftDone" to "Đã thêm quà vào bộ sưu tập ✓",
+            "giftNone" to "Không còn hình để chọn. Hãy chọn khi có hình mới",
+            "giftProgress" to "🎁 Quà hình nền %s %d/%d",
+            "adNote" to "Xem hết quảng cáo để áp dụng hình nền này",
+            "counter" to "%d/%d",
+            "del" to "Xóa",
+            "descJoin" to "Đăng ký",
+            "descSettings" to "Cài đặt"
         )
     )
 
@@ -279,9 +313,16 @@ class MainActivity : Activity() {
         titleBox.addView(label(s("title"), 24f, ACCENT, bold = true))
         titleBox.addView(label(s("tag"), 13f, MUTED))
         header.addView(titleBox, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        header.addView(iconButton("👤") { toast(s("joinSoon")) })
-        header.addView(iconButton("⚙️") { startActivityForResult(Intent(this, SettingsActivity::class.java), REQ_PICK) })
+        header.addView(iconButton("👤", s("descJoin")) { toast(s("joinSoon")) })
+        header.addView(iconButton("⚙️", s("descSettings")) { startActivityForResult(Intent(this, SettingsActivity::class.java), REQ_PICK) })
         col.addView(header)
+
+        // 기부 띠: 앱 단위로만 말해요 (광고를 보면 기부된다는 말은 쓰지 않아요)
+        col.addView(donationBand(), full(top = 16))
+
+        // 배경 선물이 도착했으면 바로 고를 수 있게
+        val gifts = Prefs.giftsReady(this)
+        if (gifts > 0) col.addView(giftRow(gifts), full(top = 10))
 
         // 큰 미리보기는 없앰: 배경은 사진을 눌렀을 때 뜨는 창에서 크게 봐요
         val bg = Backgrounds.byId(Prefs.bgId(this))
@@ -300,7 +341,18 @@ class MainActivity : Activity() {
         // ② 나만의 감사
         col.addView(section(s("mine")))
         val addRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val input = EditText(this).apply { hint = s("hint"); textSize = 14f; setSingleLine(true) }
+        val counter = label(s("counter").format(0, Community.MAX_LEN), 12f, MUTED).apply { gravity = Gravity.END }
+        val input = EditText(this).apply {
+            hint = s("hint"); textSize = 14f; setSingleLine(true)
+            filters = arrayOf(InputFilter.LengthFilter(Community.MAX_LEN))
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
+                override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
+                override fun afterTextChanged(e: Editable?) {
+                    counter.text = s("counter").format(e?.length ?: 0, Community.MAX_LEN)
+                }
+            })
+        }
         addRow.addView(input, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addRow.addView(button(s("add"), ACCENT) {
             val v = input.text.toString().trim()
@@ -311,9 +363,9 @@ class MainActivity : Activity() {
             }
         })
         col.addView(addRow)
+        col.addView(counter, full())
         val mine = Prefs.custom(this)
         if (mine.isNotEmpty()) {
-            col.addView(label(s("delHint"), 12f, MUTED), full(top = 6))
             val sharedSet = Prefs.sharedMine(this)
             mine.forEach { p ->
                 // 나만의 감사 한 줄 + 오른쪽 공유 버튼 (누르면 공감 게시판에 올라가요)
@@ -333,6 +385,17 @@ class MainActivity : Activity() {
                     if (!done) {
                         background = rounded(GOLD, dp(16).toFloat())
                         setOnClickListener { shareMine(p) }
+                    }
+                })
+                // 길게 누르기 대신 눈에 보이는 ✕ (길게 눌러도 지워져요)
+                row.addView(label("✕", 16f, MUTED).apply {
+                    gravity = Gravity.CENTER
+                    contentDescription = s("del")
+                    setPadding(dp(12), dp(8), dp(4), dp(8))
+                    setOnClickListener {
+                        Prefs.setCustom(this@MainActivity, Prefs.custom(this@MainActivity) - p)
+                        toast(s("deleted"))
+                        build()
                     }
                 })
                 col.addView(row)
@@ -387,6 +450,86 @@ class MainActivity : Activity() {
         if (stroke > 0) setStroke(stroke, strokeColor)
     }
 
+    /** 첫 화면 기부 띠: 누르면 기부 현황 화면으로 */
+    private fun donationBand(): View {
+        val band = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = rounded(Color.parseColor("#E3EEF0"), dp(14).toFloat())
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            setOnClickListener { startActivity(Intent(this@MainActivity, DonationActivity::class.java)) }
+        }
+        band.addView(label(s("donBand"), 14f, INK, bold = true))
+        val who = Donation.recipient(lang)
+        band.addView(label(if (who.isBlank()) s("donSoon") else s("donWho").format(who), 13f, ACCENT).apply {
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+        }, full(top = 2))
+        return band
+    }
+
+    /** 배경 선물이 도착했다는 줄 */
+    private fun giftRow(n: Int): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = rounded(Color.parseColor("#FBEFC8"), dp(14).toFloat())
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            setOnClickListener { showGiftPicker() }
+        }
+        row.addView(label(s("giftReady").format(n), 14f, INK, bold = true), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(label(s("giftPick"), 14f, GOLD, bold = true))
+        return row
+    }
+
+    /** 선물 고르기: BEST 중 보관함에 없는 배경 (다 있으면 전체에서) */
+    private fun showGiftPicker() {
+        val saved = Prefs.saved(this)
+        val items = Backgrounds.inCat("best").filter { it.id !in saved }
+            .ifEmpty { Backgrounds.all.filter { it.id !in saved } }
+        if (items.isEmpty()) {
+            toast(s("giftNone"))
+            return
+        }
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(18), dp(16), dp(12))
+        }
+        col.addView(label(s("giftTitle"), 17f, INK, bold = true))
+        col.addView(label(s("giftSub"), 12f, MUTED), full(top = 4))
+        val scroll = ScrollView(this).apply { addView(col) }
+        val dialog = AlertDialog.Builder(this).setView(scroll).create()
+        items.chunked(3).forEach { rowItems ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            rowItems.forEach { b ->
+                val cell = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    setPadding(dp(3), 0, dp(3), 0)
+                    setOnClickListener {
+                        Prefs.addSaved(this@MainActivity, b.id)
+                        Prefs.useGift(this@MainActivity)
+                        toast(s("giftDone"))
+                        dialog.dismiss()
+                        build()
+                    }
+                }
+                cell.addView(ImageView(this).apply {
+                    setImageBitmap(Renderer.bitmap(b, 150, 325, null))
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    background = rounded(Color.TRANSPARENT, dp(12).toFloat())
+                    clipToOutline = true
+                    contentDescription = b.name(lang)
+                }, LinearLayout.LayoutParams(MATCH_PARENT, dp(150)))
+                cell.addView(label(b.name(lang), 11f, INK).apply {
+                    gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+                }, full(top = 3))
+                row.addView(cell, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            }
+            repeat(3 - rowItems.size) { row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f)) }
+            col.addView(row, full(top = 10))
+        }
+        dialog.show()
+    }
+
     /** 첫 화면 카드: 방금 화면에 나온 문장 + ♡ (누른 자리에서 바로 바뀌어요, 화면 전체를 다시 그리지 않아요) */
     private fun justShownCard(t: String, countLabel: TextView): View {
         val row = LinearLayout(this).apply {
@@ -429,8 +572,9 @@ class MainActivity : Activity() {
     }
 
     /** 오른쪽 위 작은 아이콘 버튼 (가입, 설정) */
-    private fun iconButton(icon: String, onClick: () -> Unit) = TextView(this).apply {
+    private fun iconButton(icon: String, desc: String, onClick: () -> Unit) = TextView(this).apply {
         text = icon
+        contentDescription = desc
         textSize = 22f
         gravity = Gravity.CENTER
         setPadding(dp(10), dp(6), dp(10), dp(6))
@@ -508,7 +652,7 @@ class MainActivity : Activity() {
         }
         box.addView(icon, LinearLayout.LayoutParams(MATCH_PARENT, dp(84)))
         val name = s("cat_" + key).substringAfter(" ")
-        box.addView(label(name, 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1 }, full(top = 6))
+        box.addView(label(name, 14f, INK, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END }, full(top = 6))
         box.addView(label(if (items.isEmpty()) s("tileSoon") else s("tileCount").format(items.size), 12f, MUTED).apply { gravity = Gravity.CENTER })
         if (items.isNotEmpty()) box.setOnClickListener {
             startActivityForResult(Intent(this, GalleryActivity::class.java)
@@ -565,6 +709,7 @@ class MainActivity : Activity() {
         if (ad == null) {
             // 테스트 버전: 광고가 없으면 그냥 진행. 출시 버전에서는 "잠시 후 다시 시도"로 바꾸세요.
             toast(s("adFail"))
+            Prefs.addGiftStep(this)   // 테스트 버전에서만 (출시 때 이 진행 방식과 함께 바꾸세요)
             reward()
             loadAd()
             return
@@ -576,6 +721,7 @@ class MainActivity : Activity() {
                 loadAd()
                 if (earned) {
                     Community.logView(this@MainActivity, Prefs.bgId(this@MainActivity), kind)
+                    Prefs.addGiftStep(this@MainActivity)
                     reward()
                 }
             }
@@ -636,28 +782,25 @@ class MainActivity : Activity() {
             clipToOutline = true
         }, LinearLayout.LayoutParams(dp(180), dp(390)))
         val dialog = AlertDialog.Builder(this).setView(box).create()   // 바깥을 누르면 닫혀요
+        // 배경 선물 진행 (선물이 와 있으면 그 안내)
+        val p = Prefs.giftProgress(this)
+        val giftText = if (Prefs.giftsReady(this) > 0) s("giftReady").format(Prefs.giftsReady(this))
+            else s("giftProgress").format("●".repeat(p) + "○".repeat(Prefs.GIFT_GOAL - p), p, Prefs.GIFT_GOAL)
+        box.addView(label(giftText, 13f, GOLD, bold = true).apply { gravity = Gravity.CENTER }, full(top = 12))
         box.addView(button(s("live"), GOLD) {
             dialog.dismiss()
             withRewardedAd("live") { applyLiveWallpaper(fixedPhrase) }
-        }, full(top = 14))
+        }, full(top = 10))
+        box.addView(label(s("adNote"), 12f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
         dialog.show()
     }
 
+    /** 광고를 본 뒤: 보관함에 담고, 미리보기에서 본 문장부터 보이게 한 다음 '배경이 준비됐어요' 안내 화면으로 */
     private fun applyLiveWallpaper(fixedPhrase: String? = null) {
+        val shown = fixedPhrase ?: phrase
         Prefs.addSaved(this, Prefs.bgId(this))
-        Prefs.bumpPickStamp(this, fixedPhrase ?: "")   // 고른 문장이 있으면 적용 직후 그 문장부터 보여 줘요
-        val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-            putExtra(
-                WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-                ComponentName(this@MainActivity, GratitudeWallpaperService::class.java)
-            )
-        }
-        try {
-            startActivity(intent)
-        } catch (e: Exception) {
-            startActivity(Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER))
-        }
-        toast(s("liveGuide"))
+        Prefs.bumpPickStamp(this, shown)   // 적용 창 미리보기에 나온 문장(또는 내 문장에서 고른 문장)부터 보여 줘요
+        startActivity(Intent(this, ApplyReadyActivity::class.java).putExtra(ApplyReadyActivity.EXTRA_PHRASE, shown))
     }
 
     private fun savePhoto() {

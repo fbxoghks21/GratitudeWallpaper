@@ -46,6 +46,14 @@
             android:name=".PhraseBoxActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".DonationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ApplyReadyActivity"
+            android:exported="false" />
+
         <service
             android:name=".GratitudeWallpaperService"
             android:exported="true"

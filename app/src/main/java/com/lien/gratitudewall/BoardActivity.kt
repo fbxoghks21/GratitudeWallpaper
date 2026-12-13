@@ -37,7 +37,7 @@ class BoardActivity : Activity() {
         "ko" to mapOf(
             "title" to "공감 게시판",
             "back" to "← 돌아가기",
-            "info" to "매주 월요일, 지난주 공감을 가장 많이 받은 감사글 3개가 모든 사람의 배경화면 문구로 올라가요.",
+            "info" to "🏆 매주 월요일, 지난주 공감을 가장 많이 받은 감사글 1~3위가 모두의 배경화면 문구가 돼요.",
             "thisWeek" to "이번 주",
             "lastWeek" to "지난주 결과",
             "hint" to "오늘 감사한 일을 나눠 주세요 (80자)",
@@ -64,7 +64,7 @@ class BoardActivity : Activity() {
         "vi" to mapOf(
             "title" to "Bảng đồng cảm",
             "back" to "← Quay lại",
-            "info" to "Mỗi thứ Hai, 3 lời biết ơn được thả tim nhiều nhất tuần trước sẽ trở thành câu trên hình nền của mọi người.",
+            "info" to "🏆 Mỗi thứ Hai, 3 lời biết ơn được thả tim nhiều nhất tuần trước sẽ trở thành câu trên hình nền của mọi người.",
             "thisWeek" to "Tuần này",
             "lastWeek" to "Kết quả tuần trước",
             "hint" to "Chia sẻ điều bạn biết ơn hôm nay (80 ký tự)",
@@ -143,7 +143,12 @@ class BoardActivity : Activity() {
             setOnClickListener { finish() }
         })
         col.addView(text(s("title"), 24f, ACCENT, bold = true))
-        col.addView(text(s("info"), 13f, MUTED), lp(top = 6))
+        // 맨 위 안내 띠: 공감 1~3위 글은 모두의 배경화면 문구가 돼요
+        col.addView(text(s("info"), 13f, INK, bold = true).apply {
+            background = rounded(Color.parseColor("#FBEFC8"), dp(14).toFloat())
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            setLineSpacing(0f, 1.15f)
+        }, lp(top = 10))
 
         // 탭
         val tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
