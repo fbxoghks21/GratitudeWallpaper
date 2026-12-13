@@ -43,6 +43,14 @@ object RemoteWalls {
         infos = parse(prefs(ctx).getString("index", null))
     }
 
+    /** 이 배경을 지금 바로 그릴 수 있는지 (사진 배경은 파일을 다 받았을 때만 true) */
+    fun ready(bgId: String): Boolean {
+        if (!bgId.startsWith("r_")) return true
+        val ctx = appCtx ?: return false
+        val info = infos.firstOrNull { "r_" + it.id == bgId } ?: return false
+        return File(dir(ctx), info.file).exists()
+    }
+
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("remote_walls", Context.MODE_PRIVATE)
     private fun dir(ctx: Context) = File(ctx.filesDir, "walls").apply { mkdirs() }
 
