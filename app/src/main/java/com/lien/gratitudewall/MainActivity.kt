@@ -1,18 +1,18 @@
 package com.lien.gratitudewall
 
-import android.Manifest
 import android.app.Activity
+import android.app.AlarmManager
 import android.app.AlertDialog
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.text.Editable
@@ -32,7 +32,6 @@ import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.gms.ads.AdError
@@ -57,7 +56,6 @@ class MainActivity : Activity() {
         const val TAB_BG = "bg"
         const val TAB_PHRASE = "phrase"
         const val TAB_SHARE = "share"
-        private const val REQ_NOTI = 9
         // 구글 공식 '테스트용' 보상형 광고 ID. 출시 전에 내 애드몹 광고 단위 ID로 바꾸세요.
         private const val REWARDED_AD_UNIT = "ca-app-pub-3940256099942544/5224354917"
 
@@ -175,12 +173,6 @@ class MainActivity : Activity() {
             "box_recent" to "최근 본",
             "box_browse" to "둘러보기",
             "mineEmpty" to "아직 쓴 감사가 없어요. 오늘 고마웠던 일을 한 줄 써 보세요.",
-            "remindTitle" to "🔔 매일 감사 알림",
-            "remind" to "매일 밤 9시쯤 감사 한 줄 알림",
-            "remindSub" to "알림을 누르면 바로 쓸 수 있는 곳이 열려요",
-            "remindOn" to "매일 밤 9시쯤 알려 드릴게요",
-            "remindOff" to "알림을 껐어요",
-            "remindDenied" to "알림을 허용해야 받을 수 있어요. 휴대폰 설정에서 바꿀 수 있어요",
             "donTotal" to "이 앱이 지금까지 기부한 금액",
             "donTotalSoon" to "첫 기부 뒤에 공개돼요",
             "donTotalNote" to "실제로 기부한 금액만 더해요",
@@ -296,12 +288,6 @@ class MainActivity : Activity() {
             "box_recent" to "Vừa xem",
             "box_browse" to "Khám phá",
             "mineEmpty" to "Bạn chưa viết lời biết ơn nào. Hãy viết một điều bạn biết ơn hôm nay.",
-            "remindTitle" to "🔔 Nhắc mỗi ngày",
-            "remind" to "Nhắc viết lời biết ơn khoảng 9 giờ tối",
-            "remindSub" to "Chạm vào thông báo để viết ngay",
-            "remindOn" to "Sẽ nhắc bạn khoảng 9 giờ tối mỗi ngày",
-            "remindOff" to "Đã tắt nhắc nhở",
-            "remindDenied" to "Cần cho phép thông báo để nhận nhắc nhở. Bạn có thể đổi trong cài đặt điện thoại",
             "donTotal" to "Tổng số tiền ứng dụng đã quyên góp",
             "donTotalSoon" to "Sẽ công bố sau lần quyên góp đầu tiên",
             "donTotalNote" to "Chỉ cộng số tiền đã thực sự quyên góp",
@@ -352,7 +338,7 @@ class MainActivity : Activity() {
         lang = Prefs.lang(this)
         phrase = Phrases.random(this)
         takeExtras(intent)
-        if (Reminder.isOn(this)) Reminder.schedule(this)   // 업데이트·재설치 뒤에도 알림이 이어지게
+        clearOldReminder()   // 3.3에서 켜 둔 매일 알림이 있으면 끄기 (알림 기능은 뺐어요)
         // 처음 한 번만: 세 장짜리 짧은 안내
         if (!Prefs.onboarded(this)) startActivity(Intent(this, OnboardingActivity::class.java))
     }
@@ -404,18 +390,6 @@ class MainActivity : Activity() {
             tab = TAB_TODAY
             build()
         } else super.onBackPressed()
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != REQ_NOTI) return
-        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
-            Reminder.setOn(this, true)
-            toast(s("remindOn"))
-        } else {
-            toast(s("remindDenied"))
-        }
-        build()
     }
 
     // ---------------- 화면 ----------------
@@ -732,41 +706,19 @@ class MainActivity : Activity() {
             }, LinearLayout.LayoutParams(dp(48), dp(48)))
             col.addView(r, full(top = 8))
         }
-
-        // 🔔 매일 감사 알림 (원하는 사람만)
-        col.addView(section(s("remindTitle")))
-        val rr = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = rounded(Color.WHITE, dp(16).toFloat(), dp(1), LINE)
-            setPadding(dp(16), dp(10), dp(12), dp(10))
-        }
-        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        texts.addView(label(s("remind"), 16f, INK, bold = true))
-        texts.addView(label(s("remindSub"), 13f, MUTED), full(top = 2))
-        rr.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        rr.addView(Switch(this).apply {
-            isChecked = Reminder.isOn(this@MainActivity)
-            contentDescription = s("remind")
-            setOnCheckedChangeListener { _, on -> setReminder(on) }
-        })
-        col.addView(rr)
     }
 
-    /** 알림 켜기: 안드로이드 13부터는 알림 권한을 먼저 물어요 */
-    private fun setReminder(on: Boolean) {
-        if (!on) {
-            Reminder.setOn(this, false)
-            toast(s("remindOff"))
-            return
+    /** 3.3에서 켜 둔 매일 알림 예약과 알림 채널을 지워요. 알림 기능은 3.3 뒤에 뺐어요 */
+    private fun clearOldReminder() {
+        val sp = getSharedPreferences("gratitude", MODE_PRIVATE)
+        if (!sp.contains("reminder_on")) return
+        sp.edit().remove("reminder_on").apply()
+        val old = Intent().setComponent(ComponentName(packageName, "com.lien.gratitudewall.ReminderReceiver"))
+        PendingIntent.getBroadcast(this, 0, old, PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE)?.let {
+            (getSystemService(ALARM_SERVICE) as? AlarmManager)?.cancel(it)
+            it.cancel()
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTI)
-            return
-        }
-        Reminder.setOn(this, true)
-        toast(s("remindOn"))
+        (getSystemService(NOTIFICATION_SERVICE) as? NotificationManager)?.deleteNotificationChannel("daily_gratitude")
     }
 
     // ----- ④ 나눔: 기부 현황 + 이번 주 공감 1위 + 공감 게시판 -----
