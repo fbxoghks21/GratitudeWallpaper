@@ -40,6 +40,7 @@ class SettingsActivity : Activity() {
             "kind_comfort" to "🤗 위로",
             "box" to "내 보관함",
             "boxOpen" to "🗂 보관함 열기 (%d장)",
+            "phraseOpen" to "♡ 내 문장 열기 (%d개)",
             "boxSub" to "보관함 사진을 누르면 그 배경으로 적용할 수 있어요",
             "random" to "보관함 배경 랜덤으로 보기",
             "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
@@ -58,6 +59,7 @@ class SettingsActivity : Activity() {
             "kind_comfort" to "🤗 An ủi",
             "box" to "Bộ sưu tập",
             "boxOpen" to "🗂 Mở bộ sưu tập (%d hình)",
+            "phraseOpen" to "♡ Mở câu đã lưu (%d)",
             "boxSub" to "Chạm vào hình trong bộ sưu tập để áp dụng",
             "random" to "Đổi ngẫu nhiên hình trong bộ sưu tập",
             "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
@@ -115,6 +117,10 @@ class SettingsActivity : Activity() {
             pair.forEach { k -> row.addView(kindChip(k), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { setMargins(dp(4), 0, dp(4), 0) }) }
             col.addView(row, lp(top = 10))
         }
+
+        col.addView(button(s("phraseOpen").format(Prefs.savedPhraseTexts(this, lang).size)) {
+            startActivity(Intent(this, PhraseBoxActivity::class.java))
+        }, lp(top = 14))
 
         // 내 보관함
         val saved = Prefs.saved(this).filter { id -> Backgrounds.all.any { it.id == id } }
