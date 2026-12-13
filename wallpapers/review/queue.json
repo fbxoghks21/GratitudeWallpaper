@@ -866,6 +866,71 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
    "prompt": "Mexican Talavera pottery painting in cobalt, yellow, orange and green on glossy white glaze. Scene: Guanajuato's colorful houses climbing the hillside with a domed church. Vertical 9:16 phone wallpaper. Recognizable real place but an original composition, not a copy of any existing artwork or photo."
+  },
+  {
+   "no": 66,
+   "id": "scape_ua_petrykivka_carpathian",
+   "ko": "페트리킵카 카르파티아",
+   "vi": "Petrykivka: núi Carpathian",
+   "file": "review/20261213_scape_ua_petrykivka_carpathian.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Ukrainian Petrykivka: Carpathian mountains, wooden church, village"
+  },
+  {
+   "no": 67,
+   "id": "scape_ma_zellige_chefchaouen",
+   "ko": "젤리즈 셰프샤우엔",
+   "vi": "Gạch Zellige: Chefchaouen",
+   "file": "review/20261213_scape_ma_zellige_chefchaouen.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Moroccan zellige mosaic: Chefchaouen blue alley"
+  },
+  {
+   "no": 68,
+   "id": "scape_ir_miniature_isfahan",
+   "ko": "페르시아 미니어처 이스파한",
+   "vi": "Tiểu họa Ba Tư: Isfahan",
+   "file": "review/20261213_scape_ir_miniature_isfahan.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Persian miniature: Isfahan Naqsh-e Jahan square"
+  },
+  {
+   "no": 69,
+   "id": "scape_id_batik_bali",
+   "ko": "바틱 발리",
+   "vi": "Batik: Bali",
+   "file": "review/20261213_scape_id_batik_bali.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Indonesian batik tulis: Bali rice terraces, candi bentar"
+  },
+  {
+   "no": 70,
+   "id": "scape_pe_textile_machupicchu",
+   "ko": "안데스 직물 마추픽추",
+   "vi": "Dệt Andes: Machu Picchu",
+   "file": "review/20261213_scape_pe_textile_machupicchu.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술 – 풍경·도시",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
+   "prompt": "Peruvian Andean textile: Machu Picchu, llama"
   }
  ]
 }
