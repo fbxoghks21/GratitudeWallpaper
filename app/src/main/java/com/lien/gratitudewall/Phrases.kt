@@ -126,6 +126,54 @@ object Prefs {
     /** 랜덤으로 돌릴 묶음 (비어 있으면 보관함 전체) */
     fun randomPool(ctx: Context): Set<String> = sp(ctx).getStringSet("random_pool", emptySet()) ?: emptySet()
     fun setRandomPool(ctx: Context, ids: Collection<String>) = sp(ctx).edit().putStringSet("random_pool", ids.toSet()).apply()
+
+    // ---------- 내 문장: 담은 문장 · 최근 본 문장 ----------
+    data class SavedPhrase(val text: String, val lang: String)
+    private val ALL_TAGS = setOf("morning", "day", "night", "mon", "fri", "weekend", "spring", "summer", "autumn", "winter")
+
+    private fun readList(ctx: Context, key: String): List<SavedPhrase> = try {
+        val arr = org.json.JSONArray(sp(ctx).getString(key, "[]"))
+        (0 until arr.length()).mapNotNull { i ->
+            val o = arr.optJSONObject(i) ?: return@mapNotNull null
+            val t = o.optString("t")
+            if (t.isBlank()) null else SavedPhrase(t, o.optString("l", "ko"))
+        }
+    } catch (e: Exception) { emptyList() }
+
+    private fun writeList(ctx: Context, key: String, list: List<SavedPhrase>) {
+        val arr = org.json.JSONArray()
+        list.forEach { arr.put(org.json.JSONObject().put("t", it.text).put("l", it.lang)) }
+        sp(ctx).edit().putString(key, arr.toString()).apply()
+    }
+
+    /** 담은 문장 (최근에 담은 것이 위) */
+    fun savedPhrases(ctx: Context): List<SavedPhrase> = readList(ctx, "saved_phrases")
+    fun savedPhraseTexts(ctx: Context, lang: String): List<String> = savedPhrases(ctx).filter { it.lang == lang }.map { it.text }
+    fun isPhraseSaved(ctx: Context, text: String, lang: String): Boolean = savedPhrases(ctx).any { it.text == text && it.lang == lang }
+    /** 담기/빼기를 바꾸고, 담긴 상태면 true */
+    fun togglePhrase(ctx: Context, text: String, lang: String): Boolean {
+        val cur = savedPhrases(ctx)
+        val has = cur.any { it.text == text && it.lang == lang }
+        writeList(ctx, "saved_phrases", if (has) cur.filterNot { it.text == text && it.lang == lang } else listOf(SavedPhrase(text, lang)) + cur)
+        return !has
+    }
+    fun removePhrases(ctx: Context, texts: Collection<String>, lang: String) =
+        writeList(ctx, "saved_phrases", savedPhrases(ctx).filterNot { it.lang == lang && it.text in texts })
+
+    /** 잠금화면에 나왔던 문장 (최근 30개) */
+    fun recentPhrases(ctx: Context): List<SavedPhrase> = readList(ctx, "recent_phrases")
+    fun addRecent(ctx: Context, text: String, lang: String) {
+        if (text.isBlank()) return
+        val next = (listOf(SavedPhrase(text, lang)) + recentPhrases(ctx).filterNot { it.text == text && it.lang == lang }).take(30)
+        writeList(ctx, "recent_phrases", next)
+    }
+
+    /** 담은 문장만 화면에 띄우기 */
+    fun phraseSavedOnly(ctx: Context): Boolean = sp(ctx).getBoolean("phrase_saved_only", false)
+    fun setPhraseSavedOnly(ctx: Context, on: Boolean) = sp(ctx).edit().putBoolean("phrase_saved_only", on).apply()
+
+    /** 둘러보기용: 시간·계절 상관없이 그 종류 전체 */
+    fun allPhrases(ctx: Context, kind: String, lang: String): List<String> = phrases(ctx, kind, lang, ALL_TAGS)
 }
 
 /** 감사 문구. 시간대(아침/낮/밤)에 맞는 문구 + 내가 추가한 문구 중에서 랜덤 */
@@ -216,6 +264,10 @@ object Phrases {
     /** 고른 종류 중 하나를 고르고, 그 안에서 랜덤 */
     fun random(ctx: Context, previous: String? = null): String {
         val lang = Prefs.lang(ctx)
+        if (Prefs.phraseSavedOnly(ctx)) {
+            val mine = Prefs.savedPhraseTexts(ctx, lang)
+            if (mine.size >= 2) return mine.filter { it != previous }.ifEmpty { mine }.random()
+        }
         val tags = tags()
         val builtIn = (if (lang == "vi") vi else ko)[period()].orEmpty()
         val pools = Prefs.kinds(ctx).mapNotNull { k ->
