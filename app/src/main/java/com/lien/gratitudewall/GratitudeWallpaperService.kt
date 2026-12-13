@@ -59,6 +59,7 @@ class GratitudeWallpaperService : WallpaperService() {
         /** 새 문구로. changeBg면 (랜덤 모드일 때) 배경도 바꿔요. 방금 적용한 배경이 있으면 그게 우선 */
         private fun nextPhrase(changeBg: Boolean = true) {
             phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
+            Prefs.addRecent(this@GratitudeWallpaperService, phrase, Prefs.lang(this@GratitudeWallpaperService))
             if (takeNewPick()) return
             if (bgId == null) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, null).id
             else if (changeBg) {
