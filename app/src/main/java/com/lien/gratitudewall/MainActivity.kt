@@ -1,18 +1,18 @@
 package com.lien.gratitudewall
 
-import android.Manifest
 import android.app.Activity
+import android.app.AlarmManager
 import android.app.AlertDialog
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.WallpaperManager
 import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.text.Editable
@@ -32,7 +32,6 @@ import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.gms.ads.AdError
@@ -57,7 +56,6 @@ class MainActivity : Activity() {
         const val TAB_BG = "bg"
         const val TAB_PHRASE = "phrase"
         const val TAB_SHARE = "share"
-        private const val REQ_NOTI = 9
         // 구글 공식 '테스트용' 보상형 광고 ID. 출시 전에 내 애드몹 광고 단위 ID로 바꾸세요.
         private const val REWARDED_AD_UNIT = "ca-app-pub-3940256099942544/5224354917"
 
@@ -82,7 +80,12 @@ class MainActivity : Activity() {
             "delHint" to "길게 누르면 삭제돼요",
             "deleted" to "삭제했어요",
             "apply" to "③ 적용하기",
-            "live" to "▶ 광고 보고 배경화면 적용하기",
+            "live" to "▶ 광고 보고 이 배경 받기",
+            "applyFree" to "배경화면 적용하기",
+            "backAgain" to "한 번 더 누르면 앱이 닫혀요",
+            "ownedNote" to "받은 배경이라 광고 없이 적용돼요",
+            "adStep" to "%d/%d · %d번 더 보면 이 배경을 받아요",
+            "unlocked" to "배경을 받았어요 ✓ 보관함에서 광고 없이 다시 쓸 수 있어요",
             "applyThis" to "📲 이 배경 적용하기",
             "close" to "닫기",
             "liveSub" to "화면을 켤 때마다 감사 문장이 바뀌어요",
@@ -90,8 +93,8 @@ class MainActivity : Activity() {
             "liveGuide" to "‘배경화면 설정’을 누르고 잠금화면 / 홈 화면을 고르세요",
             "saved" to "사진첩(Pictures/GratitudeWallpaper)에 저장했어요",
             "saveFail" to "저장하지 못했어요",
-            "adFail" to "광고를 불러오지 못해 바로 진행해요 (테스트 버전)",
-            "adFailLive" to "광고를 불러오지 못해 이번에는 바로 진행해요",
+            "adFail" to "광고를 불러오지 못해 한 번 본 것으로 칠게요 (테스트 버전)",
+            "adFailLive" to "광고를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요",
             "note" to "※ 테스트 버전: 구글 테스트 광고가 나와요.",
             "share" to "공감 게시판에도 올리기",
             "shared" to "공감 게시판에 올렸어요. 다른 분들이 공감을 눌러 줄 거예요",
@@ -146,14 +149,7 @@ class MainActivity : Activity() {
             "donBandSoon" to "🌊 이 앱은 수익의 일부를 기부하려고 준비하고 있어요",
             "donWho" to "이번 달 기부처: %s · 자세히 ›",
             "donSoon" to "기부처는 곧 정해져요 · 자세히 ›",
-            "giftReady" to "🎁 배경 선물이 도착했어요 (%d)",
-            "giftPick" to "고르기 ›",
-            "giftTitle" to "선물로 받을 배경을 골라 주세요",
-            "giftSub" to "아직 보관함에 없는 배경만 보여요",
-            "giftDone" to "선물로 보관함에 담았어요 ✓",
-            "giftNone" to "담을 수 있는 배경이 없어요. 새 배경이 올라오면 골라 주세요",
-            "giftProgress" to "🎁 배경 선물까지 %s %d/%d",
-            "adNote" to "광고를 끝까지 보면 이 배경이 적용돼요",
+            "adNote" to "광고를 %d번 끝까지 보면 이 배경을 받아요",
             "counter" to "%d/%d",
             "del" to "삭제",
             "descJoin" to "가입",
@@ -163,10 +159,6 @@ class MainActivity : Activity() {
             "tab_phrase" to "문장",
             "tab_share" to "나눔",
             "nowBgShort" to "지금 배경: %s · 그림을 누르면 다른 문장",
-            "saveHeart" to "♡ 담기",
-            "savedHeart" to "♥ 담음",
-            "nextPhrase" to "↻ 다른 문장",
-            "changeBg" to "🖼 배경 바꾸기",
             "writeToday" to "✍️ 오늘 감사한 일 한 줄 쓰기",
             "go" to "›",
             "shareLine" to "🌊 이번 달 기부처: %s · 나눔 소식 보기 ›",
@@ -179,12 +171,6 @@ class MainActivity : Activity() {
             "box_recent" to "최근 본",
             "box_browse" to "둘러보기",
             "mineEmpty" to "아직 쓴 감사가 없어요. 오늘 고마웠던 일을 한 줄 써 보세요.",
-            "remindTitle" to "🔔 매일 감사 알림",
-            "remind" to "매일 밤 9시쯤 감사 한 줄 알림",
-            "remindSub" to "알림을 누르면 바로 쓸 수 있는 곳이 열려요",
-            "remindOn" to "매일 밤 9시쯤 알려 드릴게요",
-            "remindOff" to "알림을 껐어요",
-            "remindDenied" to "알림을 허용해야 받을 수 있어요. 휴대폰 설정에서 바꿀 수 있어요",
             "donTotal" to "이 앱이 지금까지 기부한 금액",
             "donTotalSoon" to "첫 기부 뒤에 공개돼요",
             "donTotalNote" to "실제로 기부한 금액만 더해요",
@@ -207,7 +193,12 @@ class MainActivity : Activity() {
             "delHint" to "Nhấn giữ để xóa",
             "deleted" to "Đã xóa",
             "apply" to "③ Áp dụng",
-            "live" to "▶ Xem quảng cáo & áp dụng hình nền",
+            "live" to "▶ Xem quảng cáo để nhận hình nền này",
+            "applyFree" to "Áp dụng hình nền",
+            "backAgain" to "Bấm lại một lần nữa để thoát",
+            "ownedNote" to "Hình nền đã nhận, áp dụng không cần quảng cáo",
+            "adStep" to "%d/%d · Xem thêm %d lần để nhận hình nền này",
+            "unlocked" to "Đã nhận hình nền ✓ Có thể dùng lại trong bộ sưu tập mà không cần quảng cáo",
             "applyThis" to "📲 Áp dụng hình nền này",
             "close" to "Đóng",
             "liveSub" to "Mỗi lần mở màn hình, câu biết ơn sẽ thay đổi",
@@ -215,8 +206,8 @@ class MainActivity : Activity() {
             "liveGuide" to "Bấm ‘Đặt hình nền’ rồi chọn màn hình khóa / màn hình chính",
             "saved" to "Đã lưu vào Ảnh (Pictures/GratitudeWallpaper)",
             "saveFail" to "Không lưu được",
-            "adFail" to "Không tải được quảng cáo, tiếp tục luôn (bản thử)",
-            "adFailLive" to "Không tải được quảng cáo, lần này tiếp tục luôn",
+            "adFail" to "Không tải được quảng cáo, tính như đã xem một lần (bản thử)",
+            "adFailLive" to "Không tải được quảng cáo. Hãy thử lại sau ít phút",
             "note" to "※ Bản thử: hiển thị quảng cáo thử nghiệm của Google.",
             "share" to "Đăng lên bảng đồng cảm",
             "shared" to "Đã đăng lên bảng đồng cảm. Mọi người có thể bày tỏ đồng cảm",
@@ -271,14 +262,7 @@ class MainActivity : Activity() {
             "donBandSoon" to "🌊 Ứng dụng đang chuẩn bị quyên góp một phần doanh thu",
             "donWho" to "Nơi nhận tháng này: %s · Xem thêm ›",
             "donSoon" to "Nơi nhận sẽ sớm được chọn · Xem thêm ›",
-            "giftReady" to "🎁 Bạn có quà hình nền (%d)",
-            "giftPick" to "Chọn ›",
-            "giftTitle" to "Chọn hình nền làm quà",
-            "giftSub" to "Chỉ hiện những hình chưa có trong bộ sưu tập",
-            "giftDone" to "Đã thêm quà vào bộ sưu tập ✓",
-            "giftNone" to "Không còn hình để chọn. Hãy chọn khi có hình mới",
-            "giftProgress" to "🎁 Quà hình nền %s %d/%d",
-            "adNote" to "Xem hết quảng cáo để áp dụng hình nền này",
+            "adNote" to "Xem hết quảng cáo %d lần để nhận hình nền này",
             "counter" to "%d/%d",
             "del" to "Xóa",
             "descJoin" to "Đăng ký",
@@ -288,10 +272,6 @@ class MainActivity : Activity() {
             "tab_phrase" to "Câu",
             "tab_share" to "Chia sẻ",
             "nowBgShort" to "Hình nền: %s · Chạm vào hình để đổi câu",
-            "saveHeart" to "♡ Lưu",
-            "savedHeart" to "♥ Đã lưu",
-            "nextPhrase" to "↻ Câu khác",
-            "changeBg" to "🖼 Đổi hình",
             "writeToday" to "✍️ Viết một lời biết ơn hôm nay",
             "go" to "›",
             "shareLine" to "🌊 Nơi nhận tháng này: %s · Xem ›",
@@ -304,12 +284,6 @@ class MainActivity : Activity() {
             "box_recent" to "Vừa xem",
             "box_browse" to "Khám phá",
             "mineEmpty" to "Bạn chưa viết lời biết ơn nào. Hãy viết một điều bạn biết ơn hôm nay.",
-            "remindTitle" to "🔔 Nhắc mỗi ngày",
-            "remind" to "Nhắc viết lời biết ơn khoảng 9 giờ tối",
-            "remindSub" to "Chạm vào thông báo để viết ngay",
-            "remindOn" to "Sẽ nhắc bạn khoảng 9 giờ tối mỗi ngày",
-            "remindOff" to "Đã tắt nhắc nhở",
-            "remindDenied" to "Cần cho phép thông báo để nhận nhắc nhở. Bạn có thể đổi trong cài đặt điện thoại",
             "donTotal" to "Tổng số tiền ứng dụng đã quyên góp",
             "donTotalSoon" to "Sẽ công bố sau lần quyên góp đầu tiên",
             "donTotalNote" to "Chỉ cộng số tiền đã thực sự quyên góp",
@@ -328,6 +302,8 @@ class MainActivity : Activity() {
     private var rewardedAd: RewardedAd? = null
     private var adLoading = false
     private var tab = TAB_TODAY                 // 아래 탭: today / bg / phrase / share
+    private val tabHistory = ArrayDeque<String>()   // 뒤로가기로 하나씩 돌아갈 탭 순서
+    private var lastBackAt = 0L                 // 첫 화면에서 뒤로가기를 두 번 눌러야 나가요
     private var bgCat = "best"                  // 배경 탭에서 고른 카테고리
     private var applyCounts: Map<String, Int>? = null   // BEST 정렬용 (이번 주 적용 수, 숫자는 안 보여요)
     private var countsAsked = false
@@ -360,7 +336,7 @@ class MainActivity : Activity() {
         lang = Prefs.lang(this)
         phrase = Phrases.random(this)
         takeExtras(intent)
-        if (Reminder.isOn(this)) Reminder.schedule(this)   // 업데이트·재설치 뒤에도 알림이 이어지게
+        clearOldReminder()   // 3.3에서 켜 둔 매일 알림이 있으면 끄기 (알림 기능은 뺐어요)
         // 처음 한 번만: 세 장짜리 짧은 안내
         if (!Prefs.onboarded(this)) startActivity(Intent(this, OnboardingActivity::class.java))
     }
@@ -396,7 +372,7 @@ class MainActivity : Activity() {
         pendingPreview = null
         phrase = preview ?: Phrases.random(this, phrase)
         // 보관함·내 문장에서 고르고 돌아오면 오늘 탭 미리보기로 (적용 버튼이 바로 아래에 있어요)
-        if (preview != null || pendingApply) tab = TAB_TODAY
+        if (preview != null || pendingApply) goTab(TAB_TODAY)
         pendingApply = false
         build()
         Community.countNewComments(this) { n ->
@@ -407,23 +383,35 @@ class MainActivity : Activity() {
         }
     }
 
+    /** 탭 옮기기: 지금 탭을 기억해 두었다가 뒤로가기로 돌아와요 */
+    private fun goTab(t: String) {
+        if (t == tab) return
+        tabHistory.addLast(tab)
+        while (tabHistory.size > 10) tabHistory.removeFirst()
+        tab = t
+        build()
+    }
+
+    /** 뒤로가기: 앞에 보던 탭으로 하나씩 → 오늘 탭 → 오늘 탭에서 2초 안에 한 번 더 누르면 나가요 */
     override fun onBackPressed() {
+        val prev = tabHistory.removeLastOrNull()
+        if (prev != null) {
+            tab = prev
+            build()
+            return
+        }
         if (tab != TAB_TODAY) {
             tab = TAB_TODAY
             build()
-        } else super.onBackPressed()
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != REQ_NOTI) return
-        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
-            Reminder.setOn(this, true)
-            toast(s("remindOn"))
-        } else {
-            toast(s("remindDenied"))
+            return
         }
-        build()
+        val now = System.currentTimeMillis()
+        if (now - lastBackAt < 2000) {
+            super.onBackPressed()
+        } else {
+            lastBackAt = now
+            toast(s("backAgain"))
+        }
     }
 
     // ---------------- 화면 ----------------
@@ -463,10 +451,7 @@ class MainActivity : Activity() {
                 minimumHeight = dp(52)
                 contentDescription = s("tab_$key")
                 setOnClickListener {
-                    if (tab != key) {
-                        tab = key
-                        build()
-                    }
+                    goTab(key)
                 }
             }
             item.addView(label(icon, 20f, if (on) ACCENT else MUTED).apply { gravity = Gravity.CENTER })
@@ -508,33 +493,23 @@ class MainActivity : Activity() {
         col.addView(frame, full(top = 14))
         col.addView(label(s("nowBgShort").format(bg.name(lang)), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
 
-        // ♡ 담기 · ↻ 다른 문장 · 🖼 배경 바꾸기
-        val acts = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val saved = Prefs.isPhraseSaved(this, phrase, lang)
-        acts.addView(smallButton(if (saved) s("savedHeart") else s("saveHeart"), if (saved) HEART else INK) {
-            val now = Prefs.togglePhrase(this, phrase, lang)
-            toast(if (now) s("phraseAdded") else s("phraseRemoved"))
-            build()
-        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        acts.addView(smallButton(s("nextPhrase"), INK) {
-            phrase = Phrases.random(this, phrase); build()
-        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { setMargins(dp(8), 0, dp(8), 0) })
-        acts.addView(smallButton(s("changeBg"), INK) { tab = TAB_BG; build() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        col.addView(acts, full(top = 12))
+        // 담기·다른 문장·배경 바꾸기 버튼은 뺐어요: 그림을 누르면 다른 문장, 배경은 배경 탭, 담기는 문장 탭에서
 
-        // 누르는 큰 버튼은 이거 하나 (금색)
-        col.addView(button(s("live"), GOLD) {
-            withRewardedAd("live") { applyLiveWallpaper(phrase) }
-        }, full(top = 12))
-        val p = Prefs.giftProgress(this)
-        val gifts = Prefs.giftsReady(this)
-        val giftText = if (gifts > 0) s("giftReady").format(gifts)
-            else s("giftProgress").format("●".repeat(p) + "○".repeat(Prefs.GIFT_GOAL - p), p, Prefs.GIFT_GOAL)
-        col.addView(label(s("adNote") + " · " + giftText, 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
-        if (gifts > 0) col.addView(giftRow(gifts), full(top = 10))
+        // 누르는 큰 버튼은 이거 하나 (금색). 받은 배경이면 광고 없이, 아니면 광고 5번을 채워 받아요
+        val bgId = Prefs.bgId(this)
+        if (bgId in Prefs.saved(this)) {
+            col.addView(button(s("applyFree"), GOLD) { applyLiveWallpaper(phrase) }, full(top = 16))
+            col.addView(label(s("ownedNote"), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
+        } else {
+            val p = Prefs.adProgress(this, bgId)
+            col.addView(button(s("live"), GOLD) { watchAdForBg(bgId) }, full(top = 16))
+            col.addView(label(s("adNote").format(Prefs.AD_GOAL), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
+            col.addView(label("●".repeat(p) + "○".repeat(Prefs.AD_GOAL - p) + "  $p/${Prefs.AD_GOAL}", 15f, GOLD, bold = true)
+                .apply { gravity = Gravity.CENTER }, full(top = 2))
+        }
 
         // 오늘 감사 한 줄 → 문장 탭 입력창
-        col.addView(rowCard(s("writeToday"), s("go")) { tab = TAB_PHRASE; focusWrite = true; build() }, full(top = 16))
+        col.addView(rowCard(s("writeToday"), s("go")) { focusWrite = true; goTab(TAB_PHRASE) }, full(top = 16))
 
         // 나눔 소식 한 줄 (광고를 보면 기부된다는 말은 쓰지 않아요)
         val who = Donation.recipient(lang)
@@ -542,7 +517,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             maxLines = 1; ellipsize = TextUtils.TruncateAt.END
             minHeight = dp(48)
-            setOnClickListener { tab = TAB_SHARE; build() }
+            setOnClickListener { goTab(TAB_SHARE) }
         }, full(top = 6))
 
         // 테스트 광고를 쓰는 동안에만 보여요 (진짜 광고 단위로 바꾸면 자동으로 사라져요)
@@ -630,8 +605,7 @@ class MainActivity : Activity() {
             contentDescription = b.name(lang)
             setOnClickListener {
                 Prefs.setBgId(this@MainActivity, b.id)
-                tab = TAB_TODAY
-                build()
+                goTab(TAB_TODAY)
             }
             setOnLongClickListener { showBigPreview(b); true }
         }, LinearLayout.LayoutParams(MATCH_PARENT, dp(300)))
@@ -663,8 +637,7 @@ class MainActivity : Activity() {
         box.addView(button(s("pickThis"), GOLD) {
             dialog.dismiss()
             Prefs.setBgId(this, b.id)
-            tab = TAB_TODAY
-            build()
+            goTab(TAB_TODAY)
         }, full(top = 10))
         dialog.show()
     }
@@ -752,41 +725,19 @@ class MainActivity : Activity() {
             }, LinearLayout.LayoutParams(dp(48), dp(48)))
             col.addView(r, full(top = 8))
         }
-
-        // 🔔 매일 감사 알림 (원하는 사람만)
-        col.addView(section(s("remindTitle")))
-        val rr = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = rounded(Color.WHITE, dp(16).toFloat(), dp(1), LINE)
-            setPadding(dp(16), dp(10), dp(12), dp(10))
-        }
-        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        texts.addView(label(s("remind"), 16f, INK, bold = true))
-        texts.addView(label(s("remindSub"), 13f, MUTED), full(top = 2))
-        rr.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        rr.addView(Switch(this).apply {
-            isChecked = Reminder.isOn(this@MainActivity)
-            contentDescription = s("remind")
-            setOnCheckedChangeListener { _, on -> setReminder(on) }
-        })
-        col.addView(rr)
     }
 
-    /** 알림 켜기: 안드로이드 13부터는 알림 권한을 먼저 물어요 */
-    private fun setReminder(on: Boolean) {
-        if (!on) {
-            Reminder.setOn(this, false)
-            toast(s("remindOff"))
-            return
+    /** 3.3에서 켜 둔 매일 알림 예약과 알림 채널을 지워요. 알림 기능은 3.3 뒤에 뺐어요 */
+    private fun clearOldReminder() {
+        val sp = getSharedPreferences("gratitude", MODE_PRIVATE)
+        if (!sp.contains("reminder_on")) return
+        sp.edit().remove("reminder_on").apply()
+        val old = Intent().setComponent(ComponentName(packageName, "com.lien.gratitudewall.ReminderReceiver"))
+        PendingIntent.getBroadcast(this, 0, old, PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE)?.let {
+            (getSystemService(ALARM_SERVICE) as? AlarmManager)?.cancel(it)
+            it.cancel()
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTI)
-            return
-        }
-        Reminder.setOn(this, true)
-        toast(s("remindOn"))
+        (getSystemService(NOTIFICATION_SERVICE) as? NotificationManager)?.deleteNotificationChannel("daily_gratitude")
     }
 
     // ----- ④ 나눔: 기부 현황 + 이번 주 공감 1위 + 공감 게시판 -----
@@ -915,70 +866,6 @@ class MainActivity : Activity() {
         return band
     }
 
-    /** 배경 선물이 도착했다는 줄 */
-    private fun giftRow(n: Int): View {
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = rounded(Color.parseColor("#FBEFC8"), dp(14).toFloat())
-            setPadding(dp(16), dp(12), dp(16), dp(12))
-            setOnClickListener { showGiftPicker() }
-        }
-        row.addView(label(s("giftReady").format(n), 14f, INK, bold = true), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        row.addView(label(s("giftPick"), 14f, GOLD, bold = true))
-        return row
-    }
-
-    /** 선물 고르기: BEST 중 보관함에 없는 배경 (다 있으면 전체에서) */
-    private fun showGiftPicker() {
-        val saved = Prefs.saved(this)
-        val items = Backgrounds.inCat("best").filter { it.id !in saved }
-            .ifEmpty { Backgrounds.all.filter { it.id !in saved } }
-        if (items.isEmpty()) {
-            toast(s("giftNone"))
-            return
-        }
-        val col = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(18), dp(16), dp(12))
-        }
-        col.addView(label(s("giftTitle"), 17f, INK, bold = true))
-        col.addView(label(s("giftSub"), 12f, MUTED), full(top = 4))
-        val scroll = ScrollView(this).apply { addView(col) }
-        val dialog = AlertDialog.Builder(this).setView(scroll).create()
-        items.chunked(3).forEach { rowItems ->
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            rowItems.forEach { b ->
-                val cell = LinearLayout(this).apply {
-                    orientation = LinearLayout.VERTICAL
-                    gravity = Gravity.CENTER_HORIZONTAL
-                    setPadding(dp(3), 0, dp(3), 0)
-                    setOnClickListener {
-                        Prefs.addSaved(this@MainActivity, b.id)
-                        Prefs.useGift(this@MainActivity)
-                        toast(s("giftDone"))
-                        dialog.dismiss()
-                        build()
-                    }
-                }
-                cell.addView(ImageView(this).apply {
-                    setImageBitmap(Renderer.bitmap(b, 150, 325, null))
-                    scaleType = ImageView.ScaleType.CENTER_CROP
-                    background = rounded(Color.TRANSPARENT, dp(12).toFloat())
-                    clipToOutline = true
-                    contentDescription = b.name(lang)
-                }, LinearLayout.LayoutParams(MATCH_PARENT, dp(150)))
-                cell.addView(label(b.name(lang), 11f, INK).apply {
-                    gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-                }, full(top = 3))
-                row.addView(cell, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-            }
-            repeat(3 - rowItems.size) { row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f)) }
-            col.addView(row, full(top = 10))
-        }
-        dialog.show()
-    }
-
     /** 첫 화면 카드: 방금 화면에 나온 문장 + ♡ (누른 자리에서 바로 바뀌어요, 화면 전체를 다시 그리지 않아요) */
     private fun justShownCard(t: String, countLabel: TextView): View {
         val row = LinearLayout(this).apply {
@@ -1053,9 +940,9 @@ class MainActivity : Activity() {
         val ad = rewardedAd
         if (ad == null) {
             // 테스트 버전: 광고가 없으면 그냥 진행. 출시 버전에서는 "잠시 후 다시 시도"로 바꾸세요.
+            // 테스트 버전: 광고가 없으면 한 번 본 것으로 쳐요. 출시 버전: 보상 없이 다시 시도하게 해요
             toast(s(if (isTestAds) "adFail" else "adFailLive"))
-            Prefs.addGiftStep(this)   // 테스트 버전에서만 (출시 때 이 진행 방식과 함께 바꾸세요)
-            reward()
+            if (isTestAds) reward()
             loadAd()
             return
         }
@@ -1066,7 +953,6 @@ class MainActivity : Activity() {
                 loadAd()
                 if (earned) {
                     Community.logView(this@MainActivity, Prefs.bgId(this@MainActivity), kind)
-                    Prefs.addGiftStep(this@MainActivity)
                     reward()
                 }
             }
@@ -1074,7 +960,8 @@ class MainActivity : Activity() {
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
                 rewardedAd = null
                 loadAd()
-                reward()
+                toast(s(if (isTestAds) "adFail" else "adFailLive"))
+                if (isTestAds) reward()
             }
         }
         ad.show(this) { earned = true }
@@ -1102,11 +989,16 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 광고 보고 보관함에 담기 (개수 제한 없음) */
-    private fun collect(bg: Bg) {
-        withRewardedAd {
-            Prefs.addSaved(this, bg.id)
-            toast(s("collected"))
+    /** 광고 한 번 끝까지 보면 한 칸. 다섯 칸을 채우면 그 배경을 받아 보관함에 담고 바로 적용 화면으로 */
+    private fun watchAdForBg(bgId: String) {
+        withRewardedAd("live") {
+            if (Prefs.addAdStep(this, bgId)) {
+                toast(s("unlocked"))
+                applyLiveWallpaper(phrase)
+            } else {
+                val p = Prefs.adProgress(this, bgId)
+                toast(s("adStep").format(p, Prefs.AD_GOAL, Prefs.AD_GOAL - p))
+            }
             build()
         }
     }
