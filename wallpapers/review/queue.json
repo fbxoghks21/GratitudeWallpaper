@@ -931,6 +931,45 @@
    "tool": "gemini",
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈의 풍경·도시 편 (2026-12-13 요청)",
    "prompt": "Peruvian Andean textile: Machu Picchu, llama"
+  },
+  {
+   "no": 71,
+   "id": "craft_pt_azulejo",
+   "ko": "포르투갈 아줄레주",
+   "vi": "Gạch Azulejo Bồ Đào Nha",
+   "file": "review/20261213_craft_pt_azulejo.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Portuguese azulejo hand-painted tin-glazed tiles in cobalt blue and white with touches of yellow: ornate baroque scrolls and acanthus framing a calm seaside with a sailing ship and seagulls, glossy ti"
+  },
+  {
+   "no": 72,
+   "id": "craft_ru_khokhloma",
+   "ko": "러시아 호흘로마",
+   "vi": "Khokhloma Nga",
+   "file": "review/20261213_craft_ru_khokhloma.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Russian Khokhloma painted woodenware: glossy black lacquer background with flowing gold, red and touches of green, curling grass-pattern vines, rowan berries, strawberries and a small firebird, warm v"
+  },
+  {
+   "no": 73,
+   "id": "craft_pl_wycinanki",
+   "ko": "폴란드 비치난키 종이오림",
+   "vi": "Cắt giấy Wycinanki Ba Lan",
+   "file": "review/20261213_craft_pl_wycinanki.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Polish wycinanki layered colored paper-cut: symmetrical tree of life with flowers and a pair of roosters, many bright paper layers (red, green, yellow, blue, magenta) on a white background, soft paper"
   }
  ]
 }
