@@ -22,8 +22,8 @@ android {
         applicationId = "com.lien.gratitudewall"
         minSdk = 29
         targetSdk = 34
-        versionCode = 27
-        versionName = "2.7"
+        versionCode = 28
+        versionName = "2.8"
         buildConfigField("String", "FIREBASE_API_KEY", "\"$firebaseApiKey\"")
     }
     buildFeatures { buildConfig = true }
