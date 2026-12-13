@@ -39,7 +39,7 @@ class SettingsActivity : Activity() {
             "kind_growth" to "💪 격려",
             "kind_comfort" to "🤗 위로",
             "box" to "내 보관함",
-            "boxOpen" to "🗂 보관함 열기 (%d/%d)",
+            "boxOpen" to "🗂 보관함 열기 (%d장)",
             "boxSub" to "보관함 사진을 누르면 그 배경으로 적용할 수 있어요",
             "random" to "보관함 배경 랜덤으로 보기",
             "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d개)",
@@ -57,7 +57,7 @@ class SettingsActivity : Activity() {
             "kind_growth" to "💪 Động viên",
             "kind_comfort" to "🤗 An ủi",
             "box" to "Bộ sưu tập",
-            "boxOpen" to "🗂 Mở bộ sưu tập (%d/%d)",
+            "boxOpen" to "🗂 Mở bộ sưu tập (%d hình)",
             "boxSub" to "Chạm vào hình trong bộ sưu tập để áp dụng",
             "random" to "Đổi ngẫu nhiên hình trong bộ sưu tập",
             "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
@@ -119,7 +119,7 @@ class SettingsActivity : Activity() {
         // 내 보관함
         val saved = Prefs.saved(this).filter { id -> Backgrounds.all.any { it.id == id } }
         col.addView(text(s("box"), 16f, INK, bold = true), lp(top = 32))
-        col.addView(button(s("boxOpen").format(saved.size, Prefs.MAX_SAVED)) {
+        col.addView(button(s("boxOpen").format(saved.size)) {
             startActivityForResult(Intent(this, CollectionActivity::class.java), REQ_BOX)
         }, lp(top = 10))
         col.addView(text(s("boxSub"), 12f, MUTED), lp(top = 4))
