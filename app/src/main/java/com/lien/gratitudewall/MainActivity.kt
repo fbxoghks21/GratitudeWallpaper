@@ -163,10 +163,6 @@ class MainActivity : Activity() {
             "tab_phrase" to "문장",
             "tab_share" to "나눔",
             "nowBgShort" to "지금 배경: %s · 그림을 누르면 다른 문장",
-            "saveHeart" to "♡ 담기",
-            "savedHeart" to "♥ 담음",
-            "nextPhrase" to "↻ 다른 문장",
-            "changeBg" to "🖼 배경 바꾸기",
             "writeToday" to "✍️ 오늘 감사한 일 한 줄 쓰기",
             "go" to "›",
             "shareLine" to "🌊 이번 달 기부처: %s · 나눔 소식 보기 ›",
@@ -288,10 +284,6 @@ class MainActivity : Activity() {
             "tab_phrase" to "Câu",
             "tab_share" to "Chia sẻ",
             "nowBgShort" to "Hình nền: %s · Chạm vào hình để đổi câu",
-            "saveHeart" to "♡ Lưu",
-            "savedHeart" to "♥ Đã lưu",
-            "nextPhrase" to "↻ Câu khác",
-            "changeBg" to "🖼 Đổi hình",
             "writeToday" to "✍️ Viết một lời biết ơn hôm nay",
             "go" to "›",
             "shareLine" to "🌊 Nơi nhận tháng này: %s · Xem ›",
@@ -508,24 +500,12 @@ class MainActivity : Activity() {
         col.addView(frame, full(top = 14))
         col.addView(label(s("nowBgShort").format(bg.name(lang)), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
 
-        // ♡ 담기 · ↻ 다른 문장 · 🖼 배경 바꾸기
-        val acts = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val saved = Prefs.isPhraseSaved(this, phrase, lang)
-        acts.addView(smallButton(if (saved) s("savedHeart") else s("saveHeart"), if (saved) HEART else INK) {
-            val now = Prefs.togglePhrase(this, phrase, lang)
-            toast(if (now) s("phraseAdded") else s("phraseRemoved"))
-            build()
-        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        acts.addView(smallButton(s("nextPhrase"), INK) {
-            phrase = Phrases.random(this, phrase); build()
-        }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { setMargins(dp(8), 0, dp(8), 0) })
-        acts.addView(smallButton(s("changeBg"), INK) { tab = TAB_BG; build() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        col.addView(acts, full(top = 12))
+        // 담기·다른 문장·배경 바꾸기 버튼은 뺐어요: 그림을 누르면 다른 문장, 배경은 배경 탭, 담기는 문장 탭에서
 
         // 누르는 큰 버튼은 이거 하나 (금색)
         col.addView(button(s("live"), GOLD) {
             withRewardedAd("live") { applyLiveWallpaper(phrase) }
-        }, full(top = 12))
+        }, full(top = 16))
         val p = Prefs.giftProgress(this)
         val gifts = Prefs.giftsReady(this)
         val giftText = if (gifts > 0) s("giftReady").format(gifts)
