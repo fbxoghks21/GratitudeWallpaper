@@ -2,6 +2,7 @@ package com.lien.gratitudewall
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -64,7 +65,8 @@ class PhraseBoxActivity : Activity() {
             "kind_comfort" to "🤗 위로",
             "kind_growth" to "💪 격려",
             "kind_quotes" to "📜 명언",
-            "kind_mine" to "✍️ 나의 감사"
+            "kind_mine" to "✍️ 나의 감사",
+            "preview" to "이 문장으로 미리보기 ›"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
@@ -94,7 +96,8 @@ class PhraseBoxActivity : Activity() {
             "kind_comfort" to "🤗 An ủi",
             "kind_growth" to "💪 Động viên",
             "kind_quotes" to "📜 Danh ngôn",
-            "kind_mine" to "✍️ Của tôi"
+            "kind_mine" to "✍️ Của tôi",
+            "preview" to "Xem trước với câu này ›"
         )
     )
 
@@ -279,8 +282,17 @@ class PhraseBoxActivity : Activity() {
         }
         val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         body.addView(text(t, 16f, INK).apply { setLineSpacing(0f, 1.15f) })
+        // 종류 · 이 문장으로 미리보기 (누르면 지금 배경 + 이 문장으로 적용 창이 열려요)
         val k = kindOf[t]
-        if (showKind && k != null) body.addView(text(s("kind_$k"), 11f, MUTED), lp(top = 4))
+        val meta = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        if (showKind && k != null) meta.addView(text(s("kind_$k") + if (selecting) "" else "  ·  ", 11f, MUTED))
+        if (!selecting) {
+            meta.addView(text(s("preview"), 13f, ACCENT, bold = true).apply {
+                setPadding(0, dp(6), dp(8), dp(6))
+                setOnClickListener { openPreview(t) }
+            })
+        }
+        if (meta.childCount > 0) body.addView(meta, lp(top = 2))
         row.addView(body, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         if (!selecting) {
             row.addView(TextView(this).apply {
@@ -308,6 +320,13 @@ class PhraseBoxActivity : Activity() {
             }
         }
         return row
+    }
+
+    /** 첫 화면으로 돌아가 이 문장 + 지금 배경으로 적용 창을 열어요 (광고 버튼 문구는 그대로) */
+    private fun openPreview(t: String) {
+        startActivity(Intent(this, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(MainActivity.EXTRA_PREVIEW_PHRASE, t))
     }
 
     private fun confirmRemove() {
