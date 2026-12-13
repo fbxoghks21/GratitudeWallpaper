@@ -26,6 +26,8 @@ import android.widget.Toast
 class PhraseBoxActivity : Activity() {
 
     companion object {
+        /** 문장 탭에서 열 때 처음 보여 줄 칸: saved / recent / browse */
+        const val EXTRA_TAB = "tab"
         private val ACCENT = Color.parseColor("#2C5F4F")
         private val BG = Color.parseColor("#F4F1EA")
         private val INK = Color.parseColor("#1F2421")
@@ -129,6 +131,7 @@ class PhraseBoxActivity : Activity() {
         lang = Prefs.lang(this)
         buildKindMap()
         if (Prefs.savedPhrases(this).none { it.lang == lang }) tab = if (Prefs.recentPhrases(this).any { it.lang == lang }) "recent" else "browse"
+        intent.getStringExtra(EXTRA_TAB)?.takeIf { it in listOf("saved", "recent", "browse") }?.let { tab = it }
         render()
     }
 

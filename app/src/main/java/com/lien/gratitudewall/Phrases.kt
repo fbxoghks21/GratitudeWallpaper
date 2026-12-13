@@ -24,6 +24,10 @@ object Prefs {
     fun bgId(ctx: Context): String = sp(ctx).getString("bg", "sunset") ?: "sunset"
     fun setBgId(ctx: Context, v: String) = sp(ctx).edit().putString("bg", v).apply()
 
+    /** 처음 안내(세 장)를 봤는지 */
+    fun onboarded(ctx: Context): Boolean = sp(ctx).getBoolean("onboarded", false)
+    fun setOnboarded(ctx: Context) = sp(ctx).edit().putBoolean("onboarded", true).apply()
+
     /** 배경을 "적용"할 때마다 1씩 올라가요. 배경화면이 이걸 보고 방금 고른 그림을 먼저 보여 줘요 */
     fun pickStamp(ctx: Context): Long = sp(ctx).getLong("pick_stamp", 0L)
     /** 배경을 적용했다는 표시. phrase를 주면 적용 직후 그 문장을 먼저 보여 줘요 (내 문장 › 이 문장으로 미리보기) */
