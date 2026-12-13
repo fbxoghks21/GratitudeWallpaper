@@ -105,6 +105,9 @@ class PhraseBoxActivity : Activity() {
     private var selecting = false
     private val picked = linkedSetOf<String>()
     private var kindOf: Map<String, String> = emptyMap()
+    private var savedSet: Set<String> = emptySet()
+    private var scrollView: ScrollView? = null
+    private var resetScroll = false
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -117,6 +120,7 @@ class PhraseBoxActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lang = Prefs.lang(this)
+        buildKindMap()
         if (Prefs.savedPhrases(this).none { it.lang == lang }) tab = if (Prefs.recentPhrases(this).any { it.lang == lang }) "recent" else "browse"
         render()
     }
@@ -131,17 +135,22 @@ class PhraseBoxActivity : Activity() {
         listOf("gratitude", "comfort", "growth", "quotes").forEach { k ->
             Prefs.allPhrases(this, k, lang).forEach { m.putIfAbsent(it, k) }
         }
+        Phrases.builtIn(lang).forEach { m.putIfAbsent(it, "gratitude") }
         Prefs.custom(this).forEach { m.putIfAbsent(it, "mine") }
         kindOf = m
     }
 
     private fun render() {
-        buildKindMap()
+        // 다시 그려도 보던 위치 그대로 (탭·종류를 바꿀 때만 맨 위로)
+        val keepY = if (resetScroll) 0 else (scrollView?.scrollY ?: 0)
+        resetScroll = false
         val saved = Prefs.savedPhrases(this).filter { it.lang == lang }.map { it.text }
-        picked.retainAll(saved.toSet())
+        savedSet = saved.toSet()
+        picked.retainAll(savedSet)
 
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(BG) }
         val scroll = ScrollView(this)
+        scrollView = scroll
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(24), dp(16), dp(24))
@@ -160,7 +169,7 @@ class PhraseBoxActivity : Activity() {
         val tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf("saved" to s("tab_saved").format(saved.size), "recent" to s("tab_recent"), "browse" to s("tab_browse")).forEach { (k, label) ->
             tabs.addView(tabChip(label, tab == k) {
-                tab = k; selecting = false; picked.clear(); shown = PAGE; render()
+                tab = k; selecting = false; picked.clear(); shown = PAGE; resetScroll = true; render()
             }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
         }
         col.addView(tabs, lp(bottom = 12))
@@ -183,6 +192,7 @@ class PhraseBoxActivity : Activity() {
             }, LinearLayout.LayoutParams(MATCH_PARENT, dp(54)).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
         }
         setContentView(root)
+        if (keepY > 0) scroll.post { scroll.scrollTo(0, keepY) }
     }
 
     private fun renderSaved(col: LinearLayout, saved: List<String>) {
@@ -237,11 +247,13 @@ class PhraseBoxActivity : Activity() {
         val kinds = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf("gratitude", "comfort", "growth", "quotes").forEach { k ->
             kinds.addView(tabChip(s("kind_$k"), browseKind == k, small = true) {
-                browseKind = k; shown = PAGE; render()
+                browseKind = k; shown = PAGE; resetScroll = true; render()
             }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
         }
         col.addView(kinds, lp(bottom = 4))
+        // 문구 파일을 아직 못 받았으면(첫 실행·인터넷 없음) 감사는 앱에 든 기본 문구로 보여 줘요
         val list = Prefs.allPhrases(this, browseKind, lang)
+            .ifEmpty { if (browseKind == "gratitude") Phrases.builtIn(lang) else emptyList() }
         if (list.isEmpty()) {
             col.addView(text(s("emptyBrowse"), 14f, MUTED), lp(top = 16))
             return
@@ -254,7 +266,7 @@ class PhraseBoxActivity : Activity() {
 
     /** 문구 카드: 글 + 종류 + ♡ */
     private fun card(t: String, selectable: Boolean, showKind: Boolean = true): View {
-        val isSaved = Prefs.isPhraseSaved(this, t, lang)
+        val isSaved = savedSet.contains(t)
         val isPicked = picked.contains(t)
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL

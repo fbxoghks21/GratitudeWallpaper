@@ -2,10 +2,12 @@ package com.lien.gratitudewall
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.util.LruCache
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -32,6 +34,11 @@ class CollectionActivity : Activity() {
         private val MUTED = Color.parseColor("#6F746F")
         private val RED = Color.parseColor("#C0392B")
         private val LINE = Color.parseColor("#E3DDD0")
+
+        /** 보관함 썸네일. 한 번 그린 건 다시 그리지 않아요 (보관함이 커져도 고르기가 느려지지 않게) */
+        private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
+            override fun sizeOf(key: String, value: Bitmap) = value.byteCount
+        }
     }
 
     private val strings = mapOf(
@@ -90,6 +97,8 @@ class CollectionActivity : Activity() {
     private var lang = "ko"
     private var selecting = false
     private val picked = linkedSetOf<String>()
+    private var scrollView: ScrollView? = null
+    private var activePool: Set<String> = emptySet()
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -117,12 +126,14 @@ class CollectionActivity : Activity() {
     }
 
     private fun render() {
+        val keepY = scrollView?.scrollY ?: 0   // 다시 그려도 보던 위치 그대로
         val list = items()
         val current = Prefs.bgId(this)
         picked.retainAll(list.map { it.id }.toSet())
 
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(BG) }
         val scroll = ScrollView(this)
+        scrollView = scroll
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(24), dp(16), dp(24))
@@ -140,6 +151,7 @@ class CollectionActivity : Activity() {
         // 지금 랜덤 상태
         val savedIds = list.map { it.id }
         val pool = Prefs.randomPool(this).filter { it in savedIds }
+        activePool = if (Prefs.randomMode(this) && pool.size >= 2) pool.toSet() else emptySet()
         if (Prefs.randomMode(this) && savedIds.size >= 2) {
             val st = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -195,6 +207,15 @@ class CollectionActivity : Activity() {
             root.addView(acts, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
         }
         setContentView(root)
+        if (keepY > 0) scroll.post { scroll.scrollTo(0, keepY) }
+    }
+
+    /** 썸네일: 캐시에 있으면 그대로, 없으면 그려서 넣어 둬요 (사진을 아직 받는 중이면 넣지 않음) */
+    private fun thumb(b: Bg): Bitmap {
+        thumbs.get(b.id)?.let { return it }
+        val bmp = Renderer.bitmap(b, 135, 292, null)
+        if (RemoteWalls.ready(b.id)) thumbs.put(b.id, bmp)
+        return bmp
     }
 
     private fun bigButton(label: String, color: Int, click: () -> Unit) = TextView(this).apply {
@@ -237,7 +258,7 @@ class CollectionActivity : Activity() {
 
     private fun cell(b: Bg, isCurrent: Boolean): LinearLayout {
         val isPicked = picked.contains(b.id)
-        val inPool = Prefs.randomMode(this) && Prefs.randomPool(this).let { p -> p.size >= 2 && p.contains(b.id) }
+        val inPool = activePool.contains(b.id)
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -245,7 +266,7 @@ class CollectionActivity : Activity() {
         }
         val frame = FrameLayout(this)
         frame.addView(ImageView(this).apply {
-            setImageBitmap(Renderer.bitmap(b, 135, 292, null))
+            setImageBitmap(thumb(b))
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = rounded(
                 when { isPicked -> RED; isCurrent -> ACCENT; else -> Color.TRANSPARENT },

@@ -261,6 +261,9 @@ object Phrases {
         return t
     }
 
+    /** 앱에 들어 있는 기본 감사 문구 전체 (시간대 상관없이) */
+    fun builtIn(lang: String): List<String> = (if (lang == "vi") vi else ko).values.flatten().distinct()
+
     /** 고른 종류 중 하나를 고르고, 그 안에서 랜덤 */
     fun random(ctx: Context, previous: String? = null): String {
         val lang = Prefs.lang(ctx)
