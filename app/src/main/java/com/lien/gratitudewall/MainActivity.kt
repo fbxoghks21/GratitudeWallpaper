@@ -112,7 +112,9 @@ class MainActivity : Activity() {
             "kind_growth" to "💪 격려",
             "kindNeed" to "하나 이상은 골라 주세요",
             "joinSoon" to "가입은 곧 준비돼요. 지금은 이 폰에 저장돼요",
-            "newC" to "  🔔 새 댓글 %d"
+            "newC" to "  🔔 새 댓글 %d",
+            "myPhrases" to "♡ 내 문장 (%d)",
+            "myPhrasesSub" to "마음에 드는 문구를 담아 두고 따로 볼 수 있어요"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -176,7 +178,9 @@ class MainActivity : Activity() {
             "kind_growth" to "💪 Động viên",
             "kindNeed" to "Hãy chọn ít nhất một mục",
             "joinSoon" to "Đăng ký sắp có. Hiện dữ liệu được lưu trên máy này",
-            "newC" to "  🔔 %d bình luận mới"
+            "newC" to "  🔔 %d bình luận mới",
+            "myPhrases" to "♡ Câu đã lưu (%d)",
+            "myPhrasesSub" to "Lưu những câu bạn thích và xem lại riêng"
         )
     )
 
@@ -302,6 +306,12 @@ class MainActivity : Activity() {
                 col.addView(row)
             }
         }
+
+        // 내 문장 (담은 문구 모아 보기)
+        col.addView(button(s("myPhrases").format(Prefs.savedPhraseTexts(this, lang).size), Color.parseColor("#B5525B")) {
+            startActivity(Intent(this, PhraseBoxActivity::class.java))
+        }, full(top = 24))
+        col.addView(label(s("myPhrasesSub"), 12f, MUTED), full(top = 4))
 
         // 공감 게시판
         col.addView(button(s("board") + (if (newComments > 0) s("newC").format(newComments) else ""), INK) {
