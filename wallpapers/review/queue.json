@@ -1121,6 +1121,58 @@
    "tool": "gemini",
    "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
    "prompt": "a stained glass window of the solar system: a glowing golden-orange sun near the top, colorful planets of jewel-toned glass (ruby, amber, emerald, sapphire, violet) on concentric curved orbit lines ma"
+  },
+  {
+   "no": 84,
+   "id": "space_papercut_rocket",
+   "ko": "종이오림 깊은 우주와 작은 로켓",
+   "vi": "Vũ trụ cắt giấy nhiều lớp và tên lửa nhỏ",
+   "file": "review/20261213_space_papercut_rocket.jpg",
+   "cat": "art",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "a layered paper-cut shadow-box artwork of deep space: many stacked layers of cut paper in gradient shades from pale lavender at the center to deep navy and black at the edges, forming a tunnel of swir"
+  },
+  {
+   "no": 85,
+   "id": "space_inkwash_moon",
+   "ko": "수묵화 큰 달과 별자리",
+   "vi": "Trăng lớn và chòm sao tranh thủy mặc",
+   "file": "review/20261213_space_inkwash_moon.jpg",
+   "cat": "art",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "East Asian ink-wash painting (sumi-e) of the night sky: a large pale full moon left as untouched paper glow surrounded by soft diluted gray ink washes, a few constellations drawn as tiny ink dots join"
+  },
+  {
+   "no": 86,
+   "id": "space_photo_galaxy",
+   "ko": "나선 은하와 별빛",
+   "vi": "Thiên hà xoắn ốc và ánh sao",
+   "file": "review/20261213_space_photo_galaxy.jpg",
+   "cat": "photo",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "realistic astrophotography of a majestic spiral galaxy seen at an angle, glowing golden core, blue star-forming arms with pink nebula knots and dark dust lanes, surrounded by countless sharp pinpoint "
+  },
+  {
+   "no": 87,
+   "id": "space_anime_meteor",
+   "ko": "언덕 위에서 보는 유성우",
+   "vi": "Ngắm mưa sao băng trên đồi",
+   "file": "review/20261213_space_anime_meteor.jpg",
+   "cat": "anime",
+   "chapter": "우주",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
+   "prompt": "anime film style background art: a child seen from behind sitting on a grassy hilltop, small in the frame, watching a spectacular meteor shower streak across a deep blue-violet night sky full of stars"
   }
  ]
 }
