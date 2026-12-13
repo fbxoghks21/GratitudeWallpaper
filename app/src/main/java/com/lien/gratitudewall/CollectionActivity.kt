@@ -65,7 +65,11 @@ class CollectionActivity : Activity() {
             "useAll" to "전체로 돌리기",
             "off" to "랜덤 끄기",
             "allOn" to "보관함 전체로 랜덤을 돌려요",
-            "offDone" to "랜덤을 껐어요"
+            "offDone" to "랜덤을 껐어요",
+            "editPool" to "🔀 랜덤 묶음 고치기",
+            "editHint" to "✓ 표시된 그림이 지금 랜덤 묶음이에요. 눌러서 넣고 빼세요.",
+            "savePool" to "🔀 이 %d장으로 랜덤 저장",
+            "poolSaved" to "랜덤 묶음을 %d장으로 바꿨어요"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
@@ -90,12 +94,17 @@ class CollectionActivity : Activity() {
             "useAll" to "Dùng tất cả",
             "off" to "Tắt ngẫu nhiên",
             "allOn" to "Đổi ngẫu nhiên cả bộ sưu tập",
-            "offDone" to "Đã tắt ngẫu nhiên"
+            "offDone" to "Đã tắt ngẫu nhiên",
+            "editPool" to "🔀 Sửa nhóm ngẫu nhiên",
+            "editHint" to "Hình có dấu ✓ đang trong nhóm ngẫu nhiên. Chạm để thêm hoặc bỏ.",
+            "savePool" to "🔀 Lưu nhóm %d hình",
+            "poolSaved" to "Đã đổi nhóm ngẫu nhiên thành %d hình"
         )
     )
 
     private var lang = "ko"
     private var selecting = false
+    private var editingPool = false   // 랜덤 묶음 고치기: 지금 묶음이 체크된 채로 시작
     private val picked = linkedSetOf<String>()
     private var scrollView: ScrollView? = null
     private var activePool: Set<String> = emptySet()
@@ -116,7 +125,7 @@ class CollectionActivity : Activity() {
     }
 
     override fun onBackPressed() {
-        if (selecting) { selecting = false; picked.clear(); render() } else super.onBackPressed()
+        if (selecting) { selecting = false; editingPool = false; picked.clear(); render() } else super.onBackPressed()
     }
 
     /** 최근에 담은 순서 (지금 앱에 없는 배경은 빼고) */
@@ -178,15 +187,24 @@ class CollectionActivity : Activity() {
             val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             if (!selecting) {
                 bar.addView(chip(s("select"), false) { selecting = true; render() })
+                if (activePool.isNotEmpty()) {
+                    bar.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
+                    bar.addView(chip(s("editPool"), false) {
+                        selecting = true; editingPool = true
+                        picked.clear(); picked.addAll(list.map { it.id }.filter { it in activePool })
+                        render()
+                    })
+                }
             } else {
                 bar.addView(chip(s("all"), false) {
                     if (picked.size == list.size) picked.clear() else picked.addAll(list.map { it.id })
                     render()
                 })
                 bar.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
-                bar.addView(chip(s("cancel"), false) { selecting = false; picked.clear(); render() })
+                bar.addView(chip(s("cancel"), false) { selecting = false; editingPool = false; picked.clear(); render() })
             }
             col.addView(bar, lp(bottom = 6))
+            if (editingPool) col.addView(text(s("editHint"), 13f, ACCENT, bold = true), lp(bottom = 4))
 
             list.chunked(3).forEach { rowItems ->
                 val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -197,7 +215,10 @@ class CollectionActivity : Activity() {
         }
 
         // 고르는 중이면 아래에 '랜덤' · '빼기' 버튼 고정
-        if (selecting) {
+        if (selecting && editingPool) {
+            root.addView(bigButton(s("savePool").format(picked.size), if (picked.size < 2) Color.parseColor("#9DB8AE") else ACCENT) { shufflePicked() },
+                LinearLayout.LayoutParams(MATCH_PARENT, dp(54)).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
+        } else if (selecting) {
             val acts = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             acts.addView(bigButton(s("shuffleN").format(picked.size), if (picked.size < 2) Color.parseColor("#9DB8AE") else ACCENT) { shufflePicked() },
                 LinearLayout.LayoutParams(0, dp(54), 1f))
@@ -232,11 +253,13 @@ class CollectionActivity : Activity() {
     private fun shufflePicked() {
         if (picked.size < 2) { toast(s("needTwo")); return }
         val n = picked.size
+        val wasEditing = editingPool
         Prefs.setRandomPool(this, picked.toList())
         Prefs.setRandomMode(this, true)
         picked.clear()
         selecting = false
-        toast(s("shuffleOn").format(n))
+        editingPool = false
+        toast(if (wasEditing) s("poolSaved").format(n) else s("shuffleOn").format(n))
         render()
     }
 
@@ -269,7 +292,7 @@ class CollectionActivity : Activity() {
             setImageBitmap(thumb(b))
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = rounded(
-                when { isPicked -> RED; isCurrent -> ACCENT; else -> Color.TRANSPARENT },
+                when { isPicked -> if (editingPool) ACCENT else RED; isCurrent -> ACCENT; else -> Color.TRANSPARENT },
                 dp(14).toFloat()
             )
             setPadding(dp(3), dp(3), dp(3), dp(3))
@@ -291,7 +314,7 @@ class CollectionActivity : Activity() {
                 typeface = Typeface.DEFAULT_BOLD
                 gravity = Gravity.CENTER
                 setTextColor(Color.WHITE)
-                background = rounded(if (isPicked) RED else Color.parseColor("#66000000"), dp(13).toFloat(), dp(2), Color.WHITE)
+                background = rounded(if (isPicked) (if (editingPool) ACCENT else RED) else Color.parseColor("#66000000"), dp(13).toFloat(), dp(2), Color.WHITE)
             }, FrameLayout.LayoutParams(dp(26), dp(26)).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(8), dp(8), 0) })
         }
         frame.setOnClickListener {
