@@ -54,18 +54,26 @@ object Prefs {
 
     /** 광고를 보고 보관함에 담은 배경 */
     fun saved(ctx: Context): Set<String> = sp(ctx).getStringSet("saved_bgs", emptySet()) ?: emptySet()
-    const val MAX_SAVED = 15
+    /** 보관함 순서 (최근에 담은 것이 앞). 개수 제한 없음 */
+    fun savedOrdered(ctx: Context): List<String> {
+        val set = saved(ctx)
+        val order = (sp(ctx).getString("saved_order", "") ?: "").split("\n").filter { it.isNotBlank() && set.contains(it) }
+        return order + set.filter { it !in order }.sorted()
+    }
 
-    /** 보관함에 담기 (이미 가득 찼으면 false) */
+    /** 보관함에 담기 (개수 제한 없음) */
     fun addSaved(ctx: Context, id: String): Boolean {
-        val cur = saved(ctx)
-        if (cur.contains(id)) return true
-        if (cur.size >= MAX_SAVED) return false
-        sp(ctx).edit().putStringSet("saved_bgs", cur + id).apply()
+        val order = listOf(id) + savedOrdered(ctx).filter { it != id }
+        sp(ctx).edit().putStringSet("saved_bgs", order.toSet()).putString("saved_order", order.joinToString("\n")).apply()
         return true
     }
-    fun removeSaved(ctx: Context, id: String) =
-        sp(ctx).edit().putStringSet("saved_bgs", saved(ctx) - id).apply()
+    fun removeSaved(ctx: Context, id: String) = removeSavedAll(ctx, listOf(id))
+
+    /** 여러 장 한꺼번에 빼기 */
+    fun removeSavedAll(ctx: Context, ids: Collection<String>) {
+        val left = savedOrdered(ctx).filter { it !in ids }
+        sp(ctx).edit().putStringSet("saved_bgs", left.toSet()).putString("saved_order", left.joinToString("\n")).apply()
+    }
 
     /** 문구 종류 (여러 개 선택): gratitude 감사 / comfort 위로 / quotes 명언 / growth 자기계발 */
     fun kinds(ctx: Context): Set<String> =
