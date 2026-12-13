@@ -39,6 +39,8 @@ class MainActivity : Activity() {
     companion object {
         const val REQ_PICK = 7
         const val EXTRA_APPLY = "apply"
+        /** 내 문장 › 이 문장으로 미리보기: 이 문장으로 적용 창을 열어요 */
+        const val EXTRA_PREVIEW_PHRASE = "preview_phrase"
         // 구글 공식 '테스트용' 보상형 광고 ID. 출시 전에 내 애드몹 광고 단위 ID로 바꾸세요.
         private const val REWARDED_AD_UNIT = "ca-app-pub-3940256099942544/5224354917"
 
@@ -47,6 +49,8 @@ class MainActivity : Activity() {
         private val BG = Color.parseColor("#F4F1EA")
         private val INK = Color.parseColor("#1F2421")
         private val MUTED = Color.parseColor("#6F746F")
+        private val LINE = Color.parseColor("#E3DDD0")
+        private val HEART = Color.parseColor("#D9534F")
     }
 
     private val strings = mapOf(
@@ -114,7 +118,12 @@ class MainActivity : Activity() {
             "joinSoon" to "가입은 곧 준비돼요. 지금은 이 폰에 저장돼요",
             "newC" to "  🔔 새 댓글 %d",
             "myPhrases" to "♡ 내 문장 (%d)",
-            "myPhrasesSub" to "마음에 드는 문구를 담아 두고 따로 볼 수 있어요"
+            "myPhrasesSub" to "마음에 드는 문구를 담아 두고 따로 볼 수 있어요",
+            "justShown" to "방금 화면에 나온 문장",
+            "myPhrasesRow" to "♡ 내 문장 %d개",
+            "open" to "열기 ›",
+            "phraseAdded" to "♥ 내 문장에 담았어요",
+            "phraseRemoved" to "담기를 취소했어요"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -180,7 +189,12 @@ class MainActivity : Activity() {
             "joinSoon" to "Đăng ký sắp có. Hiện dữ liệu được lưu trên máy này",
             "newC" to "  🔔 %d bình luận mới",
             "myPhrases" to "♡ Câu đã lưu (%d)",
-            "myPhrasesSub" to "Lưu những câu bạn thích và xem lại riêng"
+            "myPhrasesSub" to "Lưu những câu bạn thích và xem lại riêng",
+            "justShown" to "Câu vừa hiện trên màn hình",
+            "myPhrasesRow" to "♡ Câu đã lưu: %d",
+            "open" to "Mở ›",
+            "phraseAdded" to "♥ Đã lưu vào câu của tôi",
+            "phraseRemoved" to "Đã bỏ lưu"
         )
     )
 
@@ -191,6 +205,7 @@ class MainActivity : Activity() {
     private var cat = "all"
     private var newComments = 0
     private var pendingApply = false
+    private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (적용 창을 이 문장으로)
     private val cats = listOf("best", "photo", "art", "najeon", "anime", "animal", "simple")
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
@@ -207,6 +222,18 @@ class MainActivity : Activity() {
         RemoteWalls.sync(this) { build() }
         lang = Prefs.lang(this)
         phrase = Phrases.random(this)
+        takePreview(intent)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        takePreview(intent)
+    }
+
+    private fun takePreview(i: Intent?) {
+        val t = i?.getStringExtra(EXTRA_PREVIEW_PHRASE)?.takeIf { it.isNotBlank() } ?: return
+        i.removeExtra(EXTRA_PREVIEW_PHRASE)
+        pendingPreview = t
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -217,9 +244,14 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         lang = Prefs.lang(this)                       // 설정에서 언어·문구 종류를 바꿨을 수 있어요
-        phrase = Phrases.random(this, phrase)
+        val preview = pendingPreview
+        pendingPreview = null
+        phrase = preview ?: Phrases.random(this, phrase)
         build()   // 보관함·게시판에서 돌아왔을 때 새로 그리기
-        if (pendingApply) {
+        if (preview != null) {
+            pendingApply = false
+            showApplyDialog(preview)
+        } else if (pendingApply) {
             pendingApply = false
             showApplyDialog()
         }
@@ -307,11 +339,22 @@ class MainActivity : Activity() {
             }
         }
 
-        // 내 문장 (담은 문구 모아 보기)
-        col.addView(button(s("myPhrases").format(Prefs.savedPhraseTexts(this, lang).size), Color.parseColor("#B5525B")) {
-            startActivity(Intent(this, PhraseBoxActivity::class.java))
-        }, full(top = 24))
-        col.addView(label(s("myPhrasesSub"), 12f, MUTED), full(top = 4))
+        // 방금 화면에 나온 문장 ♡: 잠금화면에서는 ♡를 못 누르니 앱을 열면 바로 담게
+        val countLabel = label(s("myPhrasesRow").format(Prefs.savedPhraseTexts(this, lang).size), 15f, INK, bold = true)
+        val last = Prefs.recentPhrases(this).firstOrNull { it.lang == lang }?.text
+        if (last != null) col.addView(justShownCard(last, countLabel), full(top = 24))
+
+        // 내 문장 (담은 문구 모아 보기): 가벼운 한 줄
+        val myRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = rounded(Color.WHITE, dp(14).toFloat(), dp(1), LINE)
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            setOnClickListener { startActivity(Intent(this@MainActivity, PhraseBoxActivity::class.java)) }
+        }
+        myRow.addView(countLabel, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        myRow.addView(label(s("open"), 14f, ACCENT, bold = true))
+        col.addView(myRow, full(top = if (last != null) 8 else 24))
 
         // 공감 게시판
         col.addView(button(s("board") + (if (newComments > 0) s("newC").format(newComments) else ""), INK) {
@@ -339,7 +382,41 @@ class MainActivity : Activity() {
     private fun full(top: Int = 0, bottom: Int = 0) =
         LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(top); bottomMargin = dp(bottom) }
 
-    private fun rounded(color: Int, radius: Float) = GradientDrawable().apply { setColor(color); cornerRadius = radius }
+    private fun rounded(color: Int, radius: Float, stroke: Int = 0, strokeColor: Int = 0) = GradientDrawable().apply {
+        setColor(color); cornerRadius = radius
+        if (stroke > 0) setStroke(stroke, strokeColor)
+    }
+
+    /** 첫 화면 카드: 방금 화면에 나온 문장 + ♡ (누른 자리에서 바로 바뀌어요, 화면 전체를 다시 그리지 않아요) */
+    private fun justShownCard(t: String, countLabel: TextView): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = rounded(Color.WHITE, dp(14).toFloat(), dp(1), LINE)
+            setPadding(dp(16), dp(12), dp(6), dp(12))
+        }
+        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        body.addView(label(s("justShown"), 12f, MUTED))
+        body.addView(label(t, 16f, INK, bold = true).apply { setLineSpacing(0f, 1.15f) }, full(top = 4))
+        row.addView(body, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        val heart = TextView(this).apply {
+            textSize = 24f
+            gravity = Gravity.CENTER
+        }
+        fun paint(saved: Boolean) {
+            heart.text = if (saved) "♥" else "♡"
+            heart.setTextColor(if (saved) HEART else MUTED)
+        }
+        paint(Prefs.isPhraseSaved(this, t, lang))
+        heart.setOnClickListener {
+            val now = Prefs.togglePhrase(this, t, lang)
+            paint(now)
+            countLabel.text = s("myPhrasesRow").format(Prefs.savedPhraseTexts(this, lang).size)
+            toast(if (now) s("phraseAdded") else s("phraseRemoved"))
+        }
+        row.addView(heart, LinearLayout.LayoutParams(dp(48), dp(48)))
+        return row
+    }
 
     private fun button(t: String, color: Int, onClick: () -> Unit) = Button(this).apply {
         text = t
@@ -543,8 +620,8 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 배경 사진을 누르면 뜨는 창: 사진 + 광고 보고 적용하기 버튼만 */
-    private fun showApplyDialog() {
+    /** 배경 사진을 누르면 뜨는 창: 사진 + 광고 보고 적용하기 버튼만. fixedPhrase는 내 문장에서 고른 문장 */
+    private fun showApplyDialog(fixedPhrase: String? = null) {
         val bg = Backgrounds.byId(Prefs.bgId(this))
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -561,14 +638,14 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this).setView(box).create()   // 바깥을 누르면 닫혀요
         box.addView(button(s("live"), GOLD) {
             dialog.dismiss()
-            withRewardedAd("live") { applyLiveWallpaper() }
+            withRewardedAd("live") { applyLiveWallpaper(fixedPhrase) }
         }, full(top = 14))
         dialog.show()
     }
 
-    private fun applyLiveWallpaper() {
+    private fun applyLiveWallpaper(fixedPhrase: String? = null) {
         Prefs.addSaved(this, Prefs.bgId(this))
-        Prefs.bumpPickStamp(this)
+        Prefs.bumpPickStamp(this, fixedPhrase ?: "")   // 고른 문장이 있으면 적용 직후 그 문장부터 보여 줘요
         val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
             putExtra(
                 WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,

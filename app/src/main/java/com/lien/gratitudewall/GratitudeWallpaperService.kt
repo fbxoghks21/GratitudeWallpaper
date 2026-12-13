@@ -24,6 +24,7 @@ class GratitudeWallpaperService : WallpaperService() {
         private var bgId: String? = null
         private var seenStamp = -1L
         private var holdPick = false   // 방금 적용한 배경을 한 번 더 지켜 줘요
+        private var holdPhrase = false // 고른 문장으로 적용했으면 다음에 보일 때도 그 문장 그대로
         private var hiddenSince = 0L   // 화면이 꺼진 시각 (0 = 아직 한 번도 안 꺼짐)
         private val intervalMs = 30L * 60L * 1000L
 
@@ -45,6 +46,9 @@ class GratitudeWallpaperService : WallpaperService() {
             seenStamp = stamp
             bgId = Backgrounds.byId(Prefs.bgId(ctx)).id
             holdPick = true
+            val picked = Prefs.pickPhrase(ctx)   // 고른 문장으로 적용했으면 그 문장부터
+            holdPhrase = picked.isNotBlank()
+            if (holdPhrase) phrase = picked
             return true
         }
 
@@ -58,9 +62,11 @@ class GratitudeWallpaperService : WallpaperService() {
 
         /** 새 문구로. changeBg면 (랜덤 모드일 때) 배경도 바꿔요. 방금 적용한 배경이 있으면 그게 우선 */
         private fun nextPhrase(changeBg: Boolean = true) {
-            phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
+            if (holdPhrase) holdPhrase = false   // 적용 직후 첫 번째로 다시 보일 때는 고른 문장 그대로
+            else phrase = Phrases.random(this@GratitudeWallpaperService, phrase)
+            val picked = takeNewPick()
             Prefs.addRecent(this@GratitudeWallpaperService, phrase, Prefs.lang(this@GratitudeWallpaperService))
-            if (takeNewPick()) return
+            if (picked) return
             if (bgId == null) bgId = Backgrounds.forWallpaper(this@GratitudeWallpaperService, null).id
             else if (changeBg) {
                 if (holdPick) holdPick = false   // 적용 직후 첫 번째로 다시 보일 때는 그대로
