@@ -38,7 +38,7 @@ class CollectionActivity : Activity() {
         "ko" to mapOf(
             "back" to "← 돌아가기",
             "title" to "내 보관함 (%d장)",
-            "sub" to "누르면 그 배경으로 적용돼요. 길게 누르면 여러 장을 골라 한꺼번에 뺄 수 있어요.",
+            "sub" to "누르면 그 배경으로 적용돼요. 길게 누르면 여러 장을 골라 랜덤으로 돌리거나 한꺼번에 뺄 수 있어요.",
             "empty" to "아직 담은 배경이 없어요. 배경을 고르고 광고를 보면 보관함에 담겨요.",
             "select" to "여러 장 고르기",
             "cancel" to "취소",
@@ -49,12 +49,21 @@ class CollectionActivity : Activity() {
             "no" to "취소",
             "removed" to "%d장을 보관함에서 뺐어요",
             "pickFirst" to "뺄 배경을 먼저 골라 주세요",
-            "now" to "✓ 지금 배경"
+            "now" to "✓ 지금 배경",
+            "shuffleN" to "🔀 고른 %d장만 랜덤",
+            "needTwo" to "랜덤으로 돌리려면 2장 이상 골라 주세요",
+            "shuffleOn" to "고른 %d장만 랜덤으로 돌아가요",
+            "poolNow" to "🔀 고른 %d장만 랜덤으로 돌아가는 중",
+            "allNow" to "🔀 보관함 전체가 랜덤으로 돌아가는 중",
+            "useAll" to "전체로 돌리기",
+            "off" to "랜덤 끄기",
+            "allOn" to "보관함 전체로 랜덤을 돌려요",
+            "offDone" to "랜덤을 껐어요"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
             "title" to "Bộ sưu tập (%d hình)",
-            "sub" to "Chạm để áp dụng hình nền. Nhấn giữ để chọn nhiều hình và xóa cùng lúc.",
+            "sub" to "Chạm để áp dụng hình nền. Nhấn giữ để chọn nhiều hình, cho đổi ngẫu nhiên hoặc xóa cùng lúc.",
             "empty" to "Chưa có hình nào. Hãy chọn hình và xem quảng cáo để lưu vào bộ sưu tập.",
             "select" to "Chọn nhiều hình",
             "cancel" to "Hủy",
@@ -65,7 +74,16 @@ class CollectionActivity : Activity() {
             "no" to "Hủy",
             "removed" to "Đã xóa %d hình khỏi bộ sưu tập",
             "pickFirst" to "Hãy chọn hình muốn xóa trước",
-            "now" to "✓ Đang dùng"
+            "now" to "✓ Đang dùng",
+            "shuffleN" to "🔀 Ngẫu nhiên %d hình",
+            "needTwo" to "Hãy chọn từ 2 hình trở lên để chạy ngẫu nhiên",
+            "shuffleOn" to "Chỉ %d hình đã chọn sẽ đổi ngẫu nhiên",
+            "poolNow" to "🔀 Đang đổi ngẫu nhiên %d hình đã chọn",
+            "allNow" to "🔀 Đang đổi ngẫu nhiên cả bộ sưu tập",
+            "useAll" to "Dùng tất cả",
+            "off" to "Tắt ngẫu nhiên",
+            "allOn" to "Đổi ngẫu nhiên cả bộ sưu tập",
+            "offDone" to "Đã tắt ngẫu nhiên"
         )
     )
 
@@ -119,6 +137,28 @@ class CollectionActivity : Activity() {
         col.addView(text(s("title").format(list.size), 24f, ACCENT, bold = true))
         col.addView(text(s("sub"), 13f, MUTED), lp(top = 6, bottom = 10))
 
+        // 지금 랜덤 상태
+        val savedIds = list.map { it.id }
+        val pool = Prefs.randomPool(this).filter { it in savedIds }
+        if (Prefs.randomMode(this) && savedIds.size >= 2) {
+            val st = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                background = rounded(Color.parseColor("#E4EFEA"), dp(12).toFloat())
+                setPadding(dp(12), dp(8), dp(8), dp(8))
+            }
+            st.addView(text(if (pool.size >= 2) s("poolNow").format(pool.size) else s("allNow"), 13f, ACCENT, bold = true),
+                LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            if (pool.size >= 2) st.addView(chip(s("useAll"), false) {
+                Prefs.setRandomPool(this, emptyList()); toast(s("allOn")); render()
+            })
+            st.addView(View(this), LinearLayout.LayoutParams(dp(6), 1))
+            st.addView(chip(s("off"), false) {
+                Prefs.setRandomMode(this, false); toast(s("offDone")); render()
+            })
+            col.addView(st, lp(bottom = 10))
+        }
+
         if (list.isEmpty()) {
             col.addView(text(s("empty"), 14f, MUTED), lp(top = 16))
         } else {
@@ -144,19 +184,39 @@ class CollectionActivity : Activity() {
             }
         }
 
-        // 고르는 중이면 아래에 '빼기' 버튼 고정
+        // 고르는 중이면 아래에 '랜덤' · '빼기' 버튼 고정
         if (selecting) {
-            root.addView(TextView(this).apply {
-                text = s("removeN").format(picked.size)
-                textSize = 16f
-                typeface = Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER
-                setTextColor(Color.WHITE)
-                background = rounded(if (picked.isEmpty()) Color.parseColor("#D9A49D") else RED, dp(14).toFloat())
-                setOnClickListener { confirmRemove() }
-            }, LinearLayout.LayoutParams(MATCH_PARENT, dp(54)).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
+            val acts = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            acts.addView(bigButton(s("shuffleN").format(picked.size), if (picked.size < 2) Color.parseColor("#9DB8AE") else ACCENT) { shufflePicked() },
+                LinearLayout.LayoutParams(0, dp(54), 1f))
+            acts.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
+            acts.addView(bigButton(s("removeN").format(picked.size), if (picked.isEmpty()) Color.parseColor("#D9A49D") else RED) { confirmRemove() },
+                LinearLayout.LayoutParams(0, dp(54), 1f))
+            root.addView(acts, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
         }
         setContentView(root)
+    }
+
+    private fun bigButton(label: String, color: Int, click: () -> Unit) = TextView(this).apply {
+        text = label
+        textSize = 15f
+        typeface = Typeface.DEFAULT_BOLD
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        background = rounded(color, dp(14).toFloat())
+        setOnClickListener { click() }
+    }
+
+    /** 고른 그림만 묶어서 랜덤으로 돌리기 */
+    private fun shufflePicked() {
+        if (picked.size < 2) { toast(s("needTwo")); return }
+        val n = picked.size
+        Prefs.setRandomPool(this, picked.toList())
+        Prefs.setRandomMode(this, true)
+        picked.clear()
+        selecting = false
+        toast(s("shuffleOn").format(n))
+        render()
     }
 
     private fun confirmRemove() {
@@ -177,6 +237,7 @@ class CollectionActivity : Activity() {
 
     private fun cell(b: Bg, isCurrent: Boolean): LinearLayout {
         val isPicked = picked.contains(b.id)
+        val inPool = Prefs.randomMode(this) && Prefs.randomPool(this).let { p -> p.size >= 2 && p.contains(b.id) }
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -194,6 +255,14 @@ class CollectionActivity : Activity() {
             clipToOutline = true
             alpha = if (selecting && !isPicked) 0.85f else 1f
         }, FrameLayout.LayoutParams(MATCH_PARENT, dp(190)))
+        if (inPool && !selecting) {
+            frame.addView(TextView(this).apply {
+                text = "🔀"
+                textSize = 12f
+                gravity = Gravity.CENTER
+                background = rounded(Color.parseColor("#CCFFFFFF"), dp(12).toFloat())
+            }, FrameLayout.LayoutParams(dp(24), dp(24)).apply { gravity = Gravity.BOTTOM or Gravity.START; setMargins(dp(8), 0, 0, dp(8)) })
+        }
         if (selecting) {
             frame.addView(TextView(this).apply {
                 text = if (isPicked) "✓" else ""
