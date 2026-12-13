@@ -991,6 +991,71 @@
    "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
    "prompt": "Polish wycinanki layered colored paper-cut: symmetrical tree of life with flowers and a pair of roosters, many bright paper layers (red, green, yellow, blue, magenta) on a white background, soft paper",
    "published": "2026-12-13"
+  },
+  {
+   "no": 74,
+   "id": "craft_jp_kintsugi",
+   "ko": "일본 킨츠기 찻사발",
+   "vi": "Bát trà Kintsugi Nhật Bản",
+   "file": "review/20261213_craft_jp_kintsugi.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "a vertical 9:16 phone wallpaper. Japanese kintsugi craft: a handmade earthy dark-brown ceramic tea bowl whose cracks are mended with gleaming gold seams, resting on a dark wooden surface, soft calm li"
+  },
+  {
+   "no": 75,
+   "id": "craft_no_rosemaling",
+   "ko": "노르웨이 로즈말링 꽃 상자",
+   "vi": "Hộp gỗ vẽ hoa Rosemaling Na Uy",
+   "file": "review/20261213_craft_no_rosemaling.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Norwegian rosemaling folk painting on a wooden box lid seen from above: flowing C- and S-scroll acanthus swirls and stylized tulips and roses painted in rich brushstrokes of deep red, ochre yellow, cr"
+  },
+  {
+   "no": 76,
+   "id": "craft_th_benjarong",
+   "ko": "태국 벤자롱 도자기",
+   "vi": "Gốm Benjarong Thái Lan",
+   "file": "review/20261213_craft_th_benjarong.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Thai Benjarong porcelain: a lidded jar with a pointed finial, densely painted with five-color enamel (red, green, yellow, deep blue, white) flower-and-flame motifs outlined in raised gold, gleaming go"
+  },
+  {
+   "no": 77,
+   "id": "craft_kr_hwagak",
+   "ko": "한국 화각공예 십장생 함",
+   "vi": "Hộp sừng vẽ Hwagak Hàn Quốc",
+   "file": "review/20261213_craft_kr_hwagak.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Korean hwagak craft (painted ox-horn inlay): a small wooden chest covered with thin translucent ox-horn panels painted from behind with the ten longevity symbols (cranes, deer, pine, turtles, clouds, "
+  },
+  {
+   "no": 78,
+   "id": "craft_kr_embroidery",
+   "ko": "한국 전통 자수 모란과 나비",
+   "vi": "Thêu truyền thống Hàn Quốc: mẫu đơn và bướm",
+   "file": "review/20261213_craft_kr_embroidery.jpg",
+   "cat": "art",
+   "chapter": "세계 전통예술",
+   "made": "2026-12-13",
+   "tool": "gemini",
+   "ref": "사용자가 보내준 자개 나전칠기 사진에서 시작한 세계 전통예술 시리즈 (2026-12-12 요청)",
+   "prompt": "Korean traditional embroidery (jasu) close-up: on deep indigo-navy silk, lush peonies in pink, crimson and white with soft green leaves, and two butterflies, stitched with glossy silk floss in long an"
   }
  ]
 }
