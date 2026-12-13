@@ -36,20 +36,20 @@ object Prefs {
     }
     fun pickPhrase(ctx: Context): String = sp(ctx).getString("pick_phrase", "") ?: ""
 
-    /** 배경 선물: 광고를 끝까지 볼 때마다 한 칸씩, GIFT_GOAL칸을 채우면 배경 하나를 골라 받아요 */
-    const val GIFT_GOAL = 5
-    fun giftProgress(ctx: Context): Int = sp(ctx).getInt("gift_progress", 0).coerceIn(0, GIFT_GOAL - 1)
-    fun giftsReady(ctx: Context): Int = sp(ctx).getInt("gifts_ready", 0)
-    /** 한 칸 채우기. 다 채우면 true (선물 하나가 생기고 진행은 0으로) */
-    fun addGiftStep(ctx: Context): Boolean {
-        var p = giftProgress(ctx) + 1
-        var ready = giftsReady(ctx)
-        val done = p >= GIFT_GOAL
-        if (done) { p = 0; ready += 1 }
-        sp(ctx).edit().putInt("gift_progress", p).putInt("gifts_ready", ready).apply()
-        return done
+    /** 배경 받기: 배경마다 광고를 AD_GOAL번 끝까지 보면 그 배경을 받아 보관함에 담겨요. 받은 배경은 광고 없이 다시 적용해요 */
+    const val AD_GOAL = 5
+    fun adProgress(ctx: Context, bgId: String): Int = sp(ctx).getInt("ad_$bgId", 0).coerceIn(0, AD_GOAL - 1)
+    /** 광고 한 번 끝까지 본 것을 한 칸 채우기. 다 채우면 그 배경을 받아 보관함에 담고 true */
+    fun addAdStep(ctx: Context, bgId: String): Boolean {
+        val p = adProgress(ctx, bgId) + 1
+        if (p >= AD_GOAL) {
+            sp(ctx).edit().remove("ad_$bgId").apply()
+            addSaved(ctx, bgId)
+            return true
+        }
+        sp(ctx).edit().putInt("ad_$bgId", p).apply()
+        return false
     }
-    fun useGift(ctx: Context) = sp(ctx).edit().putInt("gifts_ready", (giftsReady(ctx) - 1).coerceAtLeast(0)).apply()
 
     fun custom(ctx: Context): List<String> =
         (sp(ctx).getString("custom", "") ?: "").split("\n").filter { it.isNotBlank() }

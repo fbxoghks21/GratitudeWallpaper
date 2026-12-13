@@ -38,8 +38,6 @@ class ApplyReadyActivity : Activity() {
             "ready" to "✓ 배경이 준비됐어요",
             "readySub" to "아래 버튼을 누르고 3단계만 하면 끝나요",
             "today" to "먼저 보일 문장",
-            "gift" to "🎁 배경 선물까지 %s %d/%d",
-            "giftReady" to "🎁 배경 선물이 도착했어요. 첫 화면에서 골라 주세요",
             "step1" to "① 다음 화면에서 ‘배경화면 설정’을 눌러요",
             "step2" to "② ‘홈 화면 및 잠금화면’을 골라요",
             "step3" to "③ 화면을 껐다 켜서 문장을 확인해요",
@@ -50,8 +48,6 @@ class ApplyReadyActivity : Activity() {
             "ready" to "✓ Hình nền đã sẵn sàng",
             "readySub" to "Bấm nút bên dưới và làm 3 bước là xong",
             "today" to "Câu sẽ hiện đầu tiên",
-            "gift" to "🎁 Quà hình nền %s %d/%d",
-            "giftReady" to "🎁 Bạn có quà hình nền. Hãy chọn ở màn hình chính",
             "step1" to "① Ở màn hình tiếp theo, bấm ‘Đặt hình nền’",
             "step2" to "② Chọn ‘Màn hình chính và màn hình khóa’",
             "step3" to "③ Tắt rồi mở màn hình để xem câu",
@@ -106,9 +102,6 @@ class ApplyReadyActivity : Activity() {
             col.addView(band, lp(top = 16))
         }
 
-        // 배경 선물 진행
-        col.addView(text(giftLine(), 14f, GOLD, bold = true).apply { gravity = Gravity.CENTER }, lp(top = 14))
-
         // 3단계
         val steps = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -137,13 +130,6 @@ class ApplyReadyActivity : Activity() {
         }, lp())
 
         setContentView(root)
-    }
-
-    private fun giftLine(): String {
-        if (Prefs.giftsReady(this) > 0) return s("giftReady")
-        val p = Prefs.giftProgress(this)
-        val dots = "●".repeat(p) + "○".repeat(Prefs.GIFT_GOAL - p)
-        return s("gift").format(dots, p, Prefs.GIFT_GOAL)
     }
 
     private fun openWallpaperSettings() {
