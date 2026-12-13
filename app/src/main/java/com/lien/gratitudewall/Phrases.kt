@@ -72,7 +72,8 @@ object Prefs {
     /** 여러 장 한꺼번에 빼기 */
     fun removeSavedAll(ctx: Context, ids: Collection<String>) {
         val left = savedOrdered(ctx).filter { it !in ids }
-        sp(ctx).edit().putStringSet("saved_bgs", left.toSet()).putString("saved_order", left.joinToString("\n")).apply()
+        val pool = randomPool(ctx).filter { it in left }.toSet()
+        sp(ctx).edit().putStringSet("saved_bgs", left.toSet()).putString("saved_order", left.joinToString("\n")).putStringSet("random_pool", pool).apply()
     }
 
     /** 문구 종류 (여러 개 선택): gratitude 감사 / comfort 위로 / quotes 명언 / growth 자기계발 */
@@ -121,6 +122,10 @@ object Prefs {
     /** 보관함 배경을 랜덤으로 바꿔 보기 */
     fun randomMode(ctx: Context): Boolean = sp(ctx).getBoolean("random_bg", false)
     fun setRandomMode(ctx: Context, on: Boolean) = sp(ctx).edit().putBoolean("random_bg", on).apply()
+
+    /** 랜덤으로 돌릴 묶음 (비어 있으면 보관함 전체) */
+    fun randomPool(ctx: Context): Set<String> = sp(ctx).getStringSet("random_pool", emptySet()) ?: emptySet()
+    fun setRandomPool(ctx: Context, ids: Collection<String>) = sp(ctx).edit().putStringSet("random_pool", ids.toSet()).apply()
 }
 
 /** 감사 문구. 시간대(아침/낮/밤)에 맞는 문구 + 내가 추가한 문구 중에서 랜덤 */
