@@ -624,6 +624,125 @@
    "vi": "Cắt giấy Wycinanki Ba Lan",
    "file": "craft_pl_wycinanki.jpg",
    "cat": "art"
+  },
+  {
+   "id": "craft_jp_kintsugi",
+   "ko": "일본 킨츠기 찻사발",
+   "vi": "Bát trà Kintsugi Nhật Bản",
+   "file": "craft_jp_kintsugi.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_no_rosemaling",
+   "ko": "노르웨이 로즈말링 꽃 상자",
+   "vi": "Hộp gỗ vẽ hoa Rosemaling Na Uy",
+   "file": "craft_no_rosemaling.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_th_benjarong",
+   "ko": "태국 벤자롱 도자기",
+   "vi": "Gốm Benjarong Thái Lan",
+   "file": "craft_th_benjarong.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_kr_hwagak",
+   "ko": "한국 화각공예 십장생 함",
+   "vi": "Hộp sừng vẽ Hwagak Hàn Quốc",
+   "file": "craft_kr_hwagak.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_kr_embroidery",
+   "ko": "한국 전통 자수 모란과 나비",
+   "vi": "Thêu truyền thống Hàn Quốc: mẫu đơn và bướm",
+   "file": "craft_kr_embroidery.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_cn_cloisonne",
+   "ko": "중국 칠보 연꽃 넝쿨",
+   "vi": "Men lam Cảnh Thái Trung Quốc: dây sen",
+   "file": "craft_cn_cloisonne.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "craft_in_blockprint",
+   "ko": "인도 목판 날염 면직물",
+   "vi": "Vải in khuôn gỗ Ấn Độ",
+   "file": "craft_in_blockprint.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_najeon_milkyway",
+   "ko": "자개 나전칠기 은하수와 별자리",
+   "vi": "Dải Ngân Hà khảm xà cừ sơn mài",
+   "file": "space_najeon_milkyway.jpg",
+   "cat": "najeon"
+  },
+  {
+   "id": "space_bluewhite_nebula",
+   "ko": "청화백자 소용돌이 성운",
+   "vi": "Tinh vân xoáy vẽ men lam gốm trắng",
+   "file": "space_bluewhite_nebula.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_stainedglass_solar",
+   "ko": "스테인드글라스 태양계",
+   "vi": "Hệ Mặt Trời kính màu",
+   "file": "space_stainedglass_solar.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_papercut_rocket",
+   "ko": "종이오림 깊은 우주와 작은 로켓",
+   "vi": "Vũ trụ cắt giấy nhiều lớp và tên lửa nhỏ",
+   "file": "space_papercut_rocket.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_inkwash_moon",
+   "ko": "수묵화 큰 달과 별자리",
+   "vi": "Trăng lớn và chòm sao tranh thủy mặc",
+   "file": "space_inkwash_moon.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_photo_galaxy",
+   "ko": "나선 은하와 별빛",
+   "vi": "Thiên hà xoắn ốc và ánh sao",
+   "file": "space_photo_galaxy.jpg",
+   "cat": "photo"
+  },
+  {
+   "id": "space_anime_meteor",
+   "ko": "언덕 위에서 보는 유성우",
+   "vi": "Ngắm mưa sao băng trên đồi",
+   "file": "space_anime_meteor.jpg",
+   "cat": "anime"
+  },
+  {
+   "id": "space_animal_cat_astronaut",
+   "ko": "달 위의 우주복 고양이",
+   "vi": "Mèo phi hành gia trên Mặt Trăng",
+   "file": "space_animal_cat_astronaut.jpg",
+   "cat": "animal"
+  },
+  {
+   "id": "space_embroidery_constellation",
+   "ko": "금실 자수 별자리 지도",
+   "vi": "Bản đồ chòm sao thêu chỉ vàng",
+   "file": "space_embroidery_constellation.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_makie_crescent",
+   "ko": "마키에 금가루 초승달과 별",
+   "vi": "Trăng lưỡi liềm và sao sơn mài rắc vàng Maki-e",
+   "file": "space_makie_crescent.jpg",
+   "cat": "art"
   }
  ]
 }
