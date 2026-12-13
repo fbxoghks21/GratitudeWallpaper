@@ -37,19 +37,19 @@ class ApplyReadyActivity : Activity() {
         "ko" to mapOf(
             "ready" to "✓ 배경이 준비됐어요",
             "readySub" to "아래 버튼을 누르고 3단계만 하면 끝나요",
-            "today" to "오늘의 문구",
+            "today" to "먼저 보일 문장",
             "gift" to "🎁 배경 선물까지 %s %d/%d",
             "giftReady" to "🎁 배경 선물이 도착했어요. 첫 화면에서 골라 주세요",
             "step1" to "① 다음 화면에서 ‘배경화면 설정’을 눌러요",
             "step2" to "② ‘홈 화면 및 잠금화면’을 골라요",
-            "step3" to "③ 화면을 껐다 켜서 문구를 확인해요",
+            "step3" to "③ 화면을 껐다 켜서 문장을 확인해요",
             "go" to "배경화면 설정하러 가기",
             "later" to "나중에 할게요"
         ),
         "vi" to mapOf(
             "ready" to "✓ Hình nền đã sẵn sàng",
             "readySub" to "Bấm nút bên dưới và làm 3 bước là xong",
-            "today" to "Câu hôm nay",
+            "today" to "Câu sẽ hiện đầu tiên",
             "gift" to "🎁 Quà hình nền %s %d/%d",
             "giftReady" to "🎁 Bạn có quà hình nền. Hãy chọn ở màn hình chính",
             "step1" to "① Ở màn hình tiếp theo, bấm ‘Đặt hình nền’",

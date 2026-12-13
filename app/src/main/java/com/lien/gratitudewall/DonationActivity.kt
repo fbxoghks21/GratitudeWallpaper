@@ -35,6 +35,7 @@ class DonationActivity : Activity() {
             "back" to "← 돌아가기",
             "title" to "기부 현황",
             "sub" to "이 앱은 매달 수익의 일부를 기부해요",
+            "subSoon" to "이 앱은 수익의 일부를 기부하려고 준비하고 있어요",
             "total" to "이 앱이 지금까지 기부한 금액",
             "totalSoon" to "첫 기부 뒤에 공개돼요",
             "totalNote" to "매달 실제로 기부한 금액만 더해요",
@@ -45,8 +46,8 @@ class DonationActivity : Activity() {
             "lastSoon" to "아직 기부 기록이 없어요",
             "receipt" to "영수증 보기 ›",
             "receiptSoon" to "영수증은 첫 기부 뒤에 올라와요",
-            "king" to "👑 이번 주 감사왕",
-            "kingSub" to "공감을 가장 많이 받은 감사글이에요. 이름 없이 보여요.",
+            "king" to "🏆 이번 주 공감 순위",
+            "kingSub" to "공감을 많이 받은 순서예요. 이름 없이 보여요.",
             "kingEmpty" to "이번 주에는 아직 공감 받은 글이 없어요",
             "loading" to "불러오는 중…",
             "fail" to "연결하지 못했어요. 인터넷을 확인해 주세요.",
@@ -60,6 +61,7 @@ class DonationActivity : Activity() {
             "back" to "← Quay lại",
             "title" to "Quyên góp",
             "sub" to "Ứng dụng này quyên góp một phần doanh thu mỗi tháng",
+            "subSoon" to "Ứng dụng đang chuẩn bị quyên góp một phần doanh thu",
             "total" to "Số tiền ứng dụng đã quyên góp",
             "totalSoon" to "Sẽ công khai sau lần quyên góp đầu tiên",
             "totalNote" to "Chỉ cộng số tiền đã thực sự quyên góp mỗi tháng",
@@ -70,8 +72,8 @@ class DonationActivity : Activity() {
             "lastSoon" to "Chưa có lần quyên góp nào",
             "receipt" to "Xem biên nhận ›",
             "receiptSoon" to "Biên nhận sẽ có sau lần quyên góp đầu tiên",
-            "king" to "👑 Lời biết ơn của tuần",
-            "kingSub" to "Những lời biết ơn được thả tim nhiều nhất. Không hiện tên.",
+            "king" to "🏆 Xếp hạng tim tuần này",
+            "kingSub" to "Xếp theo số tim nhận được. Không hiện tên.",
             "kingEmpty" to "Tuần này chưa có bài nào được thả tim",
             "loading" to "Đang tải…",
             "fail" to "Không kết nối được. Vui lòng kiểm tra Internet.",
@@ -122,7 +124,7 @@ class DonationActivity : Activity() {
             setOnClickListener { finish() }
         })
         col.addView(text(s("title"), 24f, ACCENT, bold = true))
-        col.addView(text(s("sub"), 13f, MUTED), lp(top = 6))
+        col.addView(text(s(if (Donation.TOTAL_KRW > 0) "sub" else "subSoon"), 13f, MUTED), lp(top = 6))
 
         // 지금까지 기부한 금액 (실제로 기부한 것만)
         val total = card(Color.WHITE)
