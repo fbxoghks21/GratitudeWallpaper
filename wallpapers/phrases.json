@@ -1,453 +1,1495 @@
 {
-  "note": "다정한 존댓말로 짧게! 종류: gratitude=감사인사, quotes=명언, growth=격려, comfort=위로. when: morning/day/night/mon/fri/weekend/spring/summer/autumn/winter (비우면 언제나). 명언은 짧게 의역, 출처는 src + ref, 원문 확인했으면 \"checked\": true (없으면 앱에 안 뜸). 여기 고치면 앱 업데이트 없이 반영돼요.",
+  "note": "다정한 존댓말로 짧게! (12~20자, 길어도 24자) 계절 표현은 넣지 않아요 (계절이 반대인 나라도 있어요). 종류: gratitude=감사인사, quotes=명언, growth=격려, comfort=위로. when: morning/day/night/mon/fri/weekend/spring/summer/autumn/winter (비우면 언제나). 명언은 짧게 의역, 출처는 src + ref, 원문 확인했으면 \"checked\": true (없으면 앱에 안 뜸). 여기 고치면 앱 업데이트 없이 반영돼요.",
   "gratitude": [
     {
-      "ko": "알람에 또 눈을 떴어요. 새 아침에 감사합니다",
-      "vi": "Chuông reo, mình lại thức dậy. Cảm ơn buổi sáng mới",
+      "ko": "오늘도 눈을 뜰 수 있어 감사합니다",
+      "vi": "Cảm ơn vì hôm nay lại được mở mắt",
       "when": "morning",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "'다녀올게' 말할 사람이 있어 감사합니다",
-      "vi": "Cảm ơn vì có người để nói 'mình đi nhé'",
-      "when": "morning"
+      "ko": "창틈으로 햇빛이 들어와 감사합니다",
+      "vi": "Cảm ơn ánh nắng lọt qua khe cửa",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "버스가 딱 맞춰 왔어요. 시작이 좋아 감사합니다",
-      "vi": "Xe buýt đến đúng lúc. Cảm ơn khởi đầu suôn sẻ",
-      "when": "morning"
+      "ko": "시원하게 기지개를 켤 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được vươn vai thật sảng khoái",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "아이 자는 얼굴에 힘을 얻는 아침, 감사합니다",
-      "vi": "Cảm ơn buổi sáng được tiếp sức nhờ gương mặt con ngủ",
-      "when": "morning"
+      "ko": "맑은 아침 공기를 마실 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được hít thở không khí sớm mai",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "점심이 맛있었어요. 든든한 한 끼에 감사합니다",
-      "vi": "Bữa trưa thật ngon. Cảm ơn bữa ăn no lòng",
-      "when": "day"
+      "ko": "세수를 마친 뒤의 산뜻함에 감사합니다",
+      "vi": "Cảm ơn cảm giác tươi mát sau khi rửa mặt",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "커피 한 잔이 오후를 살렸어요. 감사합니다",
-      "vi": "Một tách cà phê cứu cả buổi chiều. Cảm ơn",
-      "when": "day"
+      "ko": "어깨에 내려앉은 햇살 한 줌에 감사합니다",
+      "vi": "Cảm ơn nắm nắng ấm đậu trên vai",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "피곤하네요. 일할 곳이 있어 감사합니다",
-      "vi": "Mệt thật. Cảm ơn vì có nơi để làm việc",
-      "when": "day",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "아침 인사 한마디를 나눌 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được trao nhau lời chào buổi sáng",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "퇴근길 하늘이 예뻤어요. 오늘도 감사합니다",
-      "vi": "Trời trên đường về thật đẹp. Cảm ơn hôm nay",
-      "when": "night"
+      "ko": "오늘 할 일이 있어 감사합니다",
+      "vi": "Cảm ơn vì hôm nay có việc để làm",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "불 켜진 집으로 돌아갈 수 있어 감사합니다",
-      "vi": "Cảm ơn vì có ngôi nhà sáng đèn để trở về",
-      "when": "night"
+      "ko": "엘리베이터가 바로 왔어요. 감사합니다",
+      "vi": "Thang máy đến ngay. Thật biết ơn",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "오늘 하루도 무사히 끝났어요. 감사합니다",
-      "vi": "Một ngày nữa bình an trôi qua. Cảm ơn",
-      "when": "night"
+      "ko": "첫 곡이 마음에 쏙 들어요. 감사합니다",
+      "vi": "Bài hát đầu tiên thật hợp ý. Thật biết ơn",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "오늘 나를 웃게 해 준 사람에게 감사합니다",
-      "vi": "Cảm ơn người đã làm mình cười hôm nay",
-      "when": "night"
+      "ko": "하루를 다시 맞을 수 있어 감사합니다",
+      "vi": "Cảm ơn vì lại được đón một ngày mới",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "코 고는 소리, 곁에 있어 줘서 감사합니다",
-      "vi": "Tiếng ngáy bên cạnh. Cảm ơn vì đã ở bên",
+      "ko": "개운하게 눈뜬 아침에 감사합니다",
+      "vi": "Cảm ơn buổi sáng thức dậy thật sảng khoái",
+      "when": "morning",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "안부를 묻는 문자 한 통에 감사합니다",
+      "vi": "Cảm ơn tin nhắn hỏi thăm",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "꼭 안아 주는 품의 따뜻함에 감사합니다",
+      "vi": "Cảm ơn hơi ấm của một cái ôm",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내 농담에 웃어 주는 사람이 있어 감사합니다",
+      "vi": "Cảm ơn người luôn cười với câu đùa của mình",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "챙겨 준 우산 하나에 감사합니다",
+      "vi": "Cảm ơn chiếc ô ai đó đã nhớ mang cho mình",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "끝까지 들어 주는 귀가 있어 감사합니다",
+      "vi": "Cảm ơn đôi tai lắng nghe đến cùng",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내 일처럼 기뻐해 준 진심에 감사합니다",
+      "vi": "Cảm ơn sự chân thành vui như chuyện của chính mình",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내 이름을 불러 주는 목소리에 감사합니다",
+      "vi": "Cảm ơn giọng nói gọi tên mình",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "문을 잡아 준 낯선 이에게 감사합니다",
+      "vi": "Cảm ơn người lạ đã giữ cửa cho mình",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "길을 알려 준 친절에 감사합니다",
+      "vi": "Cảm ơn lòng tốt của người chỉ đường",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "자리를 양보해 준 따뜻함에 감사합니다",
+      "vi": "Cảm ơn tấm lòng ấm áp nhường chỗ ngồi",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "함께 나이 들어 갈 사람이 있어 감사합니다",
+      "vi": "Cảm ơn vì có người cùng mình già đi",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "고마운 얼굴을 떠올릴 수 있어 감사합니다",
+      "vi": "Cảm ơn vì có thể nhớ về những gương mặt đáng quý",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "부드럽게 움직이는 손가락에 감사합니다",
+      "vi": "Cảm ơn những ngón tay cử động mềm mại",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "좋은 향기를 맡을 수 있어 감사합니다",
+      "vi": "Cảm ơn vì ngửi được hương thơm",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "땀 흘린 뒤의 개운함에 감사합니다",
+      "vi": "Cảm ơn sự sảng khoái sau khi đổ mồ hôi",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "땅을 느끼는 발바닥에 감사합니다",
+      "vi": "Cảm ơn bàn chân cảm nhận mặt đất",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘도 묵묵히 뛰어 준 심장에 감사합니다",
+      "vi": "Cảm ơn trái tim hôm nay vẫn lặng lẽ đập",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "바람을 느끼는 피부에 감사합니다",
+      "vi": "Cảm ơn làn da cảm nhận làn gió",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "길게 숨을 내쉴 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được thở ra thật dài",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "밤사이 회복되는 몸에 감사합니다",
+      "vi": "Cảm ơn cơ thể hồi phục qua đêm",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "두 팔을 활짝 벌릴 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được dang rộng đôi tay",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "시원한 하품 한 번에 감사합니다",
+      "vi": "Cảm ơn một cái ngáp thật đã",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "다시 일어설 용기가 있어 감사합니다",
+      "vi": "Cảm ơn vì còn can đảm đứng dậy lần nữa",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "스스로에게 건넨 격려에 감사합니다",
+      "vi": "Cảm ơn lời động viên dành cho chính mình",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "비교를 내려놓을 수 있어 감사합니다",
+      "vi": "Cảm ơn vì buông được sự so sánh",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "불안이 가라앉는 숨 한 번에 감사합니다",
+      "vi": "Cảm ơn một hơi thở làm dịu nỗi bất an",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "영감이 떠오르는 순간에 감사합니다",
+      "vi": "Cảm ơn khoảnh khắc ý tưởng lóe lên",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "답을 찾았어요. 후련함에 감사합니다",
+      "vi": "Đã tìm ra câu trả lời. Cảm ơn cảm giác nhẹ nhõm",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "지금 여기에 머무를 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được ở trọn khoảnh khắc này",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "먼저 사과할 수 있는 용기에 감사합니다",
+      "vi": "Cảm ơn can đảm để xin lỗi trước",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "작은 변화에도 기뻐할 수 있어 감사합니다",
+      "vi": "Cảm ơn vì biết vui với thay đổi nhỏ",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "기대하지 않았던 기쁨에 감사합니다",
+      "vi": "Cảm ơn niềm vui đến bất ngờ",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "조금씩 성숙해 가는 나에게 감사합니다",
+      "vi": "Cảm ơn bản thân đang dần trưởng thành",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "실수하고도 다시 해 본 나에게 감사합니다",
+      "vi": "Cảm ơn bản thân đã thử lại dù từng sai",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "오늘 쉬어 준 나에게 감사합니다",
+      "vi": "Cảm ơn bản thân hôm nay đã cho mình nghỉ ngơi",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "비바람을 막아 주는 지붕에 감사합니다",
+      "vi": "Cảm ơn mái nhà che mưa chắn gió",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "뽀송한 수건 한 장에 감사합니다",
+      "vi": "Cảm ơn chiếc khăn khô mềm",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "은은한 빨래 향기에 감사합니다",
+      "vi": "Cảm ơn hương thơm dịu của quần áo mới giặt",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "물건마다 제자리가 있어 감사합니다",
+      "vi": "Cảm ơn vì đồ đạc nào cũng có chỗ của nó",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "맨발로 디딘 바닥이 따뜻해 감사합니다",
+      "vi": "Cảm ơn sàn nhà ấm áp dưới đôi chân trần",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "포근한 담요 한 장에 감사합니다",
+      "vi": "Cảm ơn tấm chăn mỏng ấm áp",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "청소를 끝냈어요. 개운함에 감사합니다",
+      "vi": "Dọn dẹp xong rồi. Cảm ơn cảm giác sảng khoái",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "화분 속 초록 잎에 감사합니다",
+      "vi": "Cảm ơn những chiếc lá xanh trong chậu cây",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "익숙한 우리 집 냄새에 감사합니다",
+      "vi": "Cảm ơn mùi hương quen thuộc của nhà mình",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "비 오는 날 집 안의 아늑함에 감사합니다",
+      "vi": "Cảm ơn sự ấm cúng trong nhà ngày mưa",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "문을 열자마자 맞아 주는 온기에 감사합니다",
+      "vi": "Cảm ơn hơi ấm đón chào khi vừa mở cửa",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "설거지가 쌓였어요. 함께 먹어 감사합니다",
+      "vi": "Bát đĩa chất đầy. Cảm ơn vì đã cùng nhau ăn",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "따뜻한 국물 한 숟가락에 감사합니다",
+      "vi": "Cảm ơn một thìa canh nóng ấm",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "진한 커피 한 잔에 감사합니다",
+      "vi": "Cảm ơn tách cà phê đậm đà",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "고소한 견과류 한 줌에 감사합니다",
+      "vi": "Cảm ơn nắm hạt thơm bùi",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "싱싱한 채소에 감사합니다",
+      "vi": "Cảm ơn rau củ tươi ngon",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "정성스러운 도시락에 감사합니다",
+      "vi": "Cảm ơn hộp cơm chuẩn bị chu đáo",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "갓 지은 밥 냄새에 감사합니다",
+      "vi": "Cảm ơn mùi cơm mới nấu",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "허기를 달래 주는 한 끼에 감사합니다",
+      "vi": "Cảm ơn bữa ăn xoa dịu cơn đói",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "밥을 차려 준 손길에 감사합니다",
+      "vi": "Cảm ơn bàn tay đã nấu bữa cơm",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "농부와 어부의 땀방울에 감사합니다",
+      "vi": "Cảm ơn giọt mồ hôi của người nông dân và ngư dân",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "함께 나누는 식사의 기쁨에 감사합니다",
+      "vi": "Cảm ơn niềm vui của bữa ăn sẻ chia",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "서로의 음식을 나눠 먹어 감사합니다",
+      "vi": "Cảm ơn vì được chia nhau món ăn quê hương của nhau",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "집중해서 일한 시간에 감사합니다",
+      "vi": "Cảm ơn khoảng thời gian làm việc tập trung",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마음에 남은 책 속 한 문장에 감사합니다",
+      "vi": "Cảm ơn một câu trong sách đọng lại trong lòng",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "문제를 해결한 뿌듯함에 감사합니다",
+      "vi": "Cảm ơn niềm tự hào khi giải quyết được vấn đề",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내 손으로 무언가를 만들어 감사합니다",
+      "vi": "Cảm ơn vì tự tay làm ra được điều gì đó",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "궁금증이 풀리는 순간에 감사합니다",
+      "vi": "Cảm ơn khoảnh khắc thắc mắc được giải đáp",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "누군가에게 도움이 될 수 있어 감사합니다",
+      "vi": "Cảm ơn vì có thể giúp ích cho ai đó",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "일터에서 만난 좋은 동료에 감사합니다",
+      "vi": "Cảm ơn những đồng nghiệp tốt nơi làm việc",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마감을 무사히 넘겼어요. 감사합니다",
+      "vi": "Đã qua hạn chót suôn sẻ. Thật biết ơn",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "가르침을 준 스승과 선배에게 감사합니다",
+      "vi": "Cảm ơn thầy cô và người đi trước đã chỉ dạy",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "작지만 한 걸음 나아가 감사합니다",
+      "vi": "Cảm ơn vì tiến được một bước dù nhỏ",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "새로 배운 말 한마디에 감사합니다",
+      "vi": "Cảm ơn một câu nói mới vừa học được",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "파도 소리에 마음이 고요해져 감사합니다",
+      "vi": "Cảm ơn tiếng sóng làm lòng mình lắng lại",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "바닷바람에 머리가 맑아져 감사합니다",
+      "vi": "Cảm ơn gió biển làm đầu óc mình nhẹ nhõm",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "흘러가는 구름 모양에 감사합니다",
+      "vi": "Cảm ơn những đám mây trôi",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "반가운 무지개에 감사합니다",
+      "vi": "Cảm ơn cầu vồng xuất hiện",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "반짝이는 별빛에 감사합니다",
+      "vi": "Cảm ơn ánh sao lấp lánh",
       "when": "night",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "잔소리해 줄 사람이 곁에 있어 감사합니다",
-      "vi": "Cảm ơn vì còn người cằn nhằn bên mình",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "붉게 물드는 해돋이에 감사합니다",
+      "vi": "Cảm ơn bình minh ửng đỏ",
+      "when": "morning",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "설거지가 쌓였네요. 함께 먹은 이가 있어 감사합니다",
-      "vi": "Bát đĩa chất đống. Cảm ơn vì có người ăn cùng",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "노을 지는 바다를 볼 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được ngắm biển lúc hoàng hôn",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "빨래가 산더미예요. 입을 옷이 있어 감사합니다",
-      "vi": "Đồ giặt chất đống. Cảm ơn vì có áo để mặc",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "숲이 내어 주는 맑은 공기에 감사합니다",
+      "vi": "Cảm ơn không khí trong lành của rừng cây",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "아이가 떼를 써요. 건강해서 감사합니다",
-      "vi": "Con mè nheo. Cảm ơn vì con khỏe mạnh",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "하늘을 나는 새들에 감사합니다",
+      "vi": "Cảm ơn những cánh chim bay",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "배가 고파요. 건강한 몸에 감사합니다",
-      "vi": "Đói bụng rồi. Cảm ơn cơ thể khỏe mạnh",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "비가 그쳤어요. 맑아진 공기에 감사합니다",
+      "vi": "Mưa đã tạnh. Cảm ơn bầu không khí trong lành",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "집이 시끄러워요. 다 함께라서 감사합니다",
-      "vi": "Nhà ồn ào. Cảm ơn vì cả nhà ở bên nhau",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "햇살에 반짝이는 물결에 감사합니다",
+      "vi": "Cảm ơn sóng nước lấp lánh trong nắng",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "신호등이 딱 초록불이었어요. 감사합니다",
-      "vi": "Đèn vừa xanh đúng lúc. Cảm ơn",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "모래 위에 남은 발자국에 감사합니다",
+      "vi": "Cảm ơn những dấu chân còn in trên cát",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "엘리베이터가 바로 왔어요. 오늘의 선물, 감사합니다",
-      "vi": "Thang máy đến ngay. Cảm ơn món quà hôm nay",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "화면으로 가족 얼굴을 볼 수 있어 감사합니다",
+      "vi": "Cảm ơn vì được thấy gương mặt người thân qua màn hình",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "아무 일 없던 하루, 그 평범함에 감사합니다",
-      "vi": "Cảm ơn một ngày bình thường không có chuyện gì",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "택배 기사님의 수고에 감사합니다",
+      "vi": "Cảm ơn công sức của anh shipper",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "가진 것 세 가지를 떠올리며 감사합니다",
-      "vi": "Nghĩ đến ba điều mình đang có, xin cảm ơn",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ko": "밤길을 밝히는 가로등에 감사합니다",
+      "vi": "Cảm ơn đèn đường soi sáng lối đêm",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "같이 밥 먹을 사람이 있어 감사합니다",
-      "vi": "Cảm ơn vì có người cùng ăn cơm"
+      "ko": "누구나 갈 수 있는 도서관에 감사합니다",
+      "vi": "Cảm ơn thư viện ai cũng có thể đến",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "내 편이 되어 주는 한 사람에게 감사합니다",
-      "vi": "Cảm ơn một người luôn đứng về phía mình"
+      "ko": "쉼표가 되어 준 카페에 감사합니다",
+      "vi": "Cảm ơn quán cà phê như một khoảng nghỉ",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "문자 한 통 보낼 고마운 사람이 있어 감사합니다",
-      "vi": "Cảm ơn vì có người đáng để nhắn một tin"
+      "ko": "말이 달라도 통하게 해 준 번역에 감사합니다",
+      "vi": "Cảm ơn bản dịch giúp hiểu nhau dù khác ngôn ngữ",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "비 오는 날 우산을 같이 써 준 사람, 감사합니다",
-      "vi": "Cảm ơn người đã che chung ô ngày mưa"
+      "ko": "늦잠 자도 되는 아침에 감사합니다",
+      "vi": "Cảm ơn buổi sáng được ngủ nướng",
+      "when": "weekend",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "두 발로 걸을 수 있는 오늘에 감사합니다",
-      "vi": "Cảm ơn hôm nay vẫn tự bước bằng đôi chân"
+      "ko": "나들이 가는 설렘에 감사합니다",
+      "vi": "Cảm ơn niềm háo hức đi chơi",
+      "when": "weekend",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "아이 웃음 한 번에 피곤이 풀려요. 감사합니다",
-      "vi": "Một nụ cười của con xua tan mệt mỏi. Cảm ơn"
+      "ko": "마음을 달래 준 노래에 감사합니다",
+      "vi": "Cảm ơn bài hát xoa dịu lòng mình",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "오늘도 버텨 준 내 몸에 감사합니다",
-      "vi": "Cảm ơn cơ thể đã chịu đựng hôm nay"
+      "ko": "거리를 청소해 주시는 분들께 감사합니다",
+      "vi": "Cảm ơn những người quét dọn đường phố",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "아프지 않고 하루를 보내서 감사합니다",
-      "vi": "Cảm ơn vì một ngày không ốm đau"
+      "ko": "밤낮없이 애쓰는 의료진께 감사합니다",
+      "vi": "Cảm ơn đội ngũ y tế tận tụy ngày đêm",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "이번 주도 무사히 금요일, 감사합니다",
-      "vi": "Bình an đến thứ Sáu. Cảm ơn tuần này",
-      "when": "fri"
+      "ko": "새로운 장소를 발견한 기쁨에 감사합니다",
+      "vi": "Cảm ơn niềm vui khám phá nơi mới",
+      "ref": "감사 키워드 500 (2026-12)"
     },
     {
-      "ko": "월요일, 갈 곳이 있어 감사합니다",
-      "vi": "Thứ Hai, cảm ơn vì có nơi để đi",
+      "ko": "오늘 하루를 무사히 마쳐 감사합니다",
+      "vi": "Cảm ơn vì đã kết thúc một ngày bình an",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "퇴근길의 홀가분함에 감사합니다",
+      "vi": "Cảm ơn cảm giác nhẹ nhõm trên đường tan làm",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘 잘한 일 한 가지에 감사합니다",
+      "vi": "Cảm ơn một việc làm tốt hôm nay",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "포근한 잠자리에 감사합니다",
+      "vi": "Cảm ơn chỗ ngủ ấm áp",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "잘 자라는 인사에 감사합니다",
+      "vi": "Cảm ơn lời chúc ngủ ngon",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘을 견뎌 낸 나에게 감사합니다",
+      "vi": "Cảm ơn bản thân đã vượt qua hôm nay",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "별일 없는 하루였어요. 감사합니다",
+      "vi": "Một ngày bình yên không có chuyện gì. Thật biết ơn",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "오늘 찾아온 작은 행운에 감사합니다",
+      "vi": "Cảm ơn may mắn nhỏ đến hôm nay",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "기대할 내일이 있어 감사합니다",
+      "vi": "Cảm ơn vì có ngày mai để mong chờ",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "고마운 사람들을 떠올리며 감사합니다",
+      "vi": "Cảm ơn khi nhớ đến những người mình biết ơn",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "사랑받고 있다는 느낌에 감사합니다",
+      "vi": "Cảm ơn cảm giác đang được yêu thương",
+      "when": "night",
+      "ref": "감사 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "월요일, 다시 시작할 수 있어 감사합니다",
+      "vi": "Thứ Hai, cảm ơn vì được bắt đầu lại",
       "when": "mon",
-      "ref": "inspired by 꽁교육+ 이호선 교수 쇼츠 https://www.youtube.com/shorts/RioEDaVhfQU"
+      "ref": "문구 검수 제안 (2026-12)"
     },
     {
-      "ko": "알람 없이 깬 아침, 느긋함에 감사합니다",
-      "vi": "Sáng dậy không cần chuông. Cảm ơn sự thong thả",
-      "when": "weekend"
+      "ko": "한 주를 잘 건너온 나에게 감사합니다",
+      "vi": "Cảm ơn bản thân đã đi qua một tuần thật tốt",
+      "when": "fri",
+      "ref": "문구 검수 제안 (2026-12)"
     },
     {
-      "ko": "추운 날 뜨끈한 국물 한 그릇에 감사합니다",
-      "vi": "Ngày lạnh, cảm ơn bát canh nóng",
-      "when": "winter"
-    },
-    {
-      "ko": "길가에 꽃이 피었어요. 봄이 와서 감사합니다",
-      "vi": "Hoa nở bên đường. Cảm ơn mùa xuân đã đến",
-      "when": "spring"
-    },
-    {
-      "ko": "시원한 물 한 잔에 감사합니다",
-      "vi": "Cảm ơn một ly nước mát",
-      "when": "summer"
-    },
-    {
-      "ko": "바스락 낙엽 소리, 가을에 감사합니다",
-      "vi": "Xào xạc lá rơi. Cảm ơn mùa thu",
-      "when": "autumn"
+      "ko": "멀리서도 목소리를 들을 수 있어 감사합니다",
+      "vi": "Cảm ơn vì dù ở xa vẫn nghe được giọng nói",
+      "ref": "문구 검수 제안 (2026-12)"
     }
   ],
   "comfort": [
     {
-      "ko": "오늘 많이 힘드셨죠. 여기까지 온 것도 잘한 거예요",
-      "vi": "Hôm nay vất vả lắm nhỉ. Đi được đến đây là giỏi rồi"
+      "ko": "지금은 잠시 멈춰도 괜찮아요",
+      "vi": "Bây giờ dừng lại một chút cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "완벽하지 않아도 괜찮아요. 충분히 애쓰셨어요",
-      "vi": "Không hoàn hảo cũng không sao. Bạn đã cố gắng đủ rồi"
+      "ko": "내 속도로 가도 돼요",
+      "vi": "Cứ đi theo nhịp của mình là được",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "밥은 챙겨 드셨어요? 그거면 오늘은 성공이에요",
-      "vi": "Bạn ăn cơm chưa? Vậy là hôm nay thành công rồi"
+      "ko": "지금 이대로도 충분해요",
+      "vi": "Như bây giờ là đủ rồi",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "쉬어도 돼요. 쉬는 것도 일이에요",
-      "vi": "Nghỉ đi cũng được. Nghỉ ngơi cũng là việc"
+      "ko": "다 하지 않아도 괜찮아요",
+      "vi": "Không làm hết mọi việc cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "남들보다 느려도 괜찮아요. 내 속도면 돼요",
-      "vi": "Chậm hơn người khác cũng được. Theo nhịp của mình"
+      "ko": "실수해도 괜찮아요",
+      "vi": "Sai một chút cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "힘든 건 그만큼 애쓰고 있다는 뜻이에요",
-      "vi": "Mệt là vì bạn đang cố gắng nhiều"
+      "ko": "흔들려도 괜찮아요",
+      "vi": "Có chao đảo cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "울어도 괜찮아요. 내일 다시 웃으면 돼요",
-      "vi": "Khóc cũng không sao. Mai cười lại là được"
+      "ko": "오늘 하루 버틴 것만으로도 대단해요",
+      "vi": "Chỉ cần vượt qua hôm nay thôi đã giỏi lắm rồi",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "다 못 한 일은 내일의 나에게 맡겨요",
-      "vi": "Việc chưa xong, cứ để mình ngày mai lo"
+      "ko": "억지로 웃지 않아도 돼요",
+      "vi": "Không cần gượng cười đâu",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "모두에게 좋은 사람일 필요는 없어요",
-      "vi": "Không cần phải tốt với tất cả mọi người"
+      "ko": "울어도 괜찮아요",
+      "vi": "Khóc cũng không sao đâu",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "걱정하는 일, 대부분은 일어나지 않아요",
-      "vi": "Phần lớn điều bạn lo sẽ không xảy ra"
+      "ko": "마음이 서툰 날도 있어요",
+      "vi": "Có những ngày lòng mình còn vụng về",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "실수했다면 그건 시도했다는 증거예요",
-      "vi": "Mắc lỗi là bằng chứng bạn đã dám thử"
+      "ko": "처음이니까 서툰 게 당연해요",
+      "vi": "Lần đầu mà, vụng về là chuyện bình thường",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "생각보다 훨씬 잘하고 계세요",
-      "vi": "Bạn đang làm tốt hơn bạn nghĩ nhiều"
+      "ko": "나머지는 내일의 나에게 맡겨요",
+      "vi": "Phần còn lại hãy để cho mình của ngày mai",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "이 또한 지나가요. 늘 그랬듯이요",
-      "vi": "Rồi chuyện này cũng qua. Như mọi lần"
+      "ko": "오늘 밤은 편히 쉬어요",
+      "vi": "Đêm nay hãy nghỉ ngơi thật thoải mái",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "오늘은 버틴 것만으로도 충분해요",
-      "vi": "Hôm nay trụ vững thôi cũng đủ rồi"
+      "ko": "혼자가 아니에요",
+      "vi": "Bạn không một mình đâu",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
     },
     {
-      "ko": "숨 한 번 깊게 쉬어 볼까요? 천천히요",
-      "vi": "Hít một hơi thật sâu nhé. Thật chậm thôi"
+      "ko": "멀리 있어도 마음은 닿아요",
+      "vi": "Dù xa xôi, tấm lòng vẫn chạm tới",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "비교하지 않아도 돼요. 당신은 당신대로 좋아요",
-      "vi": "Không cần so sánh. Bạn là bạn, vậy là tốt rồi"
+      "ko": "우리는 같은 하늘 아래 있어요",
+      "vi": "Chúng ta ở dưới cùng một bầu trời",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "혼자 다 짊어지지 않아도 돼요",
-      "vi": "Không cần một mình gánh hết mọi thứ"
+      "ko": "지친 날엔 쉬었다 가요",
+      "vi": "Ngày mệt mỏi, hãy ghé nghỉ một chút",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "서운한 마음, 말해도 괜찮아요",
-      "vi": "Thấy tủi thân thì cứ nói ra, không sao đâu"
+      "ko": "그동안 정말 애썼어요",
+      "vi": "Thời gian qua bạn đã cố gắng rất nhiều",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "아무것도 안 한 날도 괜찮아요. 쉰 거예요",
-      "vi": "Ngày chẳng làm gì cũng ổn. Là bạn đã nghỉ ngơi"
+      "ko": "참 잘 버텼어요",
+      "vi": "Bạn đã trụ vững thật giỏi",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "잘하고 싶은 마음이 커서 지친 거예요",
-      "vi": "Bạn mệt vì quá muốn làm tốt"
+      "ko": "여기까지 온 것만으로도 대단해요",
+      "vi": "Chỉ cần đến được đây đã tuyệt lắm rồi",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "부모 노릇, 오늘도 충분히 잘하셨어요",
-      "vi": "Làm cha mẹ, hôm nay bạn đã làm rất tốt"
+      "ko": "보이지 않는 노력도 다 쌓이고 있어요",
+      "vi": "Cả những nỗ lực không ai thấy cũng đang tích lũy",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "일이 안 풀리는 날도 있어요. 당신 탓만은 아니에요",
-      "vi": "Có ngày mọi việc không suôn sẻ. Không phải lỗi của bạn"
+      "ko": "흔들리면서도 끈을 놓지 않았어요",
+      "vi": "Dù chao đảo, bạn vẫn không buông tay",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "괜찮지 않아도 괜찮아요",
-      "vi": "Không ổn cũng không sao"
+      "ko": "쓰러져도 다시 일어났잖아요",
+      "vi": "Dù ngã, bạn vẫn đứng dậy mà",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "지친 나를 오늘은 조금 봐주세요",
-      "vi": "Hôm nay hãy nương tay với bản thân mệt mỏi"
+      "ko": "결코 헛된 시간이 아니었어요",
+      "vi": "Đó tuyệt đối không phải thời gian vô ích",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "남이 던진 말, 줍지 않으면 그만이에요",
-      "vi": "Lời người ta ném ra, không nhặt là xong",
-      "ref": "이미지 6번(에픽테토스로 표기, 원문 확인 안 됨)을 출처 없이 아이디어로. 사용자 제공 이미지 「지금 들어도 소름 돋는 철학자 10인 명언」(링크 미상)"
+      "ko": "오늘을 살아 낸 나를 자랑해도 돼요",
+      "vi": "Bạn có thể tự hào vì đã sống trọn hôm nay",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "괴로운 날엔 잘 먹고 푹 자는 게 먼저예요",
-      "vi": "Ngày khó khăn, ăn ngon ngủ kỹ trước đã",
-      "ref": "이미지 10번(쇼펜하우어로 표기, 원문 확인 안 됨)을 출처 없이 아이디어로. 사용자 제공 이미지 「지금 들어도 소름 돋는 철학자 10인 명언」(링크 미상)"
+      "ko": "살아 내느라 수고 많았어요",
+      "vi": "Vất vả cho bạn vì đã sống trọn từng ngày",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "월요일은 원래 무거워요. 커피만큼만 힘내요",
-      "vi": "Thứ Hai vốn nặng nề. Cố bằng một tách cà phê thôi",
-      "when": "mon"
+      "ko": "지금 잘 해내고 있어요",
+      "vi": "Bây giờ bạn đang làm rất tốt",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "이번 주도 정말 고생 많으셨어요",
-      "vi": "Tuần này bạn thật sự vất vả rồi",
-      "when": "fri"
+      "ko": "누군가를 챙긴 오늘, 충분히 잘했어요",
+      "vi": "Hôm nay đã chăm lo cho ai đó, bạn làm tốt lắm rồi",
+      "ref": "문구 검수 제안 (2026-12)"
     },
     {
-      "ko": "내일 걱정은 내일 해도 늦지 않아요",
-      "vi": "Chuyện mai để mai lo cũng chưa muộn",
-      "when": "night"
+      "ko": "비교는 잠시 멈춰요",
+      "vi": "Tạm dừng việc so sánh nhé",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "마음이 무거운 날엔 일찍 자도 돼요",
-      "vi": "Ngày lòng nặng trĩu, ngủ sớm cũng được",
-      "when": "night"
+      "ko": "자책하지 않아도 돼요",
+      "vi": "Không cần phải tự trách đâu",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "오늘 하루 끝. 이제 푹 쉬세요",
-      "vi": "Hết một ngày rồi. Nghỉ ngơi thật ngon nhé",
-      "when": "night"
+      "ko": "어쩔 수 없는 일은 흘러가게 둬요",
+      "vi": "Việc không thể làm gì, hãy để nó trôi đi",
+      "ref": "위로 키워드 500 (2026-12)"
     },
     {
-      "ko": "겨울은 지나가고, 봄은 꼭 와요",
-      "vi": "Mùa đông sẽ qua, mùa xuân chắc chắn đến",
-      "when": "winter"
+      "ko": "지난 후회는 놓아줘도 돼요",
+      "vi": "Có thể buông những hối tiếc đã qua",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "나에게 조금 더 너그러워져요",
+      "vi": "Hãy rộng lượng với mình hơn một chút",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "감정의 파도는 지나가게 둬요",
+      "vi": "Hãy để cơn sóng cảm xúc trôi qua",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "모든 걸 혼자 짊어지지 않아도 돼요",
+      "vi": "Không cần một mình gánh hết mọi thứ",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내 몫이 아닌 건 내려놓아요",
+      "vi": "Hãy đặt xuống những gì không phải phần mình",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "쉬는 데 죄책감 갖지 않아도 돼요",
+      "vi": "Nghỉ ngơi không cần thấy có lỗi",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내려놓는 것도 용기예요",
+      "vi": "Buông bỏ cũng là can đảm",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마음에도 쉼표가 필요해요",
+      "vi": "Lòng mình cũng cần một dấu phẩy",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "다 내려놓아도 괜찮은 밤이에요",
+      "vi": "Đêm nay buông hết cũng không sao",
+      "when": "night",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘은 짐을 조금 내려놓아도 돼요",
+      "vi": "Hôm nay đặt bớt gánh nặng xuống cũng được",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "슬퍼해도 돼요",
+      "vi": "Buồn cũng được mà",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "눈물은 약한 게 아니에요",
+      "vi": "Nước mắt không phải là yếu đuối",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "소중했기에 아픈 거예요",
+      "vi": "Đau vì điều đó đã từng quý giá",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "아픔을 숨기지 않아도 돼요",
+      "vi": "Không cần giấu nỗi đau đâu",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "울고 나면 마음이 조금 맑아져요",
+      "vi": "Khóc xong lòng sẽ trong hơn một chút",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "잃은 것을 견디는 데는 시간이 걸려요",
+      "vi": "Chịu đựng mất mát cần có thời gian",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "아픔을 인정하는 것도 용기예요",
+      "vi": "Thừa nhận nỗi đau cũng là can đảm",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "상처도 시간이 지나면 옅어져요",
+      "vi": "Vết thương rồi cũng nhạt dần theo thời gian",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "다시 웃을 날이 와요",
+      "vi": "Ngày bạn cười lại sẽ đến",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "하늘은 다시 맑게 개요",
+      "vi": "Bầu trời rồi sẽ trong xanh trở lại",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "닫힌 문도 다시 열려요",
+      "vi": "Cánh cửa đóng rồi cũng sẽ mở lại",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "창문이 밝아 오고 있어요",
+      "vi": "Ô cửa sổ đang sáng dần lên",
+      "when": "morning",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "틈 사이로 빛이 스며들어요",
+      "vi": "Ánh sáng đang len qua khe hở",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내일은 조금 더 따뜻할 거예요",
+      "vi": "Ngày mai sẽ ấm áp hơn một chút",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "긴 밤 뒤에도 아침은 와요",
+      "vi": "Sau đêm dài, buổi sáng rồi cũng đến",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "조용히 쉬어 가요",
+      "vi": "Hãy nghỉ ngơi thật yên tĩnh",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘은 푹 자요",
+      "vi": "Hôm nay hãy ngủ thật ngon",
+      "when": "night",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "따뜻한 물 한 잔 마셔요",
+      "vi": "Hãy uống một ly nước ấm",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "햇볕을 잠깐 쬐어요",
+      "vi": "Hãy tắm nắng một chút",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "숨 한 번 길게 쉬어 봐요",
+      "vi": "Thử hít một hơi thật dài nhé",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "잠시 휴대폰을 내려놓아요",
+      "vi": "Tạm đặt điện thoại xuống nhé",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "창밖을 가만히 바라봐요",
+      "vi": "Hãy lặng lẽ nhìn ra ngoài cửa sổ",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "아무것도 하지 않아도 되는 시간이에요",
+      "vi": "Đây là lúc không cần làm gì cả",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "따뜻한 밥 한 끼 챙겨 먹어요",
+      "vi": "Hãy ăn một bữa cơm ấm",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "바람 소리에 귀 기울여요",
+      "vi": "Hãy lắng nghe tiếng gió",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "주말은 쉼표처럼 보내요",
+      "vi": "Hãy để cuối tuần như một dấu phẩy",
+      "when": "weekend",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘은 여기까지만 해도 돼요",
+      "vi": "Hôm nay làm đến đây thôi cũng được",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "두려워도 괜찮아요",
+      "vi": "Sợ hãi cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "겁이 나도 한 걸음이면 돼요",
+      "vi": "Dù sợ, chỉ cần một bước thôi",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "답을 모른 채 서 있어도 괜찮아요",
+      "vi": "Đứng đó chưa có câu trả lời cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "용기는 두려움이 없는 게 아니에요",
+      "vi": "Can đảm không phải là không sợ hãi",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "낯선 변화도 결국 익숙해져요",
+      "vi": "Thay đổi xa lạ rồi cũng sẽ quen",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "불안한 숨을 천천히 골라요",
+      "vi": "Hãy điều hòa hơi thở bất an thật chậm",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "떨려도 괜찮아요, 천천히 숨 쉬어요",
+      "vi": "Run cũng không sao, cứ thở chậm thôi",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "흔들리는 날도 지나가요",
+      "vi": "Những ngày chênh vênh rồi cũng qua",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "불안은 조금씩 줄어들어요",
+      "vi": "Bất an sẽ vơi dần",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오해는 언젠가 풀릴 거예요",
+      "vi": "Hiểu lầm rồi sẽ có ngày được gỡ",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "거리를 두는 것도 건강한 일이에요",
+      "vi": "Giữ khoảng cách cũng là điều lành mạnh",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "나를 지키는 선을 그어도 돼요",
+      "vi": "Vạch ranh giới để bảo vệ mình cũng được",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "모두에게 사랑받지 않아도 돼요",
+      "vi": "Không cần được tất cả mọi người yêu quý",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "혼자 있는 시간도 편안할 수 있어요",
+      "vi": "Thời gian một mình cũng có thể bình yên",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마음을 알아주는 한 사람이면 충분해요",
+      "vi": "Chỉ cần một người hiểu lòng mình là đủ",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "눈치 보지 않아도 되는 자리가 있어요",
+      "vi": "Có một nơi không cần nhìn sắc mặt ai",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "말이 잘 안 통해도 조금만 기다려 봐요",
+      "vi": "Dù khó hiểu nhau, hãy chờ thêm một chút",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마음이 안 통하는 날도 괜찮아요",
+      "vi": "Có ngày không hiểu nhau cũng không sao",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "있는 그대로도 충분히 귀해요",
+      "vi": "Chỉ cần là chính mình đã đủ quý giá",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "쓸모로만 증명하지 않아도 돼요",
+      "vi": "Không cần chứng minh mình bằng sự hữu ích",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "성과가 없어도 충분히 가치 있어요",
+      "vi": "Dù chưa có thành quả, bạn vẫn rất có giá trị",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "앞으로 좋은 날이 더 많을 거예요",
+      "vi": "Phía trước sẽ còn nhiều ngày đẹp hơn",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘을 지나온 것만으로 충분해요",
+      "vi": "Chỉ cần đi qua được hôm nay là đủ rồi",
+      "ref": "위로 키워드 500 (2026-12), 다듬음"
+    },
+    {
+      "ko": "살아 내는 것 자체가 용기예요",
+      "vi": "Chỉ việc sống tiếp thôi đã là can đảm",
+      "ref": "위로 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "월요일은 천천히 시동 걸어도 돼요",
+      "vi": "Thứ Hai cứ khởi động từ từ cũng được",
+      "when": "mon",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "이번 주도 충분히 애썼어요",
+      "vi": "Tuần này bạn cũng đã cố gắng nhiều rồi",
+      "when": "fri",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "바다는 오늘도 제 속도로 출렁여요",
+      "vi": "Biển hôm nay vẫn dập dềnh theo nhịp của mình",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "밀물도 썰물도 다 지나가요",
+      "vi": "Nước lên hay nước xuống rồi cũng qua",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "대답은 내일 해도 괜찮아요",
+      "vi": "Để ngày mai trả lời cũng không sao",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "잘하지 않아도 되는 날이에요",
+      "vi": "Hôm nay là ngày không cần phải giỏi",
+      "ref": "문구 검수 제안 (2026-12)"
     }
   ],
   "growth": [
     {
-      "ko": "시작이 반이래요. 벌써 반은 오셨어요",
-      "vi": "Bắt đầu là được một nửa. Bạn đã đi nửa đường rồi"
+      "ko": "빈 종이에 첫 선을 그어 봐요",
+      "vi": "Hãy vẽ nét đầu tiên lên trang giấy trắng",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "오늘 한 걸음이면 충분해요",
-      "vi": "Hôm nay một bước là đủ"
+      "ko": "가벼운 발걸음으로 시작해요",
+      "vi": "Hãy bắt đầu bằng bước chân nhẹ nhàng",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "일단 5분만 해 봐요. 다음은 그때 생각해요",
-      "vi": "Cứ thử 5 phút đã. Sau đó tính tiếp"
+      "ko": "아침 창을 열듯 마음을 열어요",
+      "vi": "Hãy mở lòng như mở cửa sổ buổi sáng",
+      "when": "morning",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "어제보다 조금만 나아도 대단한 거예요",
-      "vi": "Hơn hôm qua một chút cũng là tuyệt rồi"
+      "ko": "작은 불씨 하나면 시작돼요",
+      "vi": "Chỉ cần một đốm lửa nhỏ là đủ để bắt đầu",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "작은 습관이 쌓이면 큰 힘이 돼요",
-      "vi": "Thói quen nhỏ tích lại thành sức mạnh lớn"
+      "ko": "운동화 끈을 차분히 묶어요",
+      "vi": "Hãy buộc dây giày thật bình tĩnh",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "완벽한 때는 없어요. 지금이 딱 좋아요",
-      "vi": "Không có lúc hoàn hảo. Bây giờ là vừa đẹp"
+      "ko": "첫 발은 가볍게 떼도 돼요",
+      "vi": "Bước đầu tiên nhấc nhẹ thôi cũng được",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "넘어진 게 아니라, 안 일어난 게 실패예요",
-      "vi": "Ngã không phải thất bại, không đứng dậy mới là thất bại",
-      "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"
+      "ko": "새 언어를 배우듯 설레 봐요",
+      "vi": "Hãy háo hức như khi học một ngôn ngữ mới",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "힘든 길이면 멈추지 말고 지나가요",
-      "vi": "Đường khó thì đừng dừng, cứ đi qua",
-      "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"
+      "ko": "문을 두드리는 것도 용기예요",
+      "vi": "Gõ cửa cũng là một sự can đảm",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "쉬고 싶을 때, 딱 한 번만 더 해 봐요",
-      "vi": "Khi muốn nghỉ, thử thêm đúng một lần nữa",
-      "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"
+      "ko": "작아도 선명한 시작이면 돼요",
+      "vi": "Khởi đầu nhỏ mà rõ ràng là được",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "운은 움직이는 사람에게 와요",
-      "vi": "May mắn đến với người chịu hành động",
-      "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"
+      "ko": "미뤄 둔 일의 첫 단추를 끼워요",
+      "vi": "Hãy cài chiếc cúc đầu tiên của việc đã trì hoãn",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "고민은 짧게, 한 걸음은 지금 바로요",
-      "vi": "Đắn đo ngắn thôi, bước một bước ngay bây giờ",
-      "ref": "idea inspired by 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk (own wording, no attribution)"
+      "ko": "매일 조금씩 깊어지고 있어요",
+      "vi": "Mỗi ngày bạn đang sâu sắc hơn một chút",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "어차피 한 번뿐인 인생, 명랑하게 가요",
-      "vi": "Đời chỉ một lần, cứ vui tươi mà đi",
-      "ref": "이미지 1번(니체로 표기, 원문 확인 안 됨)을 출처 없이 아이디어로. 사용자 제공 이미지 「지금 들어도 소름 돋는 철학자 10인 명언」(링크 미상)"
+      "ko": "느려도 선은 이어지고 있어요",
+      "vi": "Dù chậm, đường kẻ vẫn đang nối dài",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "할 수 있어요. 지금까지도 해 왔잖아요",
-      "vi": "Bạn làm được. Từ trước đến giờ bạn vẫn làm được mà"
+      "ko": "뿌리는 보이지 않는 곳에서 자라요",
+      "vi": "Rễ lớn lên ở nơi không ai thấy",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "오늘의 땀은 꼭 돌아와요",
-      "vi": "Mồ hôi hôm nay chắc chắn sẽ được đền đáp"
+      "ko": "계단은 한 칸씩 오르면 돼요",
+      "vi": "Cầu thang chỉ cần leo từng bậc",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "처음엔 누구나 서툴러요",
-      "vi": "Ai lúc đầu cũng vụng về"
+      "ko": "포기 대신 속도를 조절해요",
+      "vi": "Thay vì bỏ cuộc, hãy điều chỉnh tốc độ",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "포기하고 싶을 때가 거의 다 온 때예요",
-      "vi": "Lúc muốn bỏ cuộc là lúc sắp tới nơi rồi"
+      "ko": "한 걸음이 쌓여 산이 돼요",
+      "vi": "Từng bước chân chồng lên thành ngọn núi",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "실패는 끝이 아니라 연습이에요",
-      "vi": "Thất bại không phải kết thúc, chỉ là luyện tập"
+      "ko": "오늘도 제자리를 지켰어요",
+      "vi": "Hôm nay bạn cũng đã giữ vững vị trí",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "꾸준함은 결국 재능을 이겨요",
-      "vi": "Sự bền bỉ cuối cùng sẽ thắng tài năng"
+      "ko": "굽은 길은 돌아가도 괜찮아요",
+      "vi": "Đường quanh co, đi vòng cũng được",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "천천히 가도 멈추지만 않으면 돼요",
-      "vi": "Đi chậm cũng được, miễn là đừng dừng lại"
+      "ko": "오늘은 딱 한 걸음이면 돼요",
+      "vi": "Hôm nay chỉ cần đúng một bước thôi",
+      "ref": "문구 검수 제안 (2026-12)"
     },
     {
-      "ko": "잘하고 있어요. 조금만 더 가 봐요",
-      "vi": "Bạn đang làm tốt. Đi thêm chút nữa nhé"
+      "ko": "무릎 털고 다시 일어나요",
+      "vi": "Phủi đầu gối và đứng dậy lần nữa",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "당신의 노력, 누군가는 꼭 보고 있어요",
-      "vi": "Nỗ lực của bạn, chắc chắn có người đang thấy"
+      "ko": "한 번 빗나간 건 끝이 아니에요",
+      "vi": "Một lần trượt không phải là kết thúc",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "당신이 버틴 오늘이 누군가에겐 힘이 돼요",
-      "vi": "Ngày hôm nay bạn trụ vững là động lực cho ai đó"
+      "ko": "넘어진 자리에서 배운 게 있어요",
+      "vi": "Từ chỗ vấp ngã, ta đã học được điều gì đó",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "꿈은 크게, 오늘 할 일은 작게요",
-      "vi": "Ước mơ thì lớn, việc hôm nay thì nhỏ thôi"
+      "ko": "한 번 더 문을 두드려 봐요",
+      "vi": "Hãy gõ cửa thêm một lần nữa",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "비 온 뒤에 땅이 더 단단해져요",
-      "vi": "Sau cơn mưa, đất càng thêm vững"
+      "ko": "상처가 아문 자리는 더 단단해요",
+      "vi": "Chỗ vết thương lành lại thì vững hơn",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "오늘 아침, 첫 단추만 잘 끼워 봐요",
-      "vi": "Sáng nay, chỉ cần cài đúng chiếc cúc đầu tiên",
-      "when": "morning"
+      "ko": "미끄러져 봐야 균형을 배워요",
+      "vi": "Phải trượt chân mới học được thăng bằng",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "새로운 한 주, 가볍게 시작해 봐요",
-      "vi": "Tuần mới, hãy bắt đầu thật nhẹ nhàng",
-      "when": "mon"
+      "ko": "방향을 트는 것도 지혜예요",
+      "vi": "Đổi hướng cũng là khôn ngoan",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "한 주를 버틴 힘이면 뭐든 할 수 있어요",
-      "vi": "Sức đã trụ qua cả tuần thì việc gì cũng làm được",
-      "when": "fri"
+      "ko": "더 높이 뛰려고 무릎을 굽히는 중이에요",
+      "vi": "Đang co gối để nhảy cao hơn",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "내일의 나를 믿고 오늘은 푹 쉬어요",
-      "vi": "Tin vào mình ngày mai, hôm nay nghỉ ngơi đi",
-      "when": "night"
+      "ko": "한 번의 실패가 나를 정하지 않아요",
+      "vi": "Một lần thất bại không định nghĩa con người mình",
+      "ref": "격려 키워드 500 (2026-12)"
     },
     {
-      "ko": "새싹도 천천히 자라요. 우리도 그래요",
-      "vi": "Mầm non cũng lớn chậm. Chúng ta cũng vậy",
-      "when": "spring"
+      "ko": "아직 피지 않은 꽃망울이 있어요",
+      "vi": "Vẫn còn những nụ hoa chưa nở",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "아직 꺼내지 않은 카드가 있어요",
+      "vi": "Vẫn còn lá bài chưa lật",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "아직 오지 않은 좋은 날이 있어요",
+      "vi": "Vẫn còn những ngày đẹp chưa đến",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "더 큰 파도도 탈 수 있어요",
+      "vi": "Bạn có thể lướt cả những con sóng lớn hơn",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "수평선 너머가 기다리고 있어요",
+      "vi": "Phía bên kia đường chân trời đang chờ",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "작은 씨앗도 큰 나무를 품고 있어요",
+      "vi": "Hạt giống nhỏ cũng mang trong mình cây lớn",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "내일의 나는 더 단단할 거예요",
+      "vi": "Mình của ngày mai sẽ vững vàng hơn",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "반복할수록 손에 익어요",
+      "vi": "Càng lặp lại càng quen tay",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "물음표가 느낌표로 바뀌어요",
+      "vi": "Dấu hỏi đang thành dấu chấm than",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "낯선 단어도 곧 익숙해져요",
+      "vi": "Từ lạ rồi cũng sẽ sớm quen",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "모르는 건 당당하게 물어봐요",
+      "vi": "Điều chưa biết hãy mạnh dạn hỏi",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "스스로 찾은 답은 짜릿해요",
+      "vi": "Lời giải tự mình tìm ra thật phấn khích",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "어제보다 한 발 앞서 있어요",
+      "vi": "Bạn đang đi trước hôm qua một bước",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "연습을 거듭하니 여유가 생겨요",
+      "vi": "Luyện tập nhiều lần nên thấy thong thả hơn",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "쌓아 온 시간을 믿어요",
+      "vi": "Hãy tin vào thời gian bạn đã tích lũy",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "깊은 호흡으로 긴장을 내보내요",
+      "vi": "Hãy đẩy lo lắng ra bằng hơi thở sâu",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "떨림을 에너지로 바꿔요",
+      "vi": "Hãy biến sự run rẩy thành năng lượng",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "이 순간을 즐겨도 돼요",
+      "vi": "Tận hưởng khoảnh khắc này cũng được",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "차분하게 하나씩 풀어 가요",
+      "vi": "Hãy bình tĩnh giải quyết từng việc một",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마지막 한 문제까지 차근차근 해요",
+      "vi": "Hãy làm từng bước đến câu cuối cùng",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "오늘 최선을 다하면 돼요",
+      "vi": "Hôm nay chỉ cần cố hết sức là được",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "가슴 뛰게 하는 목표가 있어요",
+      "vi": "Bạn có mục tiêu khiến tim đập rộn ràng",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "마음속 불은 내가 지펴요",
+      "vi": "Ngọn lửa trong lòng do chính mình nhóm",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "목표에 한 걸음 더 가까워졌어요",
+      "vi": "Bạn đã gần mục tiêu thêm một bước",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "꿈을 위해 오늘 움직여요",
+      "vi": "Hãy hành động hôm nay vì giấc mơ",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "작은 성취가 힘을 더해 줘요",
+      "vi": "Thành tựu nhỏ tiếp thêm sức mạnh",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "낯선 환경에도 천천히 스며들어요",
+      "vi": "Hãy từ từ hòa vào môi trường xa lạ",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "익숙함을 떠나는 것도 용기예요",
+      "vi": "Rời khỏi sự quen thuộc cũng là can đảm",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "낯섦을 설렘으로 바꿔요",
+      "vi": "Hãy biến sự xa lạ thành háo hức",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "새 자리에서도 뿌리를 내려요",
+      "vi": "Hãy bén rễ ngay ở vị trí mới",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "새 페이지는 내가 넘겨요",
+      "vi": "Trang mới do chính mình lật",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "변해도 변치 않는 내가 있어요",
+      "vi": "Dù thay đổi, vẫn có một mình không đổi",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "함께 웃을 날을 믿어요",
+      "vi": "Mình tin vào ngày chúng ta cùng cười",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "함께 이룬 성취는 더 기뻐요",
+      "vi": "Thành tựu cùng nhau đạt được càng vui hơn",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "함께 자라는 길은 즐거워요",
+      "vi": "Con đường cùng nhau lớn lên thật vui",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "한마디가 서로를 일으켜 세워요",
+      "vi": "Một lời nói giúp nhau đứng dậy",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "나는 해낼 수 있다고 조용히 믿어요",
+      "vi": "Hãy lặng lẽ tin rằng mình làm được",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "해냈던 경험이 확신을 줘요",
+      "vi": "Những lần đã làm được cho ta niềm tin",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "나에게 따뜻하게 말해 줘요",
+      "vi": "Hãy nói với mình thật ấm áp",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "어떤 상황에서도 길은 있어요",
+      "vi": "Trong bất kỳ hoàn cảnh nào cũng có lối đi",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "길은 내가 만들 수 있어요",
+      "vi": "Con đường mình có thể tự tạo ra",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "나만의 속도를 지켜요",
+      "vi": "Hãy giữ tốc độ của riêng mình",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "나를 자랑스러워해도 돼요",
+      "vi": "Bạn có thể tự hào về mình",
+      "ref": "격려 키워드 500 (2026-12)"
+    },
+    {
+      "ko": "여기까지 온 길도 충분히 길어요",
+      "vi": "Quãng đường đã đi đến đây cũng đủ dài rồi",
+      "ref": "문구 검수 제안 (2026-12)"
+    },
+    {
+      "ko": "파도처럼 몇 번이고 다시 오면 돼요",
+      "vi": "Cứ như con sóng, quay lại bao nhiêu lần cũng được",
+      "ref": "문구 검수 제안 (2026-12)"
     }
   ],
   "quotes": [
@@ -524,14 +1566,6 @@
       "checked": true
     },
     {
-      "ko": "건강은 최고의 선물, 만족은 최고의 재산",
-      "vi": "Sức khỏe là quà lớn nhất, biết đủ là của cải lớn nhất",
-      "src_ko": "법구경",
-      "src_vi": "Kinh Pháp Cú",
-      "ref": "Dhammapada 204",
-      "checked": true
-    },
-    {
       "ko": "감사할 줄 아는 마음이 고귀한 마음이에요",
       "vi": "Biết ơn là dấu hiệu của tâm hồn cao quý",
       "src_ko": "이솝",
@@ -572,14 +1606,6 @@
       "checked": true
     },
     {
-      "ko": "만족하는 마음은 가난한 이도 부자로 만들어요",
-      "vi": "Sự hài lòng làm người nghèo thành giàu",
-      "src_ko": "프랭클린",
-      "src_vi": "Franklin",
-      "ref": "Poor Richard's Almanack 1749",
-      "checked": true
-    },
-    {
       "ko": "감사는 놀라움으로 두 배가 된 행복이에요",
       "vi": "Biết ơn là hạnh phúc nhân đôi bởi ngỡ ngàng",
       "src_ko": "체스터턴",
@@ -617,14 +1643,6 @@
       "src_ko": "한국 속담",
       "src_vi": "Tục ngữ Hàn",
       "ref": "proverb",
-      "checked": true
-    },
-    {
-      "ko": "땀은 피보다 싸요",
-      "vi": "Mồ hôi rẻ hơn máu",
-      "src_ko": "조지 패튼",
-      "src_vi": "George S. Patton",
-      "ref": "Patton, 'A pint of sweat will save a gallon of blood' (1944). seen in 지혜우물 쇼츠 https://www.youtube.com/shorts/w6u4qYxHQZk",
       "checked": true
     },
     {
@@ -741,27 +1759,11 @@
       "checked": true
     },
     {
-      "ko": "군자는 근심하지도 두려워하지도 않아요",
-      "vi": "Người quân tử không lo âu, cũng không sợ hãi",
-      "src_ko": "공자",
-      "src_vi": "Khổng Tử",
-      "ref": "論語 顔淵 12.4 君子不憂不懼. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
       "ko": "잃었다 말고, 돌려주었다고 말해 보세요",
       "vi": "Đừng nói 'tôi đã mất', hãy nói 'tôi đã trả lại'",
       "src_ko": "에픽테토스",
       "src_vi": "Epictetus",
       "ref": "Enchiridion 11. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
-      "ko": "없는 것보다 이미 가진 것의 귀함을 세어 봐요",
-      "vi": "Đừng tiếc điều không có, hãy đếm điều quý mình đang có",
-      "src_ko": "마르쿠스 아우렐리우스",
-      "src_vi": "Marcus Aurelius",
-      "ref": "Meditations 7.27. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
       "checked": true
     },
     {
@@ -781,27 +1783,11 @@
       "checked": true
     },
     {
-      "ko": "우정은 하늘이 주신 가장 좋은 선물이에요",
-      "vi": "Tình bạn là món quà đẹp nhất trời ban cho con người",
-      "src_ko": "키케로",
-      "src_vi": "Cicero",
-      "ref": "De Amicitia 20. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
       "ko": "친구는 천천히 고르고, 마음을 다해 믿어요",
       "vi": "Chọn bạn thì từ từ, đã chọn rồi thì tin trọn lòng",
       "src_ko": "세네카",
       "src_vi": "Seneca",
       "ref": "Epistulae 3.2. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
-      "ko": "그가 그였고, 내가 나였기 때문이에요",
-      "vi": "Vì người ấy là người ấy, và vì tôi là tôi",
-      "src_ko": "몽테뉴",
-      "src_vi": "Montaigne",
-      "ref": "Essais I.28 De l'amitié. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
       "checked": true
     },
     {
@@ -861,14 +1847,6 @@
       "checked": true
     },
     {
-      "ko": "만족을 모르는 것보다 큰 불행은 없어요",
-      "vi": "Không họa nào lớn bằng không biết đủ",
-      "src_ko": "노자",
-      "src_vi": "Lão Tử",
-      "ref": "道德經 46 禍莫大於不知足. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
       "ko": "물건값은 그걸 위해 내준 내 삶의 시간이에요",
       "vi": "Giá của một món đồ là phần đời ta đổi lấy nó",
       "src_ko": "소로",
@@ -882,14 +1860,6 @@
       "src_ko": "찰스 디킨스",
       "src_vi": "Charles Dickens",
       "ref": "David Copperfield ch.12 (Micawber). 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
-      "ko": "재물을 쌓기보다 재주 하나를 몸에 지녀요",
-      "vi": "Tích nghìn vàng không bằng có một nghề trong tay",
-      "src_ko": "안지추",
-      "src_vi": "Nhan Chi Thôi",
-      "ref": "顏氏家訓 勉學 積財千萬不如薄伎在身. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
       "checked": true
     },
     {
@@ -917,7 +1887,7 @@
       "checked": true
     },
     {
-      "ko": "함께 늙어가요, 가장 좋은 날은 아직 오지 않았어요",
+      "ko": "함께 늙어 가요, 가장 좋은 날은 아직 오지 않았어요",
       "vi": "Hãy cùng nhau già đi, điều tốt đẹp nhất vẫn chưa đến",
       "src_ko": "브라우닝",
       "src_vi": "Robert Browning",
@@ -975,14 +1945,6 @@
       "checked": true
     },
     {
-      "ko": "승리가 다 뭐예요, 견디는 게 전부예요",
-      "vi": "Ai nói đến chiến thắng? Vượt qua được là tất cả",
-      "src_ko": "릴케",
-      "src_vi": "Rilke",
-      "ref": "Requiem für Wolf Graf von Kalckreuth (1908). 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
       "ko": "가장 강한 두 전사는 인내와 시간이에요",
       "vi": "Hai chiến binh mạnh nhất là kiên nhẫn và thời gian",
       "src_ko": "톨스토이",
@@ -1007,36 +1969,11 @@
       "checked": true
     },
     {
-      "ko": "멈추지 않고 새기면 쇠와 돌에도 새겨져요",
-      "vi": "Khắc mãi không ngừng thì kim loại, đá cũng khắc được",
-      "src_ko": "순자",
-      "src_vi": "Tuân Tử",
-      "ref": "荀子 勸學 鍥而不舍 金石可鏤. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
       "ko": "샘이 나오기 전에 멈추면 우물을 버린 거예요",
       "vi": "Đào giếng chưa tới mạch mà bỏ, là bỏ cả giếng",
       "src_ko": "맹자",
       "src_vi": "Mạnh Tử",
       "ref": "孟子 盡心上 掘井九軔而不及泉. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
-      "ko": "추운 겨울이 와야 소나무의 푸름을 알아요",
-      "vi": "Trời lạnh rồi mới biết tùng bách xanh lâu tàn",
-      "src_ko": "공자",
-      "src_vi": "Khổng Tử",
-      "ref": "論語 子罕 9.28 歲寒然後知松柏之後彫. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true,
-      "when": "winter"
-    },
-    {
-      "ko": "한 삼태기를 더 붓는 것도 나예요",
-      "vi": "Đổ thêm một sọt đất nữa hay dừng lại, đều do ta",
-      "src_ko": "공자",
-      "src_vi": "Khổng Tử",
-      "ref": "論語 子罕 9.19 譬如為山. 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
       "checked": true
     },
     {
@@ -1056,28 +1993,11 @@
       "checked": true
     },
     {
-      "ko": "겨울이 오면, 봄도 멀지 않아요",
-      "vi": "Mùa đông đã đến, mùa xuân còn xa sao?",
-      "src_ko": "셸리",
-      "src_vi": "Shelley",
-      "ref": "Ode to the West Wind (1819). 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true,
-      "when": "winter"
-    },
-    {
       "ko": "용기는 두려움을 다스리는 거예요",
       "vi": "Can đảm là làm chủ nỗi sợ, không phải không sợ",
       "src_ko": "마크 트웨인",
       "src_vi": "Mark Twain",
       "ref": "Pudd'nhead Wilson ch.12 (1894). 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
-      "checked": true
-    },
-    {
-      "ko": "하늘을 우러러 한 점 부끄럼이 없기를",
-      "vi": "Ngước nhìn trời, mong không một chút hổ thẹn",
-      "src_ko": "윤동주",
-      "src_vi": "Yun Dong-ju",
-      "ref": "서시 (1941). 사용자 제공 「공감 명언 베스트 100선」(2026-12-12) 검토본",
       "checked": true
     },
     {

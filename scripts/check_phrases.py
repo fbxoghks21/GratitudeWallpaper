@@ -11,6 +11,7 @@ NAMES = {"gratitude": "감사인사", "comfort": "위로", "growth": "격려", "
 WHEN = {"morning", "day", "night", "mon", "fri", "weekend", "spring", "summer", "autumn", "winter"}
 KEYS = {"ko", "vi", "when", "src_ko", "src_vi", "ref", "checked"}
 MAX_KO, MAX_VI = 30, 70
+GOOD_KO = 24  # 명언 말고는 이보다 길면 경고만 해요 (화면에서 짧을수록 잘 읽혀요)
 
 errors, warns = [], []
 
@@ -43,6 +44,8 @@ for kind in KINDS:
             errors.append(where + "베트남어 번역이 비어 있어요")
         if len(ko) > MAX_KO:
             errors.append(where + f"한국어가 너무 길어요 ({len(ko)}자, 최대 {MAX_KO}자)")
+        elif kind != "quotes" and len(ko) > GOOD_KO:
+            warns.append(where + f"조금 길어요 ({len(ko)}자, {GOOD_KO}자 이하를 권해요)")
         if len(vi) > MAX_VI:
             errors.append(where + f"베트남어가 너무 길어요 ({len(vi)}자, 최대 {MAX_VI}자)")
         w = x.get("when")
