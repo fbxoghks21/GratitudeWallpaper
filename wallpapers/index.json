@@ -1105,6 +1105,141 @@
    "cat": "animal",
    "topic": "env",
    "style": "photo"
+  },
+  {
+   "id": "env_embroidery_earth",
+   "ko": "수놓은 지구, 숲과 공장",
+   "vi": "Trái Đất thêu chỉ: một nửa rừng xanh, một nửa nhà máy",
+   "file": "env_embroidery_earth.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_makie_microplastic",
+   "ko": "금가루 같은 미세플라스틱 바다",
+   "vi": "Biển vi nhựa lấp lánh như bột vàng",
+   "file": "env_makie_microplastic.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_zellige_split",
+   "ko": "맑은 바다와 막힌 바다 모자이크",
+   "vi": "Khảm gạch: biển trong và biển nghẹt rác",
+   "file": "env_zellige_split.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_pencil_bottle_forest",
+   "ko": "유리병 속에서 자라는 숲",
+   "vi": "Khu rừng nhỏ mọc trong chai thủy tinh bỏ đi",
+   "file": "env_pencil_bottle_forest.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_glasseye_mask",
+   "ko": "마스크 너머 별을 보는 소녀",
+   "vi": "Cô bé đeo khẩu trang ngước nhìn sao qua bầu trời mờ khói",
+   "file": "env_glasseye_mask.jpg",
+   "cat": "anime",
+   "topic": "env",
+   "style": "anime"
+  },
+  {
+   "id": "env_watercolor_river",
+   "ko": "맑은 강에 번지는 폐수",
+   "vi": "Dòng sông trong dần bị nước thải loang đục",
+   "file": "env_watercolor_river.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_pixel_city",
+   "ko": "매연 도시의 작은 나무",
+   "vi": "Cái cây nhỏ giữa thành phố khói bụi",
+   "file": "env_pixel_city.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_batik_forest",
+   "ko": "그루터기 사이 새싹",
+   "vi": "Chồi non mọc giữa những gốc cây bị chặt",
+   "file": "env_batik_forest.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_oilpastel_whale",
+   "ko": "비닐봉지와 함께 헤엄치는 고래",
+   "vi": "Cá voi bơi giữa những túi nilon",
+   "file": "env_oilpastel_whale.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_minhwa_tiger",
+   "ko": "매연 속 마스크 쓴 까치호랑이",
+   "vi": "Hổ và chim ác là đeo khẩu trang giữa khói bụi",
+   "file": "env_minhwa_tiger.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_najeon_coral",
+   "ko": "살아 있는 산호와 하얗게 바랜 산호",
+   "vi": "Rạn san hô: một nửa rực rỡ, một nửa bạc trắng",
+   "file": "env2_najeon_coral.jpg",
+   "cat": "najeon",
+   "topic": "env",
+   "style": "najeon"
+  },
+  {
+   "id": "env2_inkwash_drought",
+   "ko": "갈라진 강바닥의 새싹 하나",
+   "vi": "Một mầm non trên lòng sông nứt nẻ",
+   "file": "env2_inkwash_drought.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_stainedglass_wildfire",
+   "ko": "산불을 피해 달아나는 사슴과 새",
+   "vi": "Hươu và chim cùng chạy khỏi cháy rừng",
+   "file": "env2_stainedglass_wildfire.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_papercut_flood",
+   "ko": "녹는 빙하와 잠긴 바닷가 마을",
+   "vi": "Sông băng tan và làng ven biển chìm trong nước",
+   "file": "env2_papercut_flood.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_photo_landfill",
+   "ko": "쓰레기 산 위의 갈매기와 맑은 하늘",
+   "vi": "Hải âu trên núi rác và một khoảng trời xanh",
+   "file": "env2_photo_landfill.jpg",
+   "cat": "photo",
+   "topic": "env",
+   "style": "photo"
   }
  ]
 }
