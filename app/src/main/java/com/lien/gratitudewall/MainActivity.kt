@@ -128,6 +128,18 @@ class MainActivity : Activity() {
             "cat_anime" to "✨ 애니",
             "cat_live" to "🌊 라이브",
             "cat_simple" to "🌿 심플",
+            "cat_travel" to "🏯 여행·명소",
+            "cat_space" to "🌌 우주",
+            "cat_pattern" to "🏺 전통 문양",
+            "cat_flower" to "🌸 꽃·식물",
+            "cat_scenery" to "🌅 풍경",
+            "cat_people" to "🙂 사람",
+            "cat_env" to "🌍 환경",
+            "style_all" to "전체",
+            "style_photo" to "📷 사진",
+            "style_art" to "🎨 그림",
+            "style_najeon" to "🐚 자개",
+            "style_anime" to "✨ 애니",
             "soon" to "이 카테고리는 곧 새 배경이 올라와요",
             "nowBg" to "지금 배경: %s · 카테고리를 눌러 골라 보세요",
             "tileCount" to "%d장",
@@ -245,6 +257,18 @@ class MainActivity : Activity() {
             "cat_anime" to "✨ Hoạt hình",
             "cat_live" to "🌊 Động",
             "cat_simple" to "🌿 Đơn giản",
+            "cat_travel" to "🏯 Du lịch",
+            "cat_space" to "🌌 Vũ trụ",
+            "cat_pattern" to "🏺 Hoa văn",
+            "cat_flower" to "🌸 Hoa & cây",
+            "cat_scenery" to "🌅 Phong cảnh",
+            "cat_people" to "🙂 Con người",
+            "cat_env" to "🌍 Môi trường",
+            "style_all" to "Tất cả",
+            "style_photo" to "📷 Ảnh",
+            "style_art" to "🎨 Tranh",
+            "style_najeon" to "🐚 Khảm xà cừ",
+            "style_anime" to "✨ Hoạt hình",
             "soon" to "Sắp có hình nền mới trong mục này",
             "nowBg" to "Đang chọn: %s · Chạm vào mục để chọn hình",
             "tileCount" to "%d hình",
@@ -312,7 +336,8 @@ class MainActivity : Activity() {
     private var tab = TAB_TODAY                 // 아래 탭: today / bg / phrase / share
     private val tabHistory = ArrayDeque<String>()   // 뒤로가기로 하나씩 돌아갈 탭 순서
     private var lastBackAt = 0L                 // 첫 화면에서 뒤로가기를 두 번 눌러야 나가요
-    private var bgCat = "best"                  // 배경 탭에서 고른 카테고리
+    private var bgCat = "best"                  // 배경 탭에서 고른 주제
+    private var bgStyle = "all"                 // 배경 탭에서 고른 화풍 (all = 전체)
     private var applyCounts: Map<String, Int>? = null   // BEST 정렬용 (이번 주 적용 수, 숫자는 안 보여요)
     private var countsAsked = false
     private var weekPosts: List<Community.Post>? = null // 나눔 탭: 이번 주 공감 1위
@@ -322,7 +347,9 @@ class MainActivity : Activity() {
     private var newComments = 0
     private var pendingApply = false
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (오늘 탭 미리보기를 이 문장으로)
-    private val cats = listOf("best", "photo", "art", "najeon", "anime", "animal", "simple")
+    /** 위쪽 주제 칩 (배경이 없는 주제는 숨겨요). 아래 작은 줄은 화풍 */
+    private val cats = listOf("best", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env")
+    private val styles = listOf("all", "photo", "art", "najeon", "anime")
     private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
     }
@@ -547,11 +574,24 @@ class MainActivity : Activity() {
         col.addView(label(s("bgSub"), 13f, MUTED), full(top = 4))
 
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        cats.filter { Backgrounds.inCat(it).isNotEmpty() }.forEach { key -> chips.addView(catChip(key), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) }) }
+        cats.filter { Backgrounds.inTopic(it).isNotEmpty() }.forEach { key -> chips.addView(catChip(key), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) }) }
         col.addView(HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             addView(chips)
         }, full(top = 12))
+
+        // 화풍 줄: 이 주제 안에 있는 화풍만 보여요 (하나뿐이면 줄을 숨겨요)
+        val inTopic = Backgrounds.inTopic(bgCat)
+        val shownStyles = styles.filter { it == "all" || inTopic.any { b -> b.style == it } }
+        if (bgStyle !in shownStyles) bgStyle = "all"
+        if (shownStyles.size > 2) {
+            val styleRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            shownStyles.forEach { key -> styleRow.addView(styleChip(key), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(4) }) }
+            col.addView(HorizontalScrollView(this).apply {
+                isHorizontalScrollBarEnabled = false
+                addView(styleRow)
+            }, full(top = 6))
+        }
 
         if (bgCat == "best" && !countsAsked) {
             countsAsked = true
@@ -563,7 +603,7 @@ class MainActivity : Activity() {
             }
         }
         val counts = applyCounts
-        val items = Backgrounds.inCat(bgCat).let { list ->
+        val items = Backgrounds.inTopic(bgCat, bgStyle).let { list ->
             if (bgCat == "best" && counts != null) list.sortedByDescending { counts[it.id] ?: 0 } else list
         }
         if (bgCat == "best" && counts != null) col.addView(label("⭐ " + s("bestSort"), 13f, ACCENT, bold = true), full(top = 10))
@@ -597,6 +637,25 @@ class MainActivity : Activity() {
         setOnClickListener {
             if (bgCat != key) {
                 bgCat = key
+                bgStyle = "all"
+                build()
+            }
+        }
+    }
+
+    /** 화풍 줄의 작은 글자 버튼 (고른 것만 초록 글씨에 밑줄 느낌의 연한 바탕) */
+    private fun styleChip(key: String) = TextView(this).apply {
+        text = s("style_" + key)
+        textSize = 13f
+        gravity = Gravity.CENTER
+        minHeight = dp(36)
+        setPadding(dp(10), dp(4), dp(10), dp(4))
+        val on = key == bgStyle
+        setTextColor(if (on) ACCENT else MUTED)
+        if (on) { typeface = Typeface.DEFAULT_BOLD; background = rounded(Color.parseColor("#E3EEE8"), dp(14).toFloat()) }
+        setOnClickListener {
+            if (bgStyle != key) {
+                bgStyle = key
                 build()
             }
         }
