@@ -1654,6 +1654,114 @@
    "cat": "art",
    "topic": "future",
    "style": "art"
+  },
+  {
+   "id": "fut_sea_oil_icebear",
+   "ko": "얼음이 돌아온 바다의 북극곰 모녀",
+   "vi": "Gấu Bắc Cực mẹ con trên biển băng đã trở lại",
+   "file": "fut_sea_oil_icebear.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_sea_batik_turtle",
+   "ko": "바다로 가는 아기 거북들",
+   "vi": "Những chú rùa con bò ra biển",
+   "file": "fut_sea_batik_turtle.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_sea_stainedglass_tide",
+   "ko": "밀물과 썰물로 불 밝히는 마을",
+   "vi": "Làng ven biển thắp sáng nhờ thủy triều",
+   "file": "fut_sea_stainedglass_tide.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_space_photo_earthrise",
+   "ko": "달 기지 창밖으로 떠오르는 지구",
+   "vi": "Trái Đất mọc ngoài cửa sổ trạm mặt trăng",
+   "file": "fut_space_photo_earthrise.jpg",
+   "cat": "photo",
+   "topic": "future",
+   "style": "photo"
+  },
+  {
+   "id": "fut_space_najeon_station",
+   "ko": "별빛 속을 도는 우주 정거장",
+   "vi": "Trạm vũ trụ xoay giữa ánh sao",
+   "file": "fut_space_najeon_station.jpg",
+   "cat": "najeon",
+   "topic": "future",
+   "style": "najeon"
+  },
+  {
+   "id": "fut_space_anime_mars_garden",
+   "ko": "화성 정원에 핀 첫 꽃",
+   "vi": "Bông hoa đầu tiên trong khu vườn sao Hỏa",
+   "file": "fut_space_anime_mars_garden.jpg",
+   "cat": "anime",
+   "topic": "future",
+   "style": "anime"
+  },
+  {
+   "id": "fut_space_pixel_elevator",
+   "ko": "바다에서 하늘로 뻗은 우주 엘리베이터",
+   "vi": "Thang máy vũ trụ vươn từ biển lên trời",
+   "file": "fut_space_pixel_elevator.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_space_inkwash_moon",
+   "ko": "달 위에서 바라본 지구",
+   "vi": "Trái Đất nhìn từ mặt trăng",
+   "file": "fut_space_inkwash_moon.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_space_papercut_debris",
+   "ko": "우주 쓰레기를 치우는 청소선",
+   "vi": "Tàu nhỏ dọn rác vũ trụ",
+   "file": "fut_space_papercut_debris.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_space_minhwa_rabbit",
+   "ko": "달 기지 옆 방아 찧는 토끼",
+   "vi": "Thỏ giã gạo bên trạm mặt trăng",
+   "file": "fut_space_minhwa_rabbit.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_space_oilpastel_stars",
+   "ko": "지붕 위에서 별을 보는 가족",
+   "vi": "Gia đình ngắm sao trên mái nhà",
+   "file": "fut_space_oilpastel_stars.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_nature_photo_rewild",
+   "ko": "숲이 된 옛 고속도로와 사슴",
+   "vi": "Con đường cũ thành rừng và đàn hươu",
+   "file": "fut_nature_photo_rewild.jpg",
+   "cat": "photo",
+   "topic": "future",
+   "style": "photo"
   }
  ]
 }
