@@ -1438,6 +1438,276 @@
    "cat": "art",
    "topic": "future",
    "style": "art"
+  },
+  {
+   "id": "fut_city_papercut_layers",
+   "ko": "하늘·땅·땅속으로 나뉜 미래 도시",
+   "vi": "Lát cắt thành phố tương lai: trời, đất và lòng đất",
+   "file": "fut_city_papercut_layers.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_city_oil_dome",
+   "ko": "뜨거운 하늘 아래 투명 돔 속 공원",
+   "vi": "Công viên dưới mái vòm giữa bầu trời nóng bỏng",
+   "file": "fut_city_oil_dome.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_city_minhwa_tiger",
+   "ko": "미래 도시 숲길을 걷는 호랑이와 까치",
+   "vi": "Hổ và chim ác là dạo trên lối rừng thành phố tương lai",
+   "file": "fut_city_minhwa_tiger.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_city_stainedglass_tower",
+   "ko": "바람개비와 덩굴이 감은 녹색 탑",
+   "vi": "Tòa tháp xanh quấn dây leo và chong chóng",
+   "file": "fut_city_stainedglass_tower.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_watercolor_grandma",
+   "ko": "멀리 있는 가족과 함께하는 저녁 식탁",
+   "vi": "Bữa tối cùng gia đình ở xa",
+   "file": "fut_life_watercolor_grandma.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_anime_robot",
+   "ko": "돌봄 로봇과 화분에 물 주는 아이",
+   "vi": "Em bé cùng robot nhỏ tưới cây",
+   "file": "fut_life_anime_robot.jpg",
+   "cat": "anime",
+   "topic": "future",
+   "style": "anime"
+  },
+  {
+   "id": "fut_life_pencil_school",
+   "ko": "숲속 나무 아래의 학교",
+   "vi": "Lớp học dưới gốc cây trong rừng",
+   "file": "fut_life_pencil_school.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_photo_elder",
+   "ko": "손주에게 씨앗 심기를 알려 주는 할아버지",
+   "vi": "Ông dạy cháu cách gieo hạt",
+   "file": "fut_life_photo_elder.jpg",
+   "cat": "photo",
+   "topic": "future",
+   "style": "photo"
+  },
+  {
+   "id": "fut_life_pixel_home",
+   "ko": "풍차와 텃밭이 있는 작은 집",
+   "vi": "Ngôi nhà nhỏ với cối xay gió và vườn rau",
+   "file": "fut_life_pixel_home.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_najeon_lantern",
+   "ko": "명절 밤하늘의 빛나는 등불",
+   "vi": "Những chiếc đèn lồng sáng trên bầu trời đêm lễ hội",
+   "file": "fut_life_najeon_lantern.jpg",
+   "cat": "najeon",
+   "topic": "future",
+   "style": "najeon"
+  },
+  {
+   "id": "fut_life_oilpastel_quiet",
+   "ko": "비 오는 날 둘러앉아 이야기하는 가족",
+   "vi": "Gia đình quây quần trò chuyện ngày mưa",
+   "file": "fut_life_oilpastel_quiet.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_inkwash_walk",
+   "ko": "안개 낀 아침 산책길의 노부부",
+   "vi": "Đôi vợ chồng già dạo bước buổi sáng sương mù",
+   "file": "fut_life_inkwash_walk.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_papercut_market",
+   "ko": "서로 고쳐 주고 나누는 동네 장터",
+   "vi": "Phiên chợ nơi mọi người sửa và chia sẻ cho nhau",
+   "file": "fut_life_papercut_market.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_life_batik_dance",
+   "ko": "광장에서 함께 춤추는 사람들",
+   "vi": "Mọi người cùng nhảy múa ở quảng trường",
+   "file": "fut_life_batik_dance.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_photo_vertical",
+   "ko": "건물 안에서 자라는 채소 농장",
+   "vi": "Nông trại rau trong tòa nhà",
+   "file": "fut_food_photo_vertical.jpg",
+   "cat": "photo",
+   "topic": "future",
+   "style": "photo"
+  },
+  {
+   "id": "fut_food_watercolor_table",
+   "ko": "텃밭에서 막 딴 채소로 차린 밥상",
+   "vi": "Mâm cơm từ rau vừa hái ở vườn",
+   "file": "fut_food_watercolor_table.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_minhwa_seaweed",
+   "ko": "바닷속 해초 밭을 돌보는 해녀",
+   "vi": "Hải nữ chăm sóc cánh đồng rong biển",
+   "file": "fut_food_minhwa_seaweed.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_anime_bento",
+   "ko": "옥상 농장에서 키운 도시락",
+   "vi": "Hộp cơm từ nông trại sân thượng",
+   "file": "fut_food_anime_bento.jpg",
+   "cat": "anime",
+   "topic": "future",
+   "style": "anime"
+  },
+  {
+   "id": "fut_food_pencil_seedvault",
+   "ko": "눈 덮인 산속 씨앗 금고",
+   "vi": "Kho hạt giống trong núi tuyết",
+   "file": "fut_food_pencil_seedvault.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_pixel_kitchen",
+   "ko": "남은 음식을 거름으로 바꾸는 부엌",
+   "vi": "Căn bếp biến thức ăn thừa thành phân bón",
+   "file": "fut_food_pixel_kitchen.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_oil_drywheat",
+   "ko": "메마른 밭과 푸른 밭 사이의 농부",
+   "vi": "Người nông dân giữa ruộng khô và ruộng xanh",
+   "file": "fut_food_oil_drywheat.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_najeon_rice",
+   "ko": "달빛 아래 계단식 논",
+   "vi": "Ruộng bậc thang dưới ánh trăng",
+   "file": "fut_food_najeon_rice.jpg",
+   "cat": "najeon",
+   "topic": "future",
+   "style": "najeon"
+  },
+  {
+   "id": "fut_food_stainedglass_bees",
+   "ko": "꿀벌이 돌아온 과수원",
+   "vi": "Vườn cây nơi đàn ong đã trở lại",
+   "file": "fut_food_stainedglass_bees.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_food_papercut_share",
+   "ko": "모두가 음식을 나누는 마을 잔치",
+   "vi": "Bữa tiệc làng nơi mọi người chia sẻ thức ăn",
+   "file": "fut_food_papercut_share.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_sea_photo_reef",
+   "ko": "다시 심은 산호가 자라는 바다",
+   "vi": "Biển nơi san hô được trồng lại đang lớn lên",
+   "file": "fut_sea_photo_reef.jpg",
+   "cat": "photo",
+   "topic": "future",
+   "style": "photo"
+  },
+  {
+   "id": "fut_sea_najeon_whales",
+   "ko": "조용해진 바다의 고래 가족",
+   "vi": "Gia đình cá voi giữa đại dương yên tĩnh",
+   "file": "fut_sea_najeon_whales.jpg",
+   "cat": "najeon",
+   "topic": "future",
+   "style": "najeon"
+  },
+  {
+   "id": "fut_sea_watercolor_sail",
+   "ko": "바람과 해로 가는 돛단배 화물선",
+   "vi": "Tàu chở hàng chạy bằng gió và nắng",
+   "file": "fut_sea_watercolor_sail.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_sea_anime_cleanup",
+   "ko": "바다 쓰레기를 모으는 로봇 배",
+   "vi": "Thuyền robot nhặt rác trên biển",
+   "file": "fut_sea_anime_cleanup.jpg",
+   "cat": "anime",
+   "topic": "future",
+   "style": "anime"
+  },
+  {
+   "id": "fut_sea_inkwash_island",
+   "ko": "작아진 섬 위의 등대",
+   "vi": "Ngọn hải đăng trên hòn đảo nhỏ dần",
+   "file": "fut_sea_inkwash_island.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_sea_pixel_underwater",
+   "ko": "바닷속 연구 기지의 둥근 창",
+   "vi": "Ô cửa tròn của trạm nghiên cứu dưới biển",
+   "file": "fut_sea_pixel_underwater.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
   }
  ]
 }
