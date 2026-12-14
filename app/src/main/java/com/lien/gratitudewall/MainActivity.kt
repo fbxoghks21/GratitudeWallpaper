@@ -451,7 +451,8 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.WHITE)
             setPadding(0, dp(6), 0, dp(8))
         }
-        listOf(TAB_TODAY to "☀️", TAB_BG to "🖼️", TAB_PHRASE to "♡", TAB_SHARE to "🌊").forEach { (key, icon) ->
+        listOf(TAB_TODAY to R.drawable.ic_tab_today, TAB_BG to R.drawable.ic_tab_bg,
+            TAB_PHRASE to R.drawable.ic_tab_phrase, TAB_SHARE to R.drawable.ic_tab_share).forEach { (key, icon) ->
             val on = key == tab
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -462,7 +463,11 @@ class MainActivity : Activity() {
                     goTab(key)
                 }
             }
-            item.addView(label(icon, 20f, if (on) ACCENT else MUTED).apply { gravity = Gravity.CENTER })
+            // 이모지 대신 아이콘 그림 (폰마다 모양이 같아요). 고른 탭은 초록, 나머지는 회색
+            item.addView(ImageView(this).apply {
+                setImageResource(icon)
+                setColorFilter(if (on) ACCENT else MUTED)
+            }, LinearLayout.LayoutParams(dp(24), dp(24)))
             item.addView(label(s("tab_$key") + if (key == TAB_SHARE && newComments > 0) " •" else "", 12f, if (on) ACCENT else MUTED, bold = on).apply { gravity = Gravity.CENTER })
             bar.addView(item, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         }
