@@ -495,7 +495,7 @@ class MainActivity : Activity() {
 
         // 담기·다른 문장·배경 바꾸기 버튼은 뺐어요: 그림을 누르면 다른 문장, 배경은 배경 탭, 담기는 문장 탭에서
 
-        // 누르는 큰 버튼은 이거 하나 (금색). 받은 배경이면 광고 없이, 아니면 광고 5번을 채워 받아요
+        // 누르는 큰 버튼은 이거 하나 (금색). 받은 배경이면 광고 없이, 아니면 광고 AD_GOAL번을 채워 받아요
         val bgId = Prefs.bgId(this)
         if (bgId in Prefs.saved(this)) {
             col.addView(button(s("applyFree"), GOLD) { applyLiveWallpaper(phrase) }, full(top = 16))
@@ -504,7 +504,7 @@ class MainActivity : Activity() {
             val p = Prefs.adProgress(this, bgId)
             col.addView(button(s("live"), GOLD) { watchAdForBg(bgId) }, full(top = 16))
             col.addView(label(s("adNote").format(Prefs.AD_GOAL), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
-            col.addView(label("●".repeat(p) + "○".repeat(Prefs.AD_GOAL - p) + "  $p/${Prefs.AD_GOAL}", 15f, GOLD, bold = true)
+            if (Prefs.AD_GOAL > 1) col.addView(label("●".repeat(p) + "○".repeat(Prefs.AD_GOAL - p) + "  $p/${Prefs.AD_GOAL}", 15f, GOLD, bold = true)
                 .apply { gravity = Gravity.CENTER }, full(top = 2))
         }
 
