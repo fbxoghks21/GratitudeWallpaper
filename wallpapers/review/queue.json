@@ -1341,6 +1341,71 @@
    "ref": "2026-12-13 리엔 요청: 우주를 다양한 기법으로 표현",
    "prompt": "Korean folk painting (minhwa) style artwork of a red sun and a white moon together in a deep blue night sky with small stars and stylized auspicious swirling clouds, flat mineral pigments on hanji",
    "published": "2026-12-14"
+  },
+  {
+   "no": 99,
+   "id": "env_najeon_bottles",
+   "ko": "자개빛 파도 속 페트병과 물고기 (나전칠기)",
+   "vi": "Chai nhựa trôi giữa sóng xà cừ và đàn cá (sơn mài khảm xà cừ)",
+   "file": "review/20261214_env_najeon_bottles.jpg",
+   "cat": "najeon",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경오염 메시지를 지금까지 쓴 그림 기법으로 표현",
+   "prompt": "Korean najeon mother-of-pearl lacquerware artwork. On a glossy black lacquer background, swirling ocean waves made of iridescent mother-of-pearl inlay, with several plastic bottles (no labels) floating among the waves, rendered in the same shimmering inlay, and a small school of mother-of-pearl fish swimming between the bottles. One small green sprout of hope on a wave crest."
+  },
+  {
+   "no": 100,
+   "id": "env_bluewhite_smoke",
+   "ko": "청화백자 붓질로 그린 공장 연기가 덮은 하늘",
+   "vi": "Khói nhà máy cuộn phủ bầu trời, nét cọ gốm men lam",
+   "file": "review/20261214_env_bluewhite_smoke.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경오염 메시지를 지금까지 쓴 그림 기법으로 표현",
+   "prompt": "Korean/Chinese blue-and-white porcelain painting style, cobalt blue brushwork on creamy white porcelain glaze texture. Tall factory chimneys at the lower part of the scene release thick smoke that swirls in large decorative cloud scrolls and covers the sky, hiding the sun. In one small corner the sky is clearing with a few birds and a tiny blossoming branch as hope."
+  },
+  {
+   "no": 101,
+   "id": "env_stainedglass_turtle",
+   "ko": "비닐봉지를 해파리로 착각한 바다거북 (스테인드글라스)",
+   "vi": "Rùa biển nhầm túi ni lông là sứa (kính màu)",
+   "file": "review/20261214_env_stainedglass_turtle.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경오염 메시지를 지금까지 쓴 그림 기법으로 표현",
+   "prompt": "stained glass window artwork with bold black lead lines and glowing jewel-toned glass. A sea turtle swims upward toward a translucent plastic bag drifting in the blue water, mistaking it for a jellyfish; a few real jellyfish glow far away. Light rays from the surface. Deep dark blue water at the bottom."
+  },
+  {
+   "no": 102,
+   "id": "env_papercut_ocean",
+   "ko": "깊은 바다에 쌓인 플라스틱과 위쪽 맑은 물고기 떼 (종이오림)",
+   "vi": "Rác nhựa dưới đáy biển và đàn cá nơi nước trong (cắt giấy nhiều lớp)",
+   "file": "review/20261214_env_papercut_ocean.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경오염 메시지를 지금까지 쓴 그림 기법으로 표현",
+   "prompt": "layered paper-cut art, many layers of cut paper with soft shadows and depth. Upper part: clear turquoise water with a bright school of fish and sunlight. Lower deep layers: piles of plastic waste (bottles, bags, cups without labels) stacked in the dark seabed layers. A single small seaweed sprout growing among the waste."
+  },
+  {
+   "no": 103,
+   "id": "env_inkwash_haze",
+   "ko": "회색 스모그에 잠긴 산과 도시, 흐릿한 해 (수묵화)",
+   "vi": "Núi và thành phố chìm trong khói bụi, mặt trời mờ (tranh thủy mặc)",
+   "file": "review/20261214_env_inkwash_haze.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경오염 메시지를 지금까지 쓴 그림 기법으로 표현",
+   "prompt": "traditional East Asian ink wash painting (sumi-e) on rice paper. Layered mountains and a modern city skyline submerged in thick grey smog, a dim pale sun barely visible through the haze. One small figure under a tiny tree with fresh green leaves as hope. Soft ink gradients, empty misty lower area."
   }
  ]
 }
