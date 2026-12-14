@@ -135,6 +135,7 @@ class MainActivity : Activity() {
             "cat_scenery" to "🌅 풍경",
             "cat_people" to "🙂 사람",
             "cat_env" to "🌍 환경",
+            "cat_future" to "🔭 미래",
             "style_all" to "전체",
             "style_photo" to "📷 사진",
             "style_art" to "🎨 그림",
@@ -264,6 +265,7 @@ class MainActivity : Activity() {
             "cat_scenery" to "🌅 Phong cảnh",
             "cat_people" to "🙂 Con người",
             "cat_env" to "🌍 Môi trường",
+            "cat_future" to "🔭 Tương lai",
             "style_all" to "Tất cả",
             "style_photo" to "📷 Ảnh",
             "style_art" to "🎨 Tranh",
@@ -348,7 +350,7 @@ class MainActivity : Activity() {
     private var pendingApply = false
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (오늘 탭 미리보기를 이 문장으로)
     /** 위쪽 주제 칩 (배경이 없는 주제는 숨겨요). 아래 작은 줄은 화풍 */
-    private val cats = listOf("best", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env")
+    private val cats = listOf("best", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env", "future")
     private val styles = listOf("all", "photo", "art", "najeon", "anime")
     private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
