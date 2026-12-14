@@ -16,14 +16,14 @@ val firebaseApiKey: String =
 
 android {
     namespace = "com.lien.gratitudewall"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.lien.gratitudewall"
         minSdk = 29
-        targetSdk = 34
-        versionCode = 34
-        versionName = "3.4"
+        targetSdk = 36
+        versionCode = 35
+        versionName = "3.5"
         buildConfigField("String", "FIREBASE_API_KEY", "\"$firebaseApiKey\"")
     }
     buildFeatures { buildConfig = true }
@@ -38,9 +38,23 @@ android {
                 keyPassword = "android"
             }
         }
+        // Play 스토어에 올리는 출시용(업로드) 키. 키 파일과 비밀번호는 저장소에 넣지 않고
+        // GitHub Actions Secret(RELEASE_KEYSTORE_B64, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD)에서 받아요.
+        create("release") {
+            val ks = file("release.keystore")
+            if (ks.exists()) {
+                storeFile = ks
+                storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: localProps.getProperty("RELEASE_STORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: localProps.getProperty("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: localProps.getProperty("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            if (file("release.keystore").exists()) signingConfig = signingConfigs.getByName("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
