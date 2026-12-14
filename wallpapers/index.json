@@ -1240,6 +1240,150 @@
    "cat": "photo",
    "topic": "env",
    "style": "photo"
+  },
+  {
+   "id": "env2_anime_pot",
+   "ko": "매연 도시 앞, 화분을 안은 아이",
+   "vi": "Em bé ôm chậu cây trước thành phố khói bụi",
+   "file": "env2_anime_pot.jpg",
+   "cat": "anime",
+   "topic": "env",
+   "style": "anime"
+  },
+  {
+   "id": "env2_animal_seal",
+   "ko": "플라스틱 고리를 풀어 주는 손",
+   "vi": "Đôi tay gỡ vòng nhựa cho chú hải cẩu",
+   "file": "env2_animal_seal.jpg",
+   "cat": "photo",
+   "topic": "env",
+   "style": "photo"
+  },
+  {
+   "id": "env2_minhwa_sunmoon",
+   "ko": "달아오른 지구를 걱정하는 해와 달",
+   "vi": "Mặt trời và mặt trăng lo lắng cho Trái Đất nóng lên",
+   "file": "env2_minhwa_sunmoon.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_pencil_bee",
+   "ko": "시든 꽃밭에 남은 꿀벌 한 마리",
+   "vi": "Chú ong cuối cùng giữa vườn hoa héo",
+   "file": "env2_pencil_bee.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_pixel_flooded",
+   "ko": "물에 잠긴 거리를 건너는 가족",
+   "vi": "Gia đình chèo thuyền qua phố ngập nước",
+   "file": "env2_pixel_flooded.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_batik_orangutan",
+   "ko": "마지막 나무를 안은 오랑우탄",
+   "vi": "Đười ươi ôm cái cây cuối cùng",
+   "file": "env2_batik_orangutan.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env2_oilpastel_lightpollution",
+   "ko": "도시 불빛에 가려진 별, 산 위의 은하수",
+   "vi": "Ánh đèn thành phố che sao, dải Ngân Hà trên núi",
+   "file": "env2_oilpastel_lightpollution.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env3_photo_sunken_city",
+   "ko": "2100년, 바다에 잠긴 도시",
+   "vi": "Năm 2100, thành phố chìm trong biển",
+   "file": "env3_photo_sunken_city.jpg",
+   "cat": "photo",
+   "topic": "env",
+   "style": "photo"
+  },
+  {
+   "id": "env3_inkwash_glacier",
+   "ko": "2100년, 눈이 사라진 산",
+   "vi": "Năm 2100, ngọn núi không còn tuyết",
+   "file": "env3_inkwash_glacier.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env3_najeon_dead_reef",
+   "ko": "2100년, 하얗게 텅 빈 산호 바다",
+   "vi": "Năm 2100, rạn san hô trắng xóa và trống vắng",
+   "file": "env3_najeon_dead_reef.jpg",
+   "cat": "najeon",
+   "topic": "env",
+   "style": "najeon"
+  },
+  {
+   "id": "env3_anime_heat",
+   "ko": "2100년, 폭염 속 텅 빈 놀이터",
+   "vi": "Năm 2100, sân chơi vắng lặng giữa nắng nóng",
+   "file": "env3_anime_heat.jpg",
+   "cat": "anime",
+   "topic": "env",
+   "style": "anime"
+  },
+  {
+   "id": "env3_papercut_desert",
+   "ko": "2100년, 사막이 된 논밭과 허수아비",
+   "vi": "Năm 2100, cánh đồng thành sa mạc và bù nhìn",
+   "file": "env3_papercut_desert.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env3_pixel_migration",
+   "ko": "2100년, 높은 땅으로 떠나는 사람들",
+   "vi": "Năm 2100, mọi người rời đến vùng đất cao",
+   "file": "env3_pixel_migration.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env3_oil_arctic",
+   "ko": "2100년, 얼음 없는 북극 바다의 북극곰",
+   "vi": "Năm 2100, gấu Bắc Cực giữa biển không băng",
+   "file": "env3_oil_arctic.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env3_minhwa_garden",
+   "ko": "2100년, 꽃 없는 정원의 까치",
+   "vi": "Năm 2100, chim ác là trong khu vườn không hoa",
+   "file": "env3_minhwa_garden.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env3_watercolor_hope",
+   "ko": "지금 바꾸면 만날 수 있는 2100년",
+   "vi": "Năm 2100 ta có thể gặp nếu thay đổi từ hôm nay",
+   "file": "env3_watercolor_hope.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
   }
  ]
 }
