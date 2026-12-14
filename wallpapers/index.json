@@ -7,7 +7,9 @@
    "file": "jeju_sunrise.jpg",
    "cat": "photo",
    "best": true,
-   "free": true
+   "free": true,
+   "topic": "scenery",
+   "style": "photo"
   },
   {
    "id": "jeju_haenyeo",
@@ -15,7 +17,9 @@
    "vi": "Haenyeo Jeju",
    "file": "jeju_haenyeo.jpg",
    "cat": "photo",
-   "best": true
+   "best": true,
+   "topic": "people",
+   "style": "photo"
   },
   {
    "id": "jeju_seongsan",
@@ -24,14 +28,18 @@
    "file": "jeju_seongsan.jpg",
    "cat": "photo",
    "best": true,
-   "free": true
+   "free": true,
+   "topic": "scenery",
+   "style": "photo"
   },
   {
    "id": "jeju_hallabong",
    "ko": "제주 한라봉",
    "vi": "Hallabong Jeju",
    "file": "jeju_hallabong.jpg",
-   "cat": "photo"
+   "cat": "photo",
+   "topic": "flower",
+   "style": "photo"
   },
   {
    "id": "paint_camellia",
@@ -40,7 +48,9 @@
    "file": "paint_camellia.jpg",
    "cat": "art",
    "best": true,
-   "free": true
+   "free": true,
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "paint_canola",
@@ -48,14 +58,18 @@
    "vi": "Đồi hoa cải vàng",
    "file": "paint_canola.jpg",
    "cat": "art",
-   "free": true
+   "free": true,
+   "topic": "scenery",
+   "style": "art"
   },
   {
    "id": "paint_basalt_waves",
    "ko": "현무암 파도",
    "vi": "Sóng và đá bazan",
    "file": "paint_basalt_waves.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
   },
   {
    "id": "paint_oreum_sunset",
@@ -63,7 +77,9 @@
    "vi": "Hoàng hôn trên đồi Oreum",
    "file": "paint_oreum_sunset.jpg",
    "cat": "art",
-   "best": true
+   "best": true,
+   "topic": "scenery",
+   "style": "art"
   },
   {
    "id": "paint_palm_sunset",
@@ -71,7 +87,9 @@
    "vi": "Hoàng hôn hàng dừa",
    "file": "paint_palm_sunset.jpg",
    "cat": "art",
-   "best": true
+   "best": true,
+   "topic": "scenery",
+   "style": "art"
   },
   {
    "id": "paint_jejuma",
@@ -80,7 +98,9 @@
    "file": "paint_jejuma.jpg",
    "cat": "animal",
    "best": true,
-   "free": true
+   "free": true,
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "paint_dolphins",
@@ -89,35 +109,45 @@
    "file": "paint_dolphins.jpg",
    "cat": "animal",
    "best": true,
-   "free": true
+   "free": true,
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "paint_roe_deer",
    "ko": "한라산 노루",
    "vi": "Hoẵng núi Hallasan",
    "file": "paint_roe_deer.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "paint_black_pig",
    "ko": "제주 흑돼지",
    "vi": "Heo đen Jeju",
    "file": "paint_black_pig.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "paint_fairy_pitta",
    "ko": "팔색조",
    "vi": "Chim đuôi cụt tám màu",
    "file": "paint_fairy_pitta.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "paint_black_cattle",
    "ko": "제주 흑우",
    "vi": "Bò đen Jeju",
    "file": "paint_black_cattle.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "paint_haenyeo",
@@ -125,91 +155,117 @@
    "vi": "Haenyeo lặn biển",
    "file": "paint_haenyeo.jpg",
    "cat": "art",
-   "best": true
+   "best": true,
+   "topic": "people",
+   "style": "art"
   },
   {
    "id": "anime_baby_bunny",
    "ko": "토끼옷 아기",
    "vi": "Em bé áo thỏ",
    "file": "anime_baby_bunny.jpg",
-   "cat": "anime"
+   "cat": "anime",
+   "topic": "people",
+   "style": "anime"
   },
   {
    "id": "animal_puppy_scarf",
    "ko": "목도리 강아지",
    "vi": "Cún con quàng khăn",
    "file": "animal_puppy_scarf.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "anime"
   },
   {
    "id": "animal_kitten_teacup",
    "ko": "찻잔 아기 고양이",
    "vi": "Mèo con trong tách trà",
    "file": "animal_kitten_teacup.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "anime"
   },
   {
    "id": "anime_plant_succulent",
    "ko": "반려 다육이",
    "vi": "Cây sen đá dễ thương",
    "file": "anime_plant_succulent.jpg",
-   "cat": "anime"
+   "cat": "anime",
+   "topic": "flower",
+   "style": "anime"
   },
   {
    "id": "art_poster_child",
    "ko": "코발트 단발 아이",
    "vi": "Bé tóc xanh ôm gấu",
    "file": "art_poster_child.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "people",
+   "style": "art"
   },
   {
    "id": "art_poster_puppy",
    "ko": "파란 목도리 강아지",
    "vi": "Cún khăn xanh",
    "file": "art_poster_puppy.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "art_poster_kitten",
    "ko": "빨간 찻잔 고양이",
    "vi": "Mèo con tách đỏ",
    "file": "art_poster_kitten.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "art_poster_succulent",
    "ko": "파란 화분 다육이",
    "vi": "Sen đá chậu xanh",
    "file": "art_poster_succulent.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "photo_runner_woman_sunrise",
    "ko": "해 뜨는 바닷길 러너",
    "vi": "Chạy bộ lúc bình minh",
    "file": "photo_runner_woman_sunrise.jpg",
-   "cat": "photo"
+   "cat": "photo",
+   "topic": "people",
+   "style": "photo"
   },
   {
    "id": "photo_jump_man_sunset",
    "ko": "노을 능선 점프",
    "vi": "Bật nhảy trên đỉnh núi",
    "file": "photo_jump_man_sunset.jpg",
-   "cat": "photo"
+   "cat": "photo",
+   "topic": "people",
+   "style": "photo"
   },
   {
    "id": "photo_xmas_village",
    "ko": "크리스마스 이브 눈 마을",
    "vi": "Làng tuyết đêm Giáng sinh",
    "file": "photo_xmas_village.jpg",
-   "cat": "photo"
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
   },
   {
    "id": "art_snow_cabin",
    "ko": "눈 숲속 오두막",
    "vi": "Căn nhà gỗ trong rừng tuyết",
    "file": "art_snow_cabin.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
   },
   {
    "id": "anime_cocoa_window",
@@ -217,49 +273,63 @@
    "vi": "Ca cacao bên cửa sổ tuyết",
    "file": "anime_cocoa_window.jpg",
    "cat": "anime",
-   "free": true
+   "free": true,
+   "topic": "scenery",
+   "style": "anime"
   },
   {
    "id": "animal_snow_fox",
    "ko": "눈 속 붉은 여우",
    "vi": "Cáo đỏ trong tuyết",
    "file": "animal_snow_fox.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "animal",
+   "style": "photo"
   },
   {
    "id": "art_pencil_baby",
    "ko": "색연필 토끼옷 아기",
    "vi": "Em bé áo thỏ (bút chì màu)",
    "file": "art_pencil_baby.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "people",
+   "style": "art"
   },
   {
    "id": "art_pencil_puppy",
    "ko": "색연필 목도리 강아지",
    "vi": "Cún con quàng khăn (bút chì màu)",
    "file": "art_pencil_puppy.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "art_pencil_kitten",
    "ko": "색연필 찻잔 고양이",
    "vi": "Mèo con tách trà (bút chì màu)",
    "file": "art_pencil_kitten.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "art_pencil_succulent",
    "ko": "색연필 반려 다육이",
    "vi": "Sen đá dễ thương (bút chì màu)",
    "file": "art_pencil_succulent.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "photo_yoga_woman_cliff",
    "ko": "절벽 위 요가",
    "vi": "Yoga trên vách đá",
    "file": "photo_yoga_woman_cliff.jpg",
-   "cat": "photo"
+   "cat": "photo",
+   "topic": "people",
+   "style": "photo"
   },
   {
    "id": "art_najeon_mugunghwa",
@@ -267,546 +337,702 @@
    "vi": "Hoa Mugunghwa khảm xà cừ",
    "file": "art_najeon_mugunghwa.jpg",
    "cat": "najeon",
-   "free": true
+   "free": true,
+   "topic": "flower",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_crane",
    "ko": "자개 학과 소나무",
    "vi": "Hạc và thông khảm xà cừ",
    "file": "art_najeon_crane.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "animal",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_tiger",
    "ko": "자개 까치호랑이",
    "vi": "Hổ và chim ác là khảm xà cừ",
    "file": "art_najeon_tiger.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "animal",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_phoenix",
    "ko": "자개 봉황과 모란",
    "vi": "Phượng hoàng và mẫu đơn khảm xà cừ",
    "file": "art_najeon_phoenix.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "animal",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_moonjar",
    "ko": "자개 달항아리",
    "vi": "Bình trăng khảm xà cừ",
    "file": "art_najeon_moonjar.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "pattern",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_palace",
    "ko": "자개 경회루",
    "vi": "Lầu Gyeonghoeru khảm xà cừ",
    "file": "art_najeon_palace.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "travel",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_vn_lotus",
    "ko": "자개 베트남 연꽃",
    "vi": "Hoa sen khảm xà cừ",
    "file": "art_najeon_vn_lotus.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "flower",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_vn_halong",
    "ko": "자개 하롱베이",
    "vi": "Vịnh Hạ Long khảm xà cừ",
    "file": "art_najeon_vn_halong.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "travel",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_vn_aodai",
    "ko": "자개 아오자이 여인",
    "vi": "Thiếu nữ áo dài khảm xà cừ",
    "file": "art_najeon_vn_aodai.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "people",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_vn_hoian",
    "ko": "자개 호이안 등불 거리",
    "vi": "Phố đèn lồng Hội An khảm xà cừ",
    "file": "art_najeon_vn_hoian.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "travel",
+   "style": "najeon"
   },
   {
    "id": "art_najeon_vn_turtle",
    "ko": "자개 호안끼엠 거북탑",
    "vi": "Tháp Rùa Hồ Gươm khảm xà cừ",
    "file": "art_najeon_vn_turtle.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "animal",
+   "style": "najeon"
   },
   {
    "id": "craft_vn_dongho_buffalo",
    "ko": "동호 목판화 물소 탄 아이",
    "vi": "Tranh Đông Hồ: em bé cưỡi trâu",
    "file": "craft_vn_dongho_buffalo.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "craft_vn_dongho_carp",
    "ko": "동호 목판화 잉어 안은 아이",
    "vi": "Tranh Đông Hồ: em bé ôm cá chép",
    "file": "craft_vn_dongho_carp.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "art_najeon_vn_terrace",
    "ko": "자개 베트남 계단식 논",
    "vi": "Ruộng bậc thang khảm xà cừ",
    "file": "art_najeon_vn_terrace.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "travel",
+   "style": "najeon"
   },
   {
    "id": "craft_kr_minhwa_chaekgado",
    "ko": "민화 책가도",
    "vi": "Tranh dân gian Hàn: kệ sách",
    "file": "craft_kr_minhwa_chaekgado.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_kr_minhwa_peony",
    "ko": "민화 모란도",
    "vi": "Tranh dân gian Hàn: hoa mẫu đơn",
    "file": "craft_kr_minhwa_peony.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "craft_kr_dancheong",
    "ko": "단청 처마",
    "vi": "Hoa văn Dancheong mái chùa",
    "file": "craft_kr_dancheong.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_kr_jogakbo",
    "ko": "조각보",
    "vi": "Jogakbo – vải ghép Hàn Quốc",
    "file": "craft_kr_jogakbo.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_jp_maki_e",
    "ko": "마키에 학과 단풍",
    "vi": "Maki-e: hạc và lá phong",
    "file": "craft_jp_maki_e.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "craft_cn_blue_white",
    "ko": "청화백자 문양",
    "vi": "Gốm hoa lam Trung Hoa",
    "file": "craft_cn_blue_white.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_cn_jianzhi",
    "ko": "전지 종이오림",
    "vi": "Cắt giấy Trung Hoa",
    "file": "craft_cn_jianzhi.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_tr_iznik",
    "ko": "이즈닉 타일 튤립",
    "vi": "Gạch men Iznik hoa tulip",
    "file": "craft_tr_iznik.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "craft_in_madhubani",
    "ko": "마두바니 공작새",
    "vi": "Tranh Madhubani: chim công",
    "file": "craft_in_madhubani.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "craft_nl_delft",
    "ko": "델프트 블루 풍차",
    "vi": "Gốm Delft xanh: cối xay gió",
    "file": "craft_nl_delft.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "craft_mx_talavera",
    "ko": "탈라베라 도자기 문양",
    "vi": "Gốm Talavera Mexico",
    "file": "craft_mx_talavera.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_ua_petrykivka",
    "ko": "페트리킵카 꽃그림",
    "vi": "Tranh hoa Petrykivka",
    "file": "craft_ua_petrykivka.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "craft_kr_celadon",
    "ko": "고려청자 상감 학",
    "vi": "Gốm men ngọc Goryeo khảm hạc",
    "file": "craft_kr_celadon.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
   },
   {
    "id": "craft_ir_miniature",
    "ko": "페르시아 미니어처 정원",
    "vi": "Tranh tiểu họa Ba Tư: khu vườn",
    "file": "craft_ir_miniature.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_ma_zellige",
    "ko": "모로코 젤리즈 타일",
    "vi": "Gạch Zellige Maroc",
    "file": "craft_ma_zellige.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_vn_sonmai_eggshell",
    "ko": "썬마이 계란껍질 옻칠",
    "vi": "Sơn mài khảm vỏ trứng",
    "file": "craft_vn_sonmai_eggshell.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "pattern",
+   "style": "najeon"
   },
   {
    "id": "craft_id_batik",
    "ko": "인도네시아 바틱",
    "vi": "Vải Batik Indonesia",
    "file": "craft_id_batik.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_pe_textile",
    "ko": "페루 안데스 직물",
    "vi": "Dệt Andes Peru",
    "file": "craft_pe_textile.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "scape_kr_najeon_seoul",
    "ko": "자개 경복궁 달밤",
    "vi": "Cảnh Phúc Cung đêm trăng khảm xà cừ",
    "file": "scape_kr_najeon_seoul.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "travel",
+   "style": "najeon"
   },
   {
    "id": "scape_kr_minhwa_jeju",
    "ko": "민화 성산일출봉",
    "vi": "Tranh dân gian: núi Seongsan Ilchulbong",
    "file": "scape_kr_minhwa_jeju.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_kr_jogakbo_busan",
    "ko": "조각보 감천문화마을",
    "vi": "Jogakbo: làng văn hóa Gamcheon Busan",
    "file": "scape_kr_jogakbo_busan.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_kr_celadon_gyeongju",
    "ko": "청자 상감 불국사",
    "vi": "Gốm men ngọc: chùa Bulguksa",
    "file": "scape_kr_celadon_gyeongju.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_vn_dongho_hanoi",
    "ko": "동호 목판화 호안끼엠",
    "vi": "Tranh Đông Hồ: Hồ Gươm",
    "file": "scape_vn_dongho_hanoi.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_vn_sonmai_hue",
    "ko": "썬마이 후에 왕궁",
    "vi": "Sơn mài: Kinh thành Huế",
    "file": "scape_vn_sonmai_hue.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "travel",
+   "style": "najeon"
   },
   {
    "id": "scape_jp_makie_fuji",
    "ko": "마키에 후지산",
    "vi": "Maki-e: núi Phú Sĩ",
    "file": "scape_jp_makie_fuji.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_cn_bluewhite_guilin",
    "ko": "청화백자 구이린",
    "vi": "Gốm hoa lam: Quế Lâm",
    "file": "scape_cn_bluewhite_guilin.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_cn_jianzhi_beijing",
    "ko": "전지 자금성",
    "vi": "Cắt giấy: Tử Cấm Thành",
    "file": "scape_cn_jianzhi_beijing.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_tr_iznik_istanbul",
    "ko": "이즈닉 이스탄불",
    "vi": "Gạch Iznik: Istanbul",
    "file": "scape_tr_iznik_istanbul.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_in_madhubani_tajmahal",
    "ko": "마두바니 타지마할",
    "vi": "Tranh Madhubani: Taj Mahal",
    "file": "scape_in_madhubani_tajmahal.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_nl_delft_amsterdam",
    "ko": "델프트 블루 암스테르담",
    "vi": "Gốm Delft: Amsterdam",
    "file": "scape_nl_delft_amsterdam.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_mx_talavera_guanajuato",
    "ko": "탈라베라 과나후아토",
    "vi": "Gốm Talavera: Guanajuato",
    "file": "scape_mx_talavera_guanajuato.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_ua_petrykivka_carpathian",
    "ko": "페트리킵카 카르파티아",
    "vi": "Petrykivka: núi Carpathian",
    "file": "scape_ua_petrykivka_carpathian.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_ma_zellige_chefchaouen",
    "ko": "젤리즈 셰프샤우엔",
    "vi": "Gạch Zellige: Chefchaouen",
    "file": "scape_ma_zellige_chefchaouen.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_ir_miniature_isfahan",
    "ko": "페르시아 미니어처 이스파한",
    "vi": "Tiểu họa Ba Tư: Isfahan",
    "file": "scape_ir_miniature_isfahan.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_id_batik_bali",
    "ko": "바틱 발리",
    "vi": "Batik: Bali",
    "file": "scape_id_batik_bali.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "scape_pe_textile_machupicchu",
    "ko": "안데스 직물 마추픽추",
    "vi": "Dệt Andes: Machu Picchu",
    "file": "scape_pe_textile_machupicchu.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
   },
   {
    "id": "craft_pt_azulejo",
    "ko": "포르투갈 아줄레주",
    "vi": "Gạch Azulejo Bồ Đào Nha",
    "file": "craft_pt_azulejo.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_ru_khokhloma",
    "ko": "러시아 호흘로마",
    "vi": "Khokhloma Nga",
    "file": "craft_ru_khokhloma.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_pl_wycinanki",
    "ko": "폴란드 비치난키 종이오림",
    "vi": "Cắt giấy Wycinanki Ba Lan",
    "file": "craft_pl_wycinanki.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_jp_kintsugi",
    "ko": "일본 킨츠기 찻사발",
    "vi": "Bát trà Kintsugi Nhật Bản",
    "file": "craft_jp_kintsugi.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_no_rosemaling",
    "ko": "노르웨이 로즈말링 꽃 상자",
    "vi": "Hộp gỗ vẽ hoa Rosemaling Na Uy",
    "file": "craft_no_rosemaling.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "craft_th_benjarong",
    "ko": "태국 벤자롱 도자기",
    "vi": "Gốm Benjarong Thái Lan",
    "file": "craft_th_benjarong.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_kr_hwagak",
    "ko": "한국 화각공예 십장생 함",
    "vi": "Hộp sừng vẽ Hwagak Hàn Quốc",
    "file": "craft_kr_hwagak.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "craft_kr_embroidery",
    "ko": "한국 전통 자수 모란과 나비",
    "vi": "Thêu truyền thống Hàn Quốc: mẫu đơn và bướm",
    "file": "craft_kr_embroidery.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "craft_cn_cloisonne",
    "ko": "중국 칠보 연꽃 넝쿨",
    "vi": "Men lam Cảnh Thái Trung Quốc: dây sen",
    "file": "craft_cn_cloisonne.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   },
   {
    "id": "craft_in_blockprint",
    "ko": "인도 목판 날염 면직물",
    "vi": "Vải in khuôn gỗ Ấn Độ",
    "file": "craft_in_blockprint.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "pattern",
+   "style": "art"
   },
   {
    "id": "space_najeon_milkyway",
    "ko": "자개 나전칠기 은하수와 별자리",
    "vi": "Dải Ngân Hà khảm xà cừ sơn mài",
    "file": "space_najeon_milkyway.jpg",
-   "cat": "najeon"
+   "cat": "najeon",
+   "topic": "space",
+   "style": "najeon"
   },
   {
    "id": "space_bluewhite_nebula",
    "ko": "청화백자 소용돌이 성운",
    "vi": "Tinh vân xoáy vẽ men lam gốm trắng",
    "file": "space_bluewhite_nebula.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_stainedglass_solar",
    "ko": "스테인드글라스 태양계",
    "vi": "Hệ Mặt Trời kính màu",
    "file": "space_stainedglass_solar.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_papercut_rocket",
    "ko": "종이오림 깊은 우주와 작은 로켓",
    "vi": "Vũ trụ cắt giấy nhiều lớp và tên lửa nhỏ",
    "file": "space_papercut_rocket.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_inkwash_moon",
    "ko": "수묵화 큰 달과 별자리",
    "vi": "Trăng lớn và chòm sao tranh thủy mặc",
    "file": "space_inkwash_moon.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_photo_galaxy",
    "ko": "나선 은하와 별빛",
    "vi": "Thiên hà xoắn ốc và ánh sao",
    "file": "space_photo_galaxy.jpg",
-   "cat": "photo"
+   "cat": "photo",
+   "topic": "space",
+   "style": "photo"
   },
   {
    "id": "space_anime_meteor",
    "ko": "언덕 위에서 보는 유성우",
    "vi": "Ngắm mưa sao băng trên đồi",
    "file": "space_anime_meteor.jpg",
-   "cat": "anime"
+   "cat": "anime",
+   "topic": "space",
+   "style": "anime"
   },
   {
    "id": "space_animal_cat_astronaut",
    "ko": "달 위의 우주복 고양이",
    "vi": "Mèo phi hành gia trên Mặt Trăng",
    "file": "space_animal_cat_astronaut.jpg",
-   "cat": "animal"
+   "cat": "animal",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_embroidery_constellation",
    "ko": "금실 자수 별자리 지도",
    "vi": "Bản đồ chòm sao thêu chỉ vàng",
    "file": "space_embroidery_constellation.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_makie_crescent",
    "ko": "마키에 금가루 초승달과 별",
    "vi": "Trăng lưỡi liềm và sao sơn mài rắc vàng Maki-e",
    "file": "space_makie_crescent.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_zellige_planets",
    "ko": "모로코 젤리즈 타일 행성들",
    "vi": "Những hành tinh bằng gạch khảm zellige Maroc",
    "file": "space_zellige_planets.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_pencil_planets",
    "ko": "색연필로 그린 행성과 별",
    "vi": "Hành tinh và ngôi sao vẽ bằng bút chì màu",
    "file": "space_pencil_planets.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_glasseye_girl",
    "ko": "유리구슬 눈의 소녀와 별빛 우주",
    "vi": "Cô gái với đôi mắt như bi thủy tinh ngước nhìn vũ trụ đầy sao",
    "file": "space_glasseye_girl.jpg",
-   "cat": "anime"
+   "cat": "anime",
+   "topic": "space",
+   "style": "anime"
   },
   {
    "id": "space_watercolor_aurora",
    "ko": "수채화 번짐 오로라와 별하늘",
    "vi": "Cực quang và trời sao bằng màu nước loang",
    "file": "space_watercolor_aurora.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_pixel_station",
    "ko": "픽셀아트 우주정거장과 지구",
    "vi": "Trạm vũ trụ và Trái Đất phong cách pixel art",
    "file": "space_pixel_station.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_batik_eclipse",
    "ko": "바틱 무늬 일식과 별",
    "vi": "Nhật thực và ngôi sao họa tiết batik Indonesia",
    "file": "space_batik_eclipse.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_oilpastel_earthrise",
    "ko": "오일 파스텔 지구돋이",
    "vi": "Trái Đất mọc nhìn từ Mặt Trăng bằng sáp dầu",
    "file": "space_oilpastel_earthrise.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   },
   {
    "id": "space_minhwa_sunmoon",
    "ko": "민화풍 해와 달, 별과 구름",
    "vi": "Mặt trời, mặt trăng, sao và mây theo phong cách dân họa Hàn Quốc",
    "file": "space_minhwa_sunmoon.jpg",
-   "cat": "art"
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   }
  ]
 }

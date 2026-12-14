@@ -17,6 +17,8 @@ class Bg(
     val cat: String = "simple",     // photo / art / anime / animal / simple
     val best: Boolean = false,      // BEST 탭에 보일지
     val free: Boolean = true,       // 광고 없이 바로 쓸 수 있는 기본 배경인지 (기본 그림은 모두 무료)
+    val topic: String = "scenery",  // 주제: animal / travel / space / pattern / flower / scenery / people / env
+    val style: String = "art",      // 화풍: photo / art / najeon / anime
     val draw: (Canvas, Float, Float) -> Unit
 ) {
     fun name(lang: String) = if (lang == "vi") vi else ko
@@ -87,6 +89,11 @@ object Backgrounds {
         get() = RemoteWalls.bgs.ifEmpty { builtIn }
 
     /** 카테고리별 배경 (best = 추천 표시된 것) */
+    /** 배경 탭: 주제 칩(best 포함) + 화풍 줄(all 이면 거르지 않음) */
+    fun inTopic(topic: String, style: String = "all"): List<Bg> =
+        (if (topic == "best") all.filter { it.best } else all.filter { it.topic == topic })
+            .filter { style == "all" || it.style == style }
+
     fun inCat(key: String): List<Bg> = when (key) {
         "all" -> all
         "best" -> all.filter { it.best }
