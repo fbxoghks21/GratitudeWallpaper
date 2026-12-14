@@ -16,6 +16,7 @@ class Bg(
     private val vi: String,
     val cat: String = "simple",     // photo / art / anime / animal / simple
     val best: Boolean = false,      // BEST 탭에 보일지
+    val free: Boolean = true,       // 광고 없이 바로 쓸 수 있는 기본 배경인지 (기본 그림은 모두 무료)
     val draw: (Canvas, Float, Float) -> Unit
 ) {
     fun name(lang: String) = if (lang == "vi") vi else ko

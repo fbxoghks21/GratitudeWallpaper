@@ -77,6 +77,8 @@ object Prefs {
         sp(ctx).edit().putStringSet("marked_$kind", marked(ctx, kind) + id).apply()
 
     /** 광고를 보고 보관함에 담은 배경 */
+    /** 광고 없이 쓸 수 있는 배경인지: 기본(무료) 배경이거나 이미 받아서 보관함에 있는 배경 */
+    fun owns(ctx: Context, bg: Bg): Boolean = bg.free || bg.id in saved(ctx)
     fun saved(ctx: Context): Set<String> = sp(ctx).getStringSet("saved_bgs", emptySet()) ?: emptySet()
     /** 보관함 순서 (최근에 담은 것이 앞). 개수 제한 없음 */
     fun savedOrdered(ctx: Context): List<String> {
