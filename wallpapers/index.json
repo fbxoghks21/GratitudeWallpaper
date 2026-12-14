@@ -1033,6 +1033,78 @@
    "cat": "art",
    "topic": "space",
    "style": "art"
+  },
+  {
+   "id": "env_najeon_bottles",
+   "ko": "자개빛 파도 속 페트병과 물고기 (나전칠기)",
+   "vi": "Chai nhựa trôi giữa sóng xà cừ và đàn cá (sơn mài khảm xà cừ)",
+   "file": "env_najeon_bottles.jpg",
+   "cat": "najeon",
+   "topic": "env",
+   "style": "najeon"
+  },
+  {
+   "id": "env_bluewhite_smoke",
+   "ko": "청화백자 붓질로 그린 공장 연기가 덮은 하늘",
+   "vi": "Khói nhà máy cuộn phủ bầu trời, nét cọ gốm men lam",
+   "file": "env_bluewhite_smoke.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_stainedglass_turtle",
+   "ko": "비닐봉지를 해파리로 착각한 바다거북 (스테인드글라스)",
+   "vi": "Rùa biển nhầm túi ni lông là sứa (kính màu)",
+   "file": "env_stainedglass_turtle.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_papercut_ocean",
+   "ko": "깊은 바다에 쌓인 플라스틱과 위쪽 맑은 물고기 떼 (종이오림)",
+   "vi": "Rác nhựa dưới đáy biển và đàn cá nơi nước trong (cắt giấy nhiều lớp)",
+   "file": "env_papercut_ocean.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_inkwash_haze",
+   "ko": "회색 스모그에 잠긴 산과 도시, 흐릿한 해 (수묵화)",
+   "vi": "Núi và thành phố chìm trong khói bụi, mặt trời mờ (tranh thủy mặc)",
+   "file": "env_inkwash_haze.jpg",
+   "cat": "art",
+   "topic": "env",
+   "style": "art"
+  },
+  {
+   "id": "env_photo_beach",
+   "ko": "페트병과 비닐이 밀려온 해변의 파도",
+   "vi": "Sóng biển đánh dạt chai nhựa và túi ni lông lên bờ",
+   "file": "env_photo_beach.jpg",
+   "cat": "photo",
+   "topic": "env",
+   "style": "photo"
+  },
+  {
+   "id": "env_anime_cleanup",
+   "ko": "노을 해변에서 쓰레기를 줍는 아이 뒷모습",
+   "vi": "Em bé nhặt rác trên bãi biển lúc hoàng hôn",
+   "file": "env_anime_cleanup.jpg",
+   "cat": "anime",
+   "topic": "env",
+   "style": "anime"
+  },
+  {
+   "id": "env_animal_polarbear",
+   "ko": "녹아 작아진 얼음 위의 북극곰 가족",
+   "vi": "Gia đình gấu Bắc Cực trên tảng băng tan nhỏ giữa biển rộng",
+   "file": "env_animal_polarbear.jpg",
+   "cat": "animal",
+   "topic": "env",
+   "style": "photo"
   }
  ]
 }
