@@ -1583,6 +1583,71 @@
    "tool": "gemini",
    "ref": "2026-12-14 리엔 요청: 환경오염 메시지를 지금까지 쓴 그림 기법으로 표현",
    "prompt": "민화풍: 매연 속 마스크 쓴 까치호랑이와 시든 소나무"
+  },
+  {
+   "no": 117,
+   "id": "env2_najeon_coral",
+   "ko": "살아 있는 산호와 하얗게 바랜 산호",
+   "vi": "Rạn san hô: một nửa rực rỡ, một nửa bạc trắng",
+   "file": "review/20261214_env2_najeon_coral.jpg",
+   "cat": "najeon",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
+   "prompt": "자개 나전칠기: 반은 색색이 살아 있고 반은 하얗게 바랜 산호초"
+  },
+  {
+   "no": 118,
+   "id": "env2_inkwash_drought",
+   "ko": "갈라진 강바닥의 새싹 하나",
+   "vi": "Một mầm non trên lòng sông nứt nẻ",
+   "file": "review/20261214_env2_inkwash_drought.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
+   "prompt": "동양 수묵화: 바닥이 갈라진 마른 강, 틈에서 돋은 새싹 하나"
+  },
+  {
+   "no": 119,
+   "id": "env2_stainedglass_wildfire",
+   "ko": "산불을 피해 달아나는 사슴과 새",
+   "vi": "Hươu và chim cùng chạy khỏi cháy rừng",
+   "file": "review/20261214_env2_stainedglass_wildfire.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
+   "prompt": "스테인드글라스: 산불 연기와 붉은 하늘 앞에서 함께 달아나는 사슴과 새들"
+  },
+  {
+   "no": 120,
+   "id": "env2_papercut_flood",
+   "ko": "녹는 빙하와 잠긴 바닷가 마을",
+   "vi": "Sông băng tan và làng ven biển chìm trong nước",
+   "file": "review/20261214_env2_papercut_flood.jpg",
+   "cat": "art",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
+   "prompt": "여러 겹 종이오림: 녹아 무너진 빙하와 물에 잠겨 지붕만 남은 바닷가 마을"
+  },
+  {
+   "no": 121,
+   "id": "env2_photo_landfill",
+   "ko": "쓰레기 산 위의 갈매기와 맑은 하늘",
+   "vi": "Hải âu trên núi rác và một khoảng trời xanh",
+   "file": "review/20261214_env2_photo_landfill.jpg",
+   "cat": "photo",
+   "chapter": "환경",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
+   "prompt": "실사 사진 같은: 끝없는 쓰레기 산 위의 갈매기들, 그 너머 맑은 하늘 한 조각"
   }
  ]
 }
