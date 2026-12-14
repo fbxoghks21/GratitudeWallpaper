@@ -107,6 +107,8 @@ object RemoteWalls {
                 val json = String(download(BASE + "index.json"), Charsets.UTF_8)
                 val list = parse(json)
                 if (list.isNotEmpty()) {
+                    prefs(app).edit().putString("index", json).apply()
+                    var got = 0
                     for (info in list) {
                         val f = File(dir(app), info.file)
                         if (!f.exists()) {
@@ -115,12 +117,17 @@ object RemoteWalls {
                                 tmp.writeBytes(download(BASE + info.file))
                                 tmp.renameTo(f)
                                 changed = true
+                                got++
+                                // 처음 설치하면 사진이 많아요: 6장 받을 때마다 받은 것부터 화면에 보여 줘요
+                                if (got % 6 == 0) {
+                                    infos = list.filter { File(dir(app), it.file).exists() }
+                                    Handler(Looper.getMainLooper()).post(done)
+                                }
                             } catch (e: Exception) {
                                 // 이 사진은 다음에 다시
                             }
                         }
                     }
-                    prefs(app).edit().putString("index", json).apply()
                     val ready = list.filter { File(dir(app), it.file).exists() }
                     if (ready != infos) {
                         infos = ready
