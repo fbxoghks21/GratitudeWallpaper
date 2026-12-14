@@ -41,7 +41,7 @@ object RemoteWalls {
     fun init(ctx: Context) {
         if (appCtx != null) return
         appCtx = ctx.applicationContext
-        infos = parse(prefs(ctx).getString("index", null))
+        infos = parse(prefs(ctx).getString("index", null)).filter { File(dir(ctx), it.file).exists() }
     }
 
     /** 이 배경을 지금 바로 그릴 수 있는지 (사진 배경은 파일을 다 받았을 때만 true) */
@@ -81,9 +81,20 @@ object RemoteWalls {
         }
     }
 
-    /** 목록과 사진을 받아 와요. 바뀐 게 있으면 화면에서 done() 실행 */
-    fun sync(ctx: Context, done: () -> Unit) {
+    @Volatile private var syncing = false
+    @Volatile private var lastSync = 0L
+
+    /**
+     * 목록과 사진을 받아 와요. 바뀐 게 있으면 화면에서 done() 실행.
+     * 앱을 처음 열 때(force)와, 다시 화면으로 돌아올 때(10분에 한 번) 불러요.
+     * 사진 한 장을 못 받아도 나머지는 먼저 보여 주고, 못 받은 건 다음에 다시 받아요.
+     */
+    fun sync(ctx: Context, force: Boolean = true, done: () -> Unit) {
         init(ctx)
+        val now = System.currentTimeMillis()
+        if (syncing || (!force && now - lastSync < 10 * 60 * 1000L)) return
+        syncing = true
+        lastSync = now
         val app = ctx.applicationContext
         Thread {
             var changed = false
@@ -99,21 +110,27 @@ object RemoteWalls {
                     for (info in list) {
                         val f = File(dir(app), info.file)
                         if (!f.exists()) {
-                            val tmp = File(dir(app), info.file + ".part")
-                            tmp.writeBytes(download(BASE + info.file))
-                            tmp.renameTo(f)
-                            changed = true
+                            try {
+                                val tmp = File(dir(app), info.file + ".part")
+                                tmp.writeBytes(download(BASE + info.file))
+                                tmp.renameTo(f)
+                                changed = true
+                            } catch (e: Exception) {
+                                // 이 사진은 다음에 다시
+                            }
                         }
                     }
                     prefs(app).edit().putString("index", json).apply()
-                    if (list != infos) {
-                        infos = list
+                    val ready = list.filter { File(dir(app), it.file).exists() }
+                    if (ready != infos) {
+                        infos = ready
                         changed = true
                     }
                 }
             } catch (e: Exception) {
                 // 인터넷이 없으면 다음에 다시 시도
             }
+            syncing = false
             if (changed) Handler(Looper.getMainLooper()).post(done)
         }.start()
     }

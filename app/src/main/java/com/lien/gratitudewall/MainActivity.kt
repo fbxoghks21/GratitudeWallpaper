@@ -412,6 +412,7 @@ class MainActivity : Activity() {
         if (preview != null || pendingApply) goTab(TAB_TODAY)
         pendingApply = false
         build()
+        RemoteWalls.sync(this, force = false) { thumbs.evictAll(); build() }   // 다시 열었을 때도 새 배경 받기
         Community.countNewComments(this) { n ->
             if (n != newComments) {
                 newComments = n
