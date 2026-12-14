@@ -743,6 +743,62 @@
    "vi": "Trăng lưỡi liềm và sao sơn mài rắc vàng Maki-e",
    "file": "space_makie_crescent.jpg",
    "cat": "art"
+  },
+  {
+   "id": "space_zellige_planets",
+   "ko": "모로코 젤리즈 타일 행성들",
+   "vi": "Những hành tinh bằng gạch khảm zellige Maroc",
+   "file": "space_zellige_planets.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_pencil_planets",
+   "ko": "색연필로 그린 행성과 별",
+   "vi": "Hành tinh và ngôi sao vẽ bằng bút chì màu",
+   "file": "space_pencil_planets.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_glasseye_girl",
+   "ko": "유리구슬 눈의 소녀와 별빛 우주",
+   "vi": "Cô gái với đôi mắt như bi thủy tinh ngước nhìn vũ trụ đầy sao",
+   "file": "space_glasseye_girl.jpg",
+   "cat": "anime"
+  },
+  {
+   "id": "space_watercolor_aurora",
+   "ko": "수채화 번짐 오로라와 별하늘",
+   "vi": "Cực quang và trời sao bằng màu nước loang",
+   "file": "space_watercolor_aurora.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_pixel_station",
+   "ko": "픽셀아트 우주정거장과 지구",
+   "vi": "Trạm vũ trụ và Trái Đất phong cách pixel art",
+   "file": "space_pixel_station.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_batik_eclipse",
+   "ko": "바틱 무늬 일식과 별",
+   "vi": "Nhật thực và ngôi sao họa tiết batik Indonesia",
+   "file": "space_batik_eclipse.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_oilpastel_earthrise",
+   "ko": "오일 파스텔 지구돋이",
+   "vi": "Trái Đất mọc nhìn từ Mặt Trăng bằng sáp dầu",
+   "file": "space_oilpastel_earthrise.jpg",
+   "cat": "art"
+  },
+  {
+   "id": "space_minhwa_sunmoon",
+   "ko": "민화풍 해와 달, 별과 구름",
+   "vi": "Mặt trời, mặt trăng, sao và mây theo phong cách dân họa Hàn Quốc",
+   "file": "space_minhwa_sunmoon.jpg",
+   "cat": "art"
   }
  ]
 }
