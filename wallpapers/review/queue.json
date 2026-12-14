@@ -1887,6 +1887,84 @@
    "ref": "2026-12-14 리엔 요청: 예측하는 미래 지구를 가감없이 / IPCC 전망 기반, 지금 추세면 2100년 2.5~3도 상승 (환경 3부 2100년)",
    "prompt": "맑은 수채화: 숲과 맑은 강, 태양광 지붕, 자전거 길로 바뀐 희망의 미래 도시",
    "published": "2026-12-14"
+  },
+  {
+   "no": 138,
+   "id": "fut_city_najeon_skygarden",
+   "ko": "하늘 정원이 매달린 밤의 도시",
+   "vi": "Thành phố đêm với những khu vườn treo trên trời",
+   "file": "review/20261214_fut_city_najeon_skygarden.jpg",
+   "cat": "najeon",
+   "chapter": "미래",
+   "made": "2026-12-14",
+   "tool": "gemini",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 1장 도시)",
+   "prompt": "자개 나전칠기: 빌딩마다 층층이 정원이 매달린 하늘 정원 도시, 밤"
+  },
+  {
+   "no": 139,
+   "id": "fut_city_watercolor_bikes",
+   "ko": "자전거와 나무 그늘 길의 아침 도시",
+   "vi": "Buổi sáng thành phố với xe đạp và hàng cây",
+   "file": "review/20261214_fut_city_watercolor_bikes.jpg",
+   "cat": "art",
+   "chapter": "미래",
+   "made": "2026-12-14",
+   "tool": "chatgpt",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 1장 도시)",
+   "prompt": "맑은 수채화: 자동차 대신 자전거와 나무 그늘 길로 가득한 아침 도시"
+  },
+  {
+   "no": 140,
+   "id": "fut_city_photo_floating",
+   "ko": "바다 위에 떠 있는 섬 도시",
+   "vi": "Thành phố nổi trên biển",
+   "file": "review/20261214_fut_city_photo_floating.jpg",
+   "cat": "photo",
+   "chapter": "미래",
+   "made": "2026-12-14",
+   "tool": "chatgpt",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 1장 도시)",
+   "prompt": "실사 사진 같은: 바다 위에 떠 있는 둥근 섬 모양의 도시, 해 질 녘"
+  },
+  {
+   "no": 141,
+   "id": "fut_city_anime_rooftop",
+   "ko": "옥상 텃밭에서 노을을 보는 아이들",
+   "vi": "Những đứa trẻ ngắm hoàng hôn trên vườn sân thượng",
+   "file": "review/20261214_fut_city_anime_rooftop.jpg",
+   "cat": "anime",
+   "chapter": "미래",
+   "made": "2026-12-14",
+   "tool": "chatgpt",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 1장 도시)",
+   "prompt": "애니 감성: 태양광 판과 텃밭이 있는 옥상에서 노을을 보는 아이들"
+  },
+  {
+   "no": 142,
+   "id": "fut_city_inkwash_wall",
+   "ko": "바다를 막아 선 둑 위를 걷는 사람",
+   "vi": "Người đi trên con đê chắn biển",
+   "file": "review/20261214_fut_city_inkwash_wall.jpg",
+   "cat": "art",
+   "chapter": "미래",
+   "made": "2026-12-14",
+   "tool": "chatgpt",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 1장 도시)",
+   "prompt": "동양 수묵화: 차오른 바다를 막는 높은 둑 너머의 고요한 도시"
+  },
+  {
+   "no": 143,
+   "id": "fut_city_pixel_night",
+   "ko": "조용한 전기 버스가 지나는 밤거리",
+   "vi": "Phố đêm yên tĩnh với xe buýt điện",
+   "file": "review/20261214_fut_city_pixel_night.jpg",
+   "cat": "art",
+   "chapter": "미래",
+   "made": "2026-12-14",
+   "tool": "chatgpt",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 1장 도시)",
+   "prompt": "따뜻한 픽셀아트: 조용한 전기 버스와 반딧불 같은 가로등이 있는 밤거리"
   }
  ]
 }
