@@ -1476,15 +1476,6 @@
    "style": "art"
   },
   {
-   "id": "fut_life_watercolor_grandma",
-   "ko": "멀리 있는 가족과 함께하는 저녁 식탁",
-   "vi": "Bữa tối cùng gia đình ở xa",
-   "file": "fut_life_watercolor_grandma.jpg",
-   "cat": "art",
-   "topic": "future",
-   "style": "art"
-  },
-  {
    "id": "fut_life_anime_robot",
    "ko": "돌봄 로봇과 화분에 물 주는 아이",
    "vi": "Em bé cùng robot nhỏ tưới cây",
@@ -1566,15 +1557,6 @@
    "style": "art"
   },
   {
-   "id": "fut_food_photo_vertical",
-   "ko": "건물 안에서 자라는 채소 농장",
-   "vi": "Nông trại rau trong tòa nhà",
-   "file": "fut_food_photo_vertical.jpg",
-   "cat": "photo",
-   "topic": "future",
-   "style": "photo"
-  },
-  {
    "id": "fut_food_watercolor_table",
    "ko": "텃밭에서 막 딴 채소로 차린 밥상",
    "vi": "Mâm cơm từ rau vừa hái ở vườn",
@@ -1588,33 +1570,6 @@
    "ko": "바닷속 해초 밭을 돌보는 해녀",
    "vi": "Hải nữ chăm sóc cánh đồng rong biển",
    "file": "fut_food_minhwa_seaweed.jpg",
-   "cat": "art",
-   "topic": "future",
-   "style": "art"
-  },
-  {
-   "id": "fut_food_anime_bento",
-   "ko": "옥상 농장에서 키운 도시락",
-   "vi": "Hộp cơm từ nông trại sân thượng",
-   "file": "fut_food_anime_bento.jpg",
-   "cat": "anime",
-   "topic": "future",
-   "style": "anime"
-  },
-  {
-   "id": "fut_food_pencil_seedvault",
-   "ko": "눈 덮인 산속 씨앗 금고",
-   "vi": "Kho hạt giống trong núi tuyết",
-   "file": "fut_food_pencil_seedvault.jpg",
-   "cat": "art",
-   "topic": "future",
-   "style": "art"
-  },
-  {
-   "id": "fut_food_pixel_kitchen",
-   "ko": "남은 음식을 거름으로 바꾸는 부엌",
-   "vi": "Căn bếp biến thức ăn thừa thành phân bón",
-   "file": "fut_food_pixel_kitchen.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -1654,15 +1609,6 @@
    "cat": "art",
    "topic": "future",
    "style": "art"
-  },
-  {
-   "id": "fut_sea_photo_reef",
-   "ko": "다시 심은 산호가 자라는 바다",
-   "vi": "Biển nơi san hô được trồng lại đang lớn lên",
-   "file": "fut_sea_photo_reef.jpg",
-   "cat": "photo",
-   "topic": "future",
-   "style": "photo"
   },
   {
    "id": "fut_sea_najeon_whales",
