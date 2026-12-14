@@ -180,7 +180,7 @@ class MainActivity : Activity() {
             "shareLine" to "🌊 이번 달 기부처: %s · 나눔 소식 보기 ›",
             "shareLineSoon" to "💬 다른 사람들의 감사 보기 ›",
             "boxShort" to "🗂 보관함 %d",
-            "bgSub" to "누르면 크게 미리 볼 수 있어요. ‘무료’는 광고 없이 바로 쓰는 배경, ✓는 보관함에 있는 배경이에요.",
+            "bgSub" to "누르면 크게 볼 수 있어요 · ‘무료’는 광고 없이",
             "bestSort" to "이번 주 많이 고른 순이에요",
             "pickThis" to "이 배경으로 하기",
             "box_saved" to "담은 문장 %d",
@@ -309,7 +309,7 @@ class MainActivity : Activity() {
             "shareLine" to "🌊 Nơi nhận tháng này: %s · Xem ›",
             "shareLineSoon" to "💬 Xem lời biết ơn của mọi người ›",
             "boxShort" to "🗂 Đã lưu %d",
-            "bgSub" to "Chạm để xem lớn. ‘Miễn phí’ là hình dùng ngay không cần quảng cáo, ✓ là hình đã có trong bộ sưu tập.",
+            "bgSub" to "Chạm để xem lớn · ‘Miễn phí’ không cần quảng cáo",
             "bestSort" to "Xếp theo số lần được chọn tuần này",
             "pickThis" to "Chọn hình này",
             "box_saved" to "Đã lưu %d",
@@ -574,11 +574,22 @@ class MainActivity : Activity() {
         col.addView(label(s("bgSub"), 13f, MUTED), full(top = 4))
 
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        cats.filter { Backgrounds.inTopic(it).isNotEmpty() }.forEach { key -> chips.addView(catChip(key), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) }) }
-        col.addView(HorizontalScrollView(this).apply {
+        var selectedChip: View? = null
+        cats.filter { Backgrounds.inTopic(it).isNotEmpty() }.forEach { key ->
+            val chip = catChip(key)
+            if (key == bgCat) selectedChip = chip
+            chips.addView(chip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) })
+        }
+        val chipScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             addView(chips)
-        }, full(top = 12))
+        }
+        col.addView(chipScroll, full(top = 12))
+        // 화면을 다시 그려도 고른 칩이 보이게, 그 칩이 가운데쯤 오도록 칩 줄을 옮겨요
+        chipScroll.post {
+            val c = selectedChip ?: return@post
+            chipScroll.scrollTo((c.left - (chipScroll.width - c.width) / 2).coerceAtLeast(0), 0)
+        }
 
         // 화풍 줄: 이 주제 안에 있는 화풍만 보여요 (하나뿐이면 줄을 숨겨요)
         val inTopic = Backgrounds.inTopic(bgCat)
