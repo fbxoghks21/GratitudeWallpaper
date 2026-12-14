@@ -1384,6 +1384,60 @@
    "cat": "art",
    "topic": "env",
    "style": "art"
+  },
+  {
+   "id": "fut_city_najeon_skygarden",
+   "ko": "하늘 정원이 매달린 밤의 도시",
+   "vi": "Thành phố đêm với những khu vườn treo trên trời",
+   "file": "fut_city_najeon_skygarden.jpg",
+   "cat": "najeon",
+   "topic": "future",
+   "style": "najeon"
+  },
+  {
+   "id": "fut_city_watercolor_bikes",
+   "ko": "자전거와 나무 그늘 길의 아침 도시",
+   "vi": "Buổi sáng thành phố với xe đạp và hàng cây",
+   "file": "fut_city_watercolor_bikes.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_city_photo_floating",
+   "ko": "바다 위에 떠 있는 섬 도시",
+   "vi": "Thành phố nổi trên biển",
+   "file": "fut_city_photo_floating.jpg",
+   "cat": "photo",
+   "topic": "future",
+   "style": "photo"
+  },
+  {
+   "id": "fut_city_anime_rooftop",
+   "ko": "옥상 텃밭에서 노을을 보는 아이들",
+   "vi": "Những đứa trẻ ngắm hoàng hôn trên vườn sân thượng",
+   "file": "fut_city_anime_rooftop.jpg",
+   "cat": "anime",
+   "topic": "future",
+   "style": "anime"
+  },
+  {
+   "id": "fut_city_inkwash_wall",
+   "ko": "바다를 막아 선 둑 위를 걷는 사람",
+   "vi": "Người đi trên con đê chắn biển",
+   "file": "fut_city_inkwash_wall.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_city_pixel_night",
+   "ko": "조용한 전기 버스가 지나는 밤거리",
+   "vi": "Phố đêm yên tĩnh với xe buýt điện",
+   "file": "fut_city_pixel_night.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
   }
  ]
 }
