@@ -4,13 +4,15 @@ on:
   push:
     branches: [ main ]
     paths-ignore: [ 'wallpapers/**', 'scripts/**' ]
+  pull_request:
+    paths-ignore: [ 'wallpapers/**', 'scripts/**' ]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: build-apk
+  group: build-apk-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,7 +28,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
 
       - name: Use the same signing key every time (so updates install)
         run: |
@@ -45,11 +47,40 @@ jobs:
       - name: Rename APK
         run: cp app/build/outputs/apk/debug/app-debug.apk GratitudeWallpaper.apk
 
+      # Play 스토어용 AAB (출시용 키 시크릿이 있을 때만)
+      - name: Build release AAB for Play
+        env:
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_B64" ]; then
+            echo "::warning::RELEASE_KEYSTORE_B64 시크릿이 없어서 Play용 AAB는 건너뛰어요."
+            exit 0
+          fi
+          echo "$RELEASE_KEYSTORE_B64" | base64 -d > app/release.keystore
+          gradle bundleRelease --stacktrace
+          cp app/build/outputs/bundle/release/app-release.aab GratitudeWallpaper-play.aab
+          rm -f app/release.keystore
+
+      - name: Upload test APK (pull request)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: GratitudeWallpaper-test
+          path: GratitudeWallpaper*.a*
+
       - name: Publish to "latest" release (phone download)
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: 최신 테스트 버전
           body: 휴대폰에서 GratitudeWallpaper.apk 를 눌러 받은 뒤 설치하세요.
           prerelease: true
-          files: GratitudeWallpaper.apk
+          fail_on_unmatched_files: false
+          files: |
+            GratitudeWallpaper.apk
+            GratitudeWallpaper-play.aab
