@@ -38,7 +38,7 @@ class GratitudeWallpaperService : WallpaperService() {
 
         // 앱에서 새 배경을 "적용"하면 바로 다시 그려요 (미리보기 화면 포함)
         private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == "pick_stamp" || key == "bg") draw()
+            if (key == "pick_stamp" || key == "bg" || key == "phrase_pos" || key == "phrase_size") draw()
         }
 
         override fun onCreate(surfaceHolder: SurfaceHolder) {
@@ -134,6 +134,7 @@ class GratitudeWallpaperService : WallpaperService() {
 
         private fun draw() {
             if (destroyed) return
+            Renderer.load(this@GratitudeWallpaperService)   // 설정에서 바꾼 문구 자리·크기
             takeNewPick()
             if (phrase.isEmpty()) phrase = Phrases.random(this@GratitudeWallpaperService)
             val ctx = this@GratitudeWallpaperService

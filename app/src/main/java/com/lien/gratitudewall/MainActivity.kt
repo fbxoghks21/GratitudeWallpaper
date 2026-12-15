@@ -206,7 +206,18 @@ class MainActivity : Activity() {
             "weekTop" to "👑 이번 주 공감 1위",
             "weekTopEmpty" to "아직 공감을 받은 글이 없어요. 공감 게시판에서 마음에 드는 글에 공감을 눌러 보세요.",
             "weekTopLikes" to "공감 %d · 이름 없이 보여요",
-            "loading" to "불러오는 중…"
+            "loading" to "불러오는 중…",
+            "otherBg" to "🖼 다른 배경 보기",
+            "shareCard" to "💌 친구에게 보내기",
+            "shareText" to "오늘 당신에게 보내는 감사 한 줄이에요 🌿 (감사 배경화면 앱)",
+            "shareChooser" to "보낼 곳 고르기",
+            "shareFail2" to "그림을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요",
+            "cardFooter" to "감사 배경화면",
+            "liveSize" to "🎬 영상 크기 약 %s (와이파이에서 보면 데이터 걱정 없어요)",
+            "morningQ" to "아침 알림을 받을까요?",
+            "morningQSub" to "월·수·토 아침 8시쯤 새 배경과 오늘의 문장이 왔다고 알려 드려요. 설정에서 언제든 끌 수 있어요.",
+            "yesPlease" to "받을게요",
+            "noThanks" to "괜찮아요"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -338,7 +349,18 @@ class MainActivity : Activity() {
             "weekTop" to "👑 Top 1 tuần này",
             "weekTopEmpty" to "Chưa có bài nào được thả tim. Hãy thả tim bài bạn thích trên bảng đồng cảm.",
             "weekTopLikes" to "%d tim · không hiện tên",
-            "loading" to "Đang tải…"
+            "loading" to "Đang tải…",
+            "otherBg" to "🖼 Xem hình nền khác",
+            "shareCard" to "💌 Gửi cho bạn bè",
+            "shareText" to "Gửi bạn một câu biết ơn hôm nay 🌿 (ứng dụng Hình nền biết ơn)",
+            "shareChooser" to "Chọn nơi gửi",
+            "shareFail2" to "Chưa tạo được hình. Hãy thử lại sau",
+            "cardFooter" to "Hình nền biết ơn",
+            "liveSize" to "🎬 Dung lượng khoảng %s (nên xem khi có Wi-Fi)",
+            "morningQ" to "Nhận thông báo buổi sáng nhé?",
+            "morningQSub" to "Khoảng 8 giờ sáng thứ 2, 4, 7, ứng dụng sẽ báo khi có hình nền và câu mới. Có thể tắt bất cứ lúc nào trong Cài đặt.",
+            "yesPlease" to "Có",
+            "noThanks" to "Không cần"
         )
     )
 
@@ -361,7 +383,8 @@ class MainActivity : Activity() {
     private var pendingApply = false
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (오늘 탭 미리보기를 이 문장으로)
     /** 위쪽 주제 칩 (배경이 없는 주제는 숨겨요). 아래 작은 줄은 화풍 */
-    private val cats = listOf("best", "live", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env", "future")
+    // 맨 앞 네 개는 이 앱만의 자랑거리 (추천 · 움직이는 · 미래 · 자개), 그다음 주제들
+    private val cats = listOf("best", "live", "future", "najeon", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env")
     private val styles = listOf("all", "photo", "art", "najeon", "anime")
     private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
@@ -382,6 +405,7 @@ class MainActivity : Activity() {
         RemoteWalls.init(this)
         RemoteWalls.sync(this) { thumbs.evictAll(); build() }
         lang = Prefs.lang(this)
+        Renderer.load(this)
         phrase = Phrases.random(this)
         takeExtras(intent)
         clearOldReminder()   // 3.3에서 켜 둔 매일 알림이 있으면 끄기 (알림 기능은 뺐어요)
@@ -416,6 +440,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         lang = Prefs.lang(this)                       // 설정에서 언어·문구 종류를 바꿨을 수 있어요
+        Renderer.load(this)                           // 설정에서 문구 자리·크기를 바꿨을 수 있어요
         val preview = pendingPreview
         pendingPreview = null
         phrase = preview ?: Phrases.random(this, phrase)
@@ -424,6 +449,8 @@ class MainActivity : Activity() {
         pendingApply = false
         build()
         RemoteWalls.sync(this, force = false) { thumbs.evictAll(); build() }   // 다시 열었을 때도 새 배경 받기
+        // 처음으로 배경을 적용하고 돌아왔으면 아침 알림을 받을지 한 번만 물어요
+        if (Prefs.pickStamp(this) > 0 && !Morning.asked(this)) askMorning()
         Community.countNewComments(this) { n ->
             if (n != newComments) {
                 newComments = n
@@ -611,6 +638,11 @@ class MainActivity : Activity() {
         })
         col.addView(label(s("tag"), 13f, MUTED))
 
+        // 처음 설치했으면 무료 배경 중 추천 그림을 먼저 골라 둬요 (3초 안에 바로 적용할 수 있게)
+        if (!Prefs.hasBg(this) && RemoteWalls.bgs.isNotEmpty()) {
+            val free = Backgrounds.all.filter { it.free && !it.video }
+            (free.firstOrNull { it.best } ?: free.firstOrNull())?.let { Prefs.setBgId(this, it.id) }
+        }
         // 잠금화면처럼 보이는 큰 미리보기. 누르면 다른 문장으로
         val bg = Backgrounds.byId(Prefs.bgId(this))
         val preview = ImageView(this).apply {
@@ -663,6 +695,12 @@ class MainActivity : Activity() {
             if (goal > 1) col.addView(label("●".repeat(p) + "○".repeat(goal - p) + "  $p/$goal", 15f, GOLD, bold = true)
                 .apply { gravity = Gravity.CENTER }, full(top = 2))
         }
+
+        // 금색 버튼 아래 작은 버튼 두 개: 다른 배경 보기 · 친구에게 보내기
+        val twoBtns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        twoBtns.addView(smallButton(s("otherBg"), INK) { goTab(TAB_BG) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = dp(5) })
+        twoBtns.addView(smallButton(s("shareCard"), ACCENT) { shareCard(bg) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = dp(5) })
+        col.addView(twoBtns, full(top = 10))
 
         // 오늘 감사 한 줄 → 문장 탭 입력창
         col.addView(rowCard(s("writeToday"), s("go")) { focusWrite = true; goTab(TAB_PHRASE) }, full(top = 16))
@@ -946,7 +984,8 @@ class MainActivity : Activity() {
                 b.free || Prefs.TEST_FREE -> s("freeNote")
                 else -> s("adNote").format(Prefs.adGoal(b.id))
             } + (if (list.size > 1) "  (${i + 1}/${list.size})" else "") +
-                (if (b.video) "\n" + (if (RemoteWalls.videoFile(this, b.id) == null) s("liveLoading") else s("liveNote")) else "")
+                (if (b.video) "\n" + (if (RemoteWalls.videoFile(this, b.id) == null)
+                    (if (b.videoKb > 0) s("liveSize").format(mb(b.videoKb)) + "\n" else "") + s("liveLoading") else s("liveNote")) else "")
         }
         show()
         dialog.show()
@@ -1037,6 +1076,56 @@ class MainActivity : Activity() {
     }
 
     /** 3.3에서 켜 둔 매일 알림 예약과 알림 채널을 지워요. 알림 기능은 3.3 뒤에 뺐어요 */
+    /** 1234KB → "1.2MB" */
+    private fun mb(kb: Int): String = if (kb < 1000) "${kb}KB" else String.format(java.util.Locale.US, "%.1fMB", kb / 1024f)
+
+    /** 친구에게 보내기: 지금 배경 + 오늘 문장 + 맨 아래 작은 앱 이름을 그림 한 장으로 만들어 카톡·Zalo 등으로 보내요 */
+    private fun shareCard(bg: Bg) {
+        try {
+            val w = 1080
+            val h = 1920
+            val bmp = Renderer.bitmap(bg, w, h, phrase)
+            val c = Canvas(bmp)
+            val tp = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(220, 255, 255, 255)
+                textSize = w * 0.032f
+                textAlign = android.graphics.Paint.Align.CENTER
+                typeface = Typeface.DEFAULT_BOLD
+                setShadowLayer(6f, 0f, 0f, Color.argb(140, 0, 0, 0))
+            }
+            c.drawText("🌿 " + s("cardFooter"), w / 2f, h * 0.955f, tp)
+            val dir = java.io.File(cacheDir, "share").apply { mkdirs() }
+            val file = java.io.File(dir, "gratitude_card.jpg")
+            file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+            val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.share", file)
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "image/jpeg"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_TEXT, s("shareText"))
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(send, s("shareChooser")))
+        } catch (e: Exception) {
+            toast(s("shareFail2"))
+        }
+    }
+
+    /** 첫 적용 뒤 한 번만: 아침 알림 받을지 묻기 (안드로이드 13부터는 알림 허용도 같이 물어요) */
+    private fun askMorning() {
+        Morning.setAsked(this)
+        AlertDialog.Builder(this)
+            .setTitle(s("morningQ"))
+            .setMessage(s("morningQSub"))
+            .setPositiveButton(s("yesPlease")) { _, _ ->
+                Morning.setOn(this, true)
+                if (android.os.Build.VERSION.SDK_INT >= 33 &&
+                    checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 9)
+            }
+            .setNegativeButton(s("noThanks"), null)
+            .show()
+    }
+
     private fun clearOldReminder() {
         val sp = getSharedPreferences("gratitude", MODE_PRIVATE)
         if (!sp.contains("reminder_on")) return

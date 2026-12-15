@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 친구에게 보내기용 그림은 앱 캐시의 share 폴더에만 만들어요 -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

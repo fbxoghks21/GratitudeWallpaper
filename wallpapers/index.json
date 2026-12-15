@@ -1771,7 +1771,8 @@
    "video": "live_paint_basalt_waves_v2.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 799
   },
   {
    "id": "live_space_watercolor_aurora",
@@ -1781,7 +1782,8 @@
    "video": "live_space_watercolor_aurora_v2.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 370
   },
   {
    "id": "live_art_snow_cabin",
@@ -1791,7 +1793,8 @@
    "video": "live_art_snow_cabin_v2.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 583
   },
   {
    "id": "live_paint_dolphins",
@@ -1801,7 +1804,8 @@
    "video": "live_paint_dolphins_v5.mp4",
    "cat": "animal",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1660
   },
   {
    "id": "live_paint_haenyeo",
@@ -1811,7 +1815,8 @@
    "video": "live_paint_haenyeo_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1181
   },
   {
    "id": "live_art_najeon_crane",
@@ -1821,7 +1826,8 @@
    "video": "live_art_najeon_crane_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 679
   },
   {
    "id": "live_art_najeon_tiger",
@@ -1831,7 +1837,8 @@
    "video": "live_art_najeon_tiger_v5.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 781
   },
   {
    "id": "live_art_najeon_vn_halong",
@@ -1841,7 +1848,8 @@
    "video": "live_art_najeon_vn_halong_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 307
   },
   {
    "id": "live_art_najeon_vn_aodai",
@@ -1851,7 +1859,8 @@
    "video": "live_art_najeon_vn_aodai_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 1259
   },
   {
    "id": "live_art_najeon_vn_hoian",
@@ -1861,7 +1870,8 @@
    "video": "live_art_najeon_vn_hoian_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 502
   },
   {
    "id": "live_craft_vn_dongho_buffalo",
@@ -1871,7 +1881,8 @@
    "video": "live_craft_vn_dongho_buffalo_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 4312
   },
   {
    "id": "live_scape_cn_bluewhite_guilin",
@@ -1881,7 +1892,8 @@
    "video": "live_scape_cn_bluewhite_guilin_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 2849
   },
   {
    "id": "live_space_stainedglass_solar",
@@ -1891,7 +1903,8 @@
    "video": "live_space_stainedglass_solar_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1166
   },
   {
    "id": "live_space_papercut_rocket",
@@ -1901,7 +1914,8 @@
    "video": "live_space_papercut_rocket_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1098
   },
   {
    "id": "live_space_makie_crescent",
@@ -1911,7 +1925,8 @@
    "video": "live_space_makie_crescent_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1170
   },
   {
    "id": "live_space_zellige_planets",
@@ -1921,7 +1936,8 @@
    "video": "live_space_zellige_planets_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 3171
   },
   {
    "id": "live_env_najeon_bottles",
@@ -1931,7 +1947,8 @@
    "video": "live_env_najeon_bottles_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 1341
   },
   {
    "id": "live_env_stainedglass_turtle",
@@ -1941,7 +1958,8 @@
    "video": "live_env_stainedglass_turtle_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 4478
   },
   {
    "id": "live_env2_oilpastel_lightpollution",
@@ -1951,7 +1969,8 @@
    "video": "live_env2_oilpastel_lightpollution_v4.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 3037
   },
   {
    "id": "live_fut_life_najeon_lantern",
@@ -1961,7 +1980,8 @@
    "video": "live_fut_life_najeon_lantern_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 1826
   },
   {
    "id": "live_fut_food_najeon_rice",
@@ -1971,7 +1991,8 @@
    "video": "live_fut_food_najeon_rice_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 1489
   },
   {
    "id": "live_fut_sea_najeon_whales",
@@ -1981,7 +2002,8 @@
    "video": "live_fut_sea_najeon_whales_v4.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 1108
   },
   {
    "id": "live_fut_nature_photo_rewild",
@@ -1991,7 +2013,8 @@
    "video": "live_fut_nature_photo_rewild_v2.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 689
   },
   {
    "id": "live_photo_xmas_village",
@@ -2001,7 +2024,8 @@
    "video": "live_photo_xmas_village_v1.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 838
   },
   {
    "id": "live_fut_nature_pixel_fireflies",
@@ -2011,7 +2035,8 @@
    "video": "live_fut_nature_pixel_fireflies_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 825
   },
   {
    "id": "live_scenery_photo_misty_lake",
@@ -2021,7 +2046,8 @@
    "video": "live_scenery_photo_misty_lake_v2.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 409
   },
   {
    "id": "live_jeju_sunrise",
@@ -2031,7 +2057,8 @@
    "video": "live_jeju_sunrise_v1.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 426
   },
   {
    "id": "live_jeju_seongsan",
@@ -2041,7 +2068,8 @@
    "video": "live_jeju_seongsan_v1.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 332
   },
   {
    "id": "live_paint_palm_sunset",
@@ -2051,7 +2079,8 @@
    "video": "live_paint_palm_sunset_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 795
   },
   {
    "id": "live_photo_yoga_woman_cliff",
@@ -2061,7 +2090,8 @@
    "video": "live_photo_yoga_woman_cliff_v1.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 370
   },
   {
    "id": "live_env_anime_cleanup",
@@ -2071,7 +2101,8 @@
    "video": "live_env_anime_cleanup_v1.mp4",
    "cat": "anime",
    "topic": "live",
-   "style": "anime"
+   "style": "anime",
+   "vkb": 436
   },
   {
    "id": "live_fut_city_photo_floating",
@@ -2081,7 +2112,8 @@
    "video": "live_fut_city_photo_floating_v1.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 1032
   },
   {
    "id": "live_fut_sea_watercolor_sail",
@@ -2091,7 +2123,8 @@
    "video": "live_fut_sea_watercolor_sail_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 905
   },
   {
    "id": "live_anime_baby_bunny",
@@ -2101,7 +2134,8 @@
    "video": "live_anime_baby_bunny_v1.mp4",
    "cat": "anime",
    "topic": "live",
-   "style": "anime"
+   "style": "anime",
+   "vkb": 326
   },
   {
    "id": "live_animal_puppy_scarf",
@@ -2111,7 +2145,8 @@
    "video": "live_animal_puppy_scarf_v1.mp4",
    "cat": "animal",
    "topic": "live",
-   "style": "anime"
+   "style": "anime",
+   "vkb": 311
   },
   {
    "id": "live_animal_kitten_teacup",
@@ -2121,7 +2156,8 @@
    "video": "live_animal_kitten_teacup_v1.mp4",
    "cat": "animal",
    "topic": "live",
-   "style": "anime"
+   "style": "anime",
+   "vkb": 324
   },
   {
    "id": "live_art_pencil_baby",
@@ -2131,7 +2167,8 @@
    "video": "live_art_pencil_baby_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 427
   },
   {
    "id": "live_animal_snow_fox",
@@ -2141,7 +2178,8 @@
    "video": "live_animal_snow_fox_v1.mp4",
    "cat": "animal",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 695
   },
   {
    "id": "live_env_animal_polarbear",
@@ -2151,7 +2189,8 @@
    "video": "live_env_animal_polarbear_v1.mp4",
    "cat": "animal",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 683
   },
   {
    "id": "live_fut_sea_oil_icebear",
@@ -2161,7 +2200,8 @@
    "video": "live_fut_sea_oil_icebear_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 801
   },
   {
    "id": "live_fut_nature_oil_glacier",
@@ -2171,7 +2211,8 @@
    "video": "live_fut_nature_oil_glacier_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 919
   },
   {
    "id": "live_art_najeon_mugunghwa",
@@ -2181,7 +2222,8 @@
    "video": "live_art_najeon_mugunghwa_v1.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 464
   },
   {
    "id": "live_art_najeon_vn_turtle",
@@ -2191,7 +2233,8 @@
    "video": "live_art_najeon_vn_turtle_v1.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 484
   },
   {
    "id": "live_craft_kr_dancheong",
@@ -2201,7 +2244,8 @@
    "video": "live_craft_kr_dancheong_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 637
   },
   {
    "id": "live_animal_watercolor_fox_blossom",
@@ -2211,7 +2255,8 @@
    "video": "live_animal_watercolor_fox_blossom_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 827
   },
   {
    "id": "live_space_photo_galaxy",
@@ -2221,7 +2266,8 @@
    "video": "live_space_photo_galaxy_v1.mp4",
    "cat": "photo",
    "topic": "live",
-   "style": "photo"
+   "style": "photo",
+   "vkb": 921
   },
   {
    "id": "live_space_anime_meteor",
@@ -2231,7 +2277,8 @@
    "video": "live_space_anime_meteor_v1.mp4",
    "cat": "anime",
    "topic": "live",
-   "style": "anime"
+   "style": "anime",
+   "vkb": 849
   },
   {
    "id": "live_space_animal_cat_astronaut",
@@ -2241,7 +2288,8 @@
    "video": "live_space_animal_cat_astronaut_v1.mp4",
    "cat": "animal",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 862
   },
   {
    "id": "live_space_embroidery_constellation",
@@ -2251,7 +2299,8 @@
    "video": "live_space_embroidery_constellation_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1590
   },
   {
    "id": "live_space_pencil_planets",
@@ -2261,7 +2310,8 @@
    "video": "live_space_pencil_planets_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1202
   },
   {
    "id": "live_space_glasseye_girl",
@@ -2271,7 +2321,8 @@
    "video": "live_space_glasseye_girl_v1.mp4",
    "cat": "anime",
    "topic": "live",
-   "style": "anime"
+   "style": "anime",
+   "vkb": 725
   },
   {
    "id": "live_space_oilpastel_earthrise",
@@ -2281,7 +2332,8 @@
    "video": "live_space_oilpastel_earthrise_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 924
   },
   {
    "id": "live_fut_city_najeon_skygarden",
@@ -2291,7 +2343,8 @@
    "video": "live_fut_city_najeon_skygarden_v1.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 819
   },
   {
    "id": "live_fut_city_pixel_night",
@@ -2301,7 +2354,8 @@
    "video": "live_fut_city_pixel_night_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 844
   },
   {
    "id": "live_fut_space_najeon_station",
@@ -2311,7 +2365,8 @@
    "video": "live_fut_space_najeon_station_v1.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 840
   },
   {
    "id": "live_fut_space_pixel_elevator",
@@ -2321,7 +2376,8 @@
    "video": "live_fut_space_pixel_elevator_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 655
   },
   {
    "id": "live_fut_space_oilpastel_stars",
@@ -2331,7 +2387,8 @@
    "video": "live_fut_space_oilpastel_stars_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1671
   },
   {
    "id": "live_nat_ch_najeon_matterhorn",
@@ -2341,7 +2398,8 @@
    "video": "live_nat_ch_najeon_matterhorn_v1.mp4",
    "cat": "najeon",
    "topic": "live",
-   "style": "najeon"
+   "style": "najeon",
+   "vkb": 839
   },
   {
    "id": "live_env_oilpastel_whale",
@@ -2351,7 +2409,8 @@
    "video": "live_env_oilpastel_whale_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 801
   },
   {
    "id": "live_fut_food_minhwa_seaweed",
@@ -2361,7 +2420,8 @@
    "video": "live_fut_food_minhwa_seaweed_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1004
   },
   {
    "id": "live_env_papercut_ocean",
@@ -2371,7 +2431,8 @@
    "video": "live_env_papercut_ocean_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 852
   },
   {
    "id": "live_env2_pixel_flooded",
@@ -2381,7 +2442,8 @@
    "video": "live_env2_pixel_flooded_v1.mp4",
    "cat": "art",
    "topic": "live",
-   "style": "art"
+   "style": "art",
+   "vkb": 1110
   },
   {
    "id": "fut_nature_najeon_crane",

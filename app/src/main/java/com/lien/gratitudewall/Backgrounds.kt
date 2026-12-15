@@ -20,6 +20,7 @@ class Bg(
     val topic: String = "scenery",  // 주제: animal / travel / space / pattern / flower / scenery / people / env / future / live
     val style: String = "art",      // 화풍: photo / art / najeon / anime
     val video: Boolean = false,     // 움직이는 배경(영상)인지. 그림(draw)은 영상을 받기 전에 보여 줄 대표 그림
+    val videoKb: Int = 0,           // 영상 파일 크기(KB). 받기 전에 "약 2.1MB"처럼 보여 줘요 (모르면 0)
     val draw: (Canvas, Float, Float) -> Unit
 ) {
     fun name(lang: String) = if (lang == "vi") vi else ko
@@ -92,7 +93,11 @@ object Backgrounds {
     /** 카테고리별 배경 (best = 추천 표시된 것) */
     /** 배경 탭: 주제 칩(best 포함) + 화풍 줄(all 이면 거르지 않음) */
     fun inTopic(topic: String, style: String = "all"): List<Bg> =
-        (if (topic == "best") all.filter { it.best } else all.filter { it.topic == topic })
+        (when (topic) {
+            "best" -> all.filter { it.best }
+            "najeon" -> all.filter { it.style == "najeon" }   // 자개: 주제와 상관없이 자개 그림 모두 (앱의 대표 특색)
+            else -> all.filter { it.topic == topic }
+        })
             .filter { style == "all" || it.style == style }
 
     fun inCat(key: String): List<Bg> = when (key) {

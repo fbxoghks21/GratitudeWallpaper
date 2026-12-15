@@ -25,7 +25,7 @@ object RemoteWalls {
     private const val BASE = "https://raw.githubusercontent.com/fbxoghks21/GratitudeWallpaper/main/wallpapers/"
 
     data class Info(val id: String, val ko: String, val vi: String, val file: String, val cat: String, val best: Boolean = false, val free: Boolean = false,
-                    val topic: String = "scenery", val style: String = "art", val video: String = "")
+                    val topic: String = "scenery", val style: String = "art", val video: String = "", val videoKb: Int = 0)
 
     @Volatile private var infos: List<Info> = emptyList()
     private var appCtx: Context? = null
@@ -36,7 +36,7 @@ object RemoteWalls {
 
     /** 사진 배경들 (Bg 형태) */
     val bgs: List<Bg>
-        get() = infos.map { info -> Bg("r_" + info.id, info.ko, info.vi, info.cat, info.best, info.free, info.topic, info.style, info.video.isNotEmpty()) { c, w, h -> draw(info, c, w, h) } }
+        get() = infos.map { info -> Bg("r_" + info.id, info.ko, info.vi, info.cat, info.best, info.free, info.topic, info.style, info.video.isNotEmpty(), info.videoKb) { c, w, h -> draw(info, c, w, h) } }
 
     fun init(ctx: Context) {
         if (appCtx != null) return
@@ -104,7 +104,7 @@ object RemoteWalls {
             // topic/style 이 없는 예전 항목은 cat 으로 짐작해요
             val topic = o.optString("topic", if (cat == "animal") "animal" else "scenery")
             val style = o.optString("style", if (cat in listOf("photo", "najeon", "anime")) cat else "art")
-            Info(o.getString("id"), o.getString("ko"), o.optString("vi", o.getString("ko")), o.getString("file"), cat, o.optBoolean("best", false), o.optBoolean("free", false), topic, style, o.optString("video", ""))
+            Info(o.getString("id"), o.getString("ko"), o.optString("vi", o.getString("ko")), o.getString("file"), cat, o.optBoolean("best", false), o.optBoolean("free", false), topic, style, o.optString("video", ""), o.optInt("vkb", 0))
         }
     } catch (e: Exception) {
         emptyList()
