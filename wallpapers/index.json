@@ -2024,6 +2024,366 @@
    "style": "photo"
   },
   {
+   "id": "live_jeju_sunrise",
+   "ko": "제주 해안 일출",
+   "vi": "Bình minh biển Jeju",
+   "file": "live_jeju_sunrise_v1.jpg",
+   "video": "live_jeju_sunrise_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_jeju_seongsan",
+   "ko": "성산일출봉",
+   "vi": "Đỉnh Seongsan",
+   "file": "live_jeju_seongsan_v1.jpg",
+   "video": "live_jeju_seongsan_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_paint_palm_sunset",
+   "ko": "야자수 노을",
+   "vi": "Hoàng hôn hàng dừa",
+   "file": "live_paint_palm_sunset_v1.jpg",
+   "video": "live_paint_palm_sunset_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_photo_yoga_woman_cliff",
+   "ko": "절벽 위 요가",
+   "vi": "Yoga trên vách đá",
+   "file": "live_photo_yoga_woman_cliff_v1.jpg",
+   "video": "live_photo_yoga_woman_cliff_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_env_anime_cleanup",
+   "ko": "노을 해변에서 쓰레기를 줍는 아이 뒷모습",
+   "vi": "Em bé nhặt rác trên bãi biển lúc hoàng hôn",
+   "file": "live_env_anime_cleanup_v1.jpg",
+   "video": "live_env_anime_cleanup_v1.mp4",
+   "cat": "anime",
+   "topic": "live",
+   "style": "anime"
+  },
+  {
+   "id": "live_fut_city_photo_floating",
+   "ko": "바다 위에 떠 있는 섬 도시",
+   "vi": "Thành phố nổi trên biển",
+   "file": "live_fut_city_photo_floating_v1.jpg",
+   "video": "live_fut_city_photo_floating_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_fut_sea_watercolor_sail",
+   "ko": "바람과 해로 가는 돛단배 화물선",
+   "vi": "Tàu chở hàng chạy bằng gió và nắng",
+   "file": "live_fut_sea_watercolor_sail_v1.jpg",
+   "video": "live_fut_sea_watercolor_sail_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_anime_baby_bunny",
+   "ko": "토끼옷 아기",
+   "vi": "Em bé áo thỏ",
+   "file": "live_anime_baby_bunny_v1.jpg",
+   "video": "live_anime_baby_bunny_v1.mp4",
+   "cat": "anime",
+   "topic": "live",
+   "style": "anime"
+  },
+  {
+   "id": "live_animal_puppy_scarf",
+   "ko": "목도리 강아지",
+   "vi": "Cún con quàng khăn",
+   "file": "live_animal_puppy_scarf_v1.jpg",
+   "video": "live_animal_puppy_scarf_v1.mp4",
+   "cat": "animal",
+   "topic": "live",
+   "style": "anime"
+  },
+  {
+   "id": "live_animal_kitten_teacup",
+   "ko": "찻잔 아기 고양이",
+   "vi": "Mèo con trong tách trà",
+   "file": "live_animal_kitten_teacup_v1.jpg",
+   "video": "live_animal_kitten_teacup_v1.mp4",
+   "cat": "animal",
+   "topic": "live",
+   "style": "anime"
+  },
+  {
+   "id": "live_art_pencil_baby",
+   "ko": "색연필 토끼옷 아기",
+   "vi": "Em bé áo thỏ (bút chì màu)",
+   "file": "live_art_pencil_baby_v1.jpg",
+   "video": "live_art_pencil_baby_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_animal_snow_fox",
+   "ko": "눈 속 붉은 여우",
+   "vi": "Cáo đỏ trong tuyết",
+   "file": "live_animal_snow_fox_v1.jpg",
+   "video": "live_animal_snow_fox_v1.mp4",
+   "cat": "animal",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_env_animal_polarbear",
+   "ko": "녹아 작아진 얼음 위의 북극곰 가족",
+   "vi": "Gia đình gấu Bắc Cực trên tảng băng tan nhỏ giữa biển rộng",
+   "file": "live_env_animal_polarbear_v1.jpg",
+   "video": "live_env_animal_polarbear_v1.mp4",
+   "cat": "animal",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_fut_sea_oil_icebear",
+   "ko": "얼음이 돌아온 바다의 북극곰 모녀",
+   "vi": "Gấu Bắc Cực mẹ con trên biển băng đã trở lại",
+   "file": "live_fut_sea_oil_icebear_v1.jpg",
+   "video": "live_fut_sea_oil_icebear_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_fut_nature_oil_glacier",
+   "ko": "다시 얼기 시작한 빙하 앞의 산양",
+   "vi": "Dê núi trước sông băng bắt đầu đóng băng lại",
+   "file": "live_fut_nature_oil_glacier_v1.jpg",
+   "video": "live_fut_nature_oil_glacier_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_art_najeon_mugunghwa",
+   "ko": "자개 무궁화",
+   "vi": "Hoa Mugunghwa khảm xà cừ",
+   "file": "live_art_najeon_mugunghwa_v1.jpg",
+   "video": "live_art_najeon_mugunghwa_v1.mp4",
+   "cat": "najeon",
+   "topic": "live",
+   "style": "najeon"
+  },
+  {
+   "id": "live_art_najeon_vn_turtle",
+   "ko": "자개 호안끼엠 거북탑",
+   "vi": "Tháp Rùa Hồ Gươm khảm xà cừ",
+   "file": "live_art_najeon_vn_turtle_v1.jpg",
+   "video": "live_art_najeon_vn_turtle_v1.mp4",
+   "cat": "najeon",
+   "topic": "live",
+   "style": "najeon"
+  },
+  {
+   "id": "live_craft_kr_dancheong",
+   "ko": "단청 처마",
+   "vi": "Hoa văn Dancheong mái chùa",
+   "file": "live_craft_kr_dancheong_v1.jpg",
+   "video": "live_craft_kr_dancheong_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_animal_watercolor_fox_blossom",
+   "ko": "꽃나무 아래 잠든 아기 여우",
+   "vi": "Cáo nhỏ ngủ dưới cây hoa",
+   "file": "live_animal_watercolor_fox_blossom_v1.jpg",
+   "video": "live_animal_watercolor_fox_blossom_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_space_photo_galaxy",
+   "ko": "나선 은하와 별빛",
+   "vi": "Thiên hà xoắn ốc và ánh sao",
+   "file": "live_space_photo_galaxy_v1.jpg",
+   "video": "live_space_photo_galaxy_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_space_anime_meteor",
+   "ko": "언덕 위에서 보는 유성우",
+   "vi": "Ngắm mưa sao băng trên đồi",
+   "file": "live_space_anime_meteor_v1.jpg",
+   "video": "live_space_anime_meteor_v1.mp4",
+   "cat": "anime",
+   "topic": "live",
+   "style": "anime"
+  },
+  {
+   "id": "live_space_animal_cat_astronaut",
+   "ko": "달 위의 우주복 고양이",
+   "vi": "Mèo phi hành gia trên Mặt Trăng",
+   "file": "live_space_animal_cat_astronaut_v1.jpg",
+   "video": "live_space_animal_cat_astronaut_v1.mp4",
+   "cat": "animal",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_space_embroidery_constellation",
+   "ko": "금실 자수 별자리 지도",
+   "vi": "Bản đồ chòm sao thêu chỉ vàng",
+   "file": "live_space_embroidery_constellation_v1.jpg",
+   "video": "live_space_embroidery_constellation_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_space_pencil_planets",
+   "ko": "색연필로 그린 행성과 별",
+   "vi": "Hành tinh và ngôi sao vẽ bằng bút chì màu",
+   "file": "live_space_pencil_planets_v1.jpg",
+   "video": "live_space_pencil_planets_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_space_glasseye_girl",
+   "ko": "유리구슬 눈의 소녀와 별빛 우주",
+   "vi": "Cô gái với đôi mắt như bi thủy tinh ngước nhìn vũ trụ đầy sao",
+   "file": "live_space_glasseye_girl_v1.jpg",
+   "video": "live_space_glasseye_girl_v1.mp4",
+   "cat": "anime",
+   "topic": "live",
+   "style": "anime"
+  },
+  {
+   "id": "live_space_oilpastel_earthrise",
+   "ko": "오일 파스텔 지구돋이",
+   "vi": "Trái Đất mọc nhìn từ Mặt Trăng bằng sáp dầu",
+   "file": "live_space_oilpastel_earthrise_v1.jpg",
+   "video": "live_space_oilpastel_earthrise_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_fut_city_najeon_skygarden",
+   "ko": "하늘 정원이 매달린 밤의 도시",
+   "vi": "Thành phố đêm với những khu vườn treo trên trời",
+   "file": "live_fut_city_najeon_skygarden_v1.jpg",
+   "video": "live_fut_city_najeon_skygarden_v1.mp4",
+   "cat": "najeon",
+   "topic": "live",
+   "style": "najeon"
+  },
+  {
+   "id": "live_fut_city_pixel_night",
+   "ko": "조용한 전기 버스가 지나는 밤거리",
+   "vi": "Phố đêm yên tĩnh với xe buýt điện",
+   "file": "live_fut_city_pixel_night_v1.jpg",
+   "video": "live_fut_city_pixel_night_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_fut_space_najeon_station",
+   "ko": "별빛 속을 도는 우주 정거장",
+   "vi": "Trạm vũ trụ xoay giữa ánh sao",
+   "file": "live_fut_space_najeon_station_v1.jpg",
+   "video": "live_fut_space_najeon_station_v1.mp4",
+   "cat": "najeon",
+   "topic": "live",
+   "style": "najeon"
+  },
+  {
+   "id": "live_fut_space_pixel_elevator",
+   "ko": "바다에서 하늘로 뻗은 우주 엘리베이터",
+   "vi": "Thang máy vũ trụ vươn từ biển lên trời",
+   "file": "live_fut_space_pixel_elevator_v1.jpg",
+   "video": "live_fut_space_pixel_elevator_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_fut_space_oilpastel_stars",
+   "ko": "지붕 위에서 별을 보는 가족",
+   "vi": "Gia đình ngắm sao trên mái nhà",
+   "file": "live_fut_space_oilpastel_stars_v1.jpg",
+   "video": "live_fut_space_oilpastel_stars_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_nat_ch_najeon_matterhorn",
+   "ko": "호수에 비친 마테호른",
+   "vi": "Núi Matterhorn soi bóng xuống hồ",
+   "file": "live_nat_ch_najeon_matterhorn_v1.jpg",
+   "video": "live_nat_ch_najeon_matterhorn_v1.mp4",
+   "cat": "najeon",
+   "topic": "live",
+   "style": "najeon"
+  },
+  {
+   "id": "live_env_oilpastel_whale",
+   "ko": "비닐봉지와 함께 헤엄치는 고래",
+   "vi": "Cá voi bơi giữa những túi nilon",
+   "file": "live_env_oilpastel_whale_v1.jpg",
+   "video": "live_env_oilpastel_whale_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_fut_food_minhwa_seaweed",
+   "ko": "바닷속 해초 밭을 돌보는 해녀",
+   "vi": "Hải nữ chăm sóc cánh đồng rong biển",
+   "file": "live_fut_food_minhwa_seaweed_v1.jpg",
+   "video": "live_fut_food_minhwa_seaweed_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_env_papercut_ocean",
+   "ko": "깊은 바다에 쌓인 플라스틱과 위쪽 맑은 물고기 떼 (종이오림)",
+   "vi": "Rác nhựa dưới đáy biển và đàn cá nơi nước trong (cắt giấy nhiều lớp)",
+   "file": "live_env_papercut_ocean_v1.jpg",
+   "video": "live_env_papercut_ocean_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_env2_pixel_flooded",
+   "ko": "물에 잠긴 거리를 건너는 가족",
+   "vi": "Gia đình chèo thuyền qua phố ngập nước",
+   "file": "live_env2_pixel_flooded_v1.jpg",
+   "video": "live_env2_pixel_flooded_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
    "id": "fut_nature_najeon_crane",
    "ko": "되살아난 습지에 내려앉는 두루미 떼",
    "vi": "Đàn sếu đáp xuống vùng đất ngập nước hồi sinh",
