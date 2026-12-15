@@ -16,7 +16,7 @@ import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 
-/** 설정: 문구 종류, 내 보관함(고르기·랜덤), 언어 */
+/** 설정: 문구 종류, 문구 모양, 아침 알림, 내 보관함(고르기·랜덤), 언어 */
 class SettingsActivity : Activity() {
 
     companion object {
@@ -25,6 +25,9 @@ class SettingsActivity : Activity() {
         private val BG = Color.parseColor("#F4F1EA")
         private val INK = Color.parseColor("#1F2421")
         private val MUTED = Color.parseColor("#6F746F")
+        const val PRIVACY_URL = "https://github.com/fbxoghks21/GratitudeWallpaper/blob/main/docs/privacy-policy.md"
+        // 플레이 콘솔의 '개발자 이메일'과 같게 넣어요 (비어 있으면 문의하기 줄을 숨겨요)
+        const val CONTACT_EMAIL = ""
     }
 
     private val strings = mapOf(
@@ -45,7 +48,19 @@ class SettingsActivity : Activity() {
             "random" to "보관함 배경 랜덤으로 보기",
             "randomSub" to "화면을 켤 때마다 보관함 배경 중 하나로 바뀌어요 (지금 %d장)",
             "randomNeed" to "보관함에 배경을 2장 이상 담으면 켤 수 있어요 (지금 %d장)",
-            "lang" to "언어"
+            "lang" to "언어",
+            "look" to "문구 모양",
+            "lookSub" to "잠금화면 시계나 얼굴을 가리지 않게 자리와 크기를 고르세요",
+            "pos_0" to "위",
+            "pos_1" to "가운데",
+            "pos_2" to "아래",
+            "size_0" to "작게",
+            "size_1" to "보통",
+            "size_2" to "크게",
+            "morning" to "아침 알림 (월·수·토 아침 8시)",
+            "morningSub" to "새 배경과 오늘의 문장이 왔다고 알려 줘요",
+            "privacy" to "개인정보처리방침",
+            "contact" to "문의하기 (메일)"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
@@ -64,7 +79,19 @@ class SettingsActivity : Activity() {
             "random" to "Đổi ngẫu nhiên hình trong bộ sưu tập",
             "randomSub" to "Mỗi lần mở màn hình sẽ đổi sang một hình đã lưu (hiện có %d)",
             "randomNeed" to "Cần từ 2 hình trở lên để bật (hiện có %d)",
-            "lang" to "Ngôn ngữ"
+            "lang" to "Ngôn ngữ",
+            "look" to "Kiểu chữ",
+            "lookSub" to "Chọn vị trí và cỡ chữ để không che đồng hồ hay khuôn mặt",
+            "pos_0" to "Trên",
+            "pos_1" to "Giữa",
+            "pos_2" to "Dưới",
+            "size_0" to "Nhỏ",
+            "size_1" to "Vừa",
+            "size_2" to "Lớn",
+            "morning" to "Nhắc buổi sáng (8 giờ sáng thứ 2, 4, 7)",
+            "morningSub" to "Báo khi có hình nền và câu mới",
+            "privacy" to "Chính sách quyền riêng tư",
+            "contact" to "Liên hệ (email)"
         )
     )
 
@@ -118,6 +145,44 @@ class SettingsActivity : Activity() {
             col.addView(row, lp(top = 10))
         }
 
+        // 문구 모양: 자리(위·가운데·아래)와 크기. 작은 미리보기로 바로 확인해요
+        col.addView(text(s("look"), 16f, INK, bold = true), lp(top = 32))
+        col.addView(text(s("lookSub"), 12f, MUTED), lp(top = 4))
+        Renderer.load(this)
+        val bg = Backgrounds.byId(Prefs.bgId(this))
+        val sample = if (lang == "vi") "Cảm ơn vì hôm nay mình vẫn bình an." else "오늘도 무사히 하루를 보낼 수 있어 감사합니다."
+        val look = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        look.addView(android.widget.ImageView(this).apply {
+            setImageBitmap(Renderer.bitmap(bg, 270, 585, sample))
+            scaleType = android.widget.ImageView.ScaleType.FIT_XY
+            background = rounded(Color.BLACK, dp(12).toFloat())
+            clipToOutline = true
+        }, LinearLayout.LayoutParams(dp(110), dp(238)))
+        val opts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val posRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        (0..2).forEach { v -> posRow.addView(optChip(s("pos_$v"), Prefs.phrasePos(this) == v) { Prefs.setPhrasePos(this, v); render() }) }
+        val sizeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        (0..2).forEach { v -> sizeRow.addView(optChip(s("size_$v"), Prefs.phraseSize(this) == v) { Prefs.setPhraseSize(this, v); render() }) }
+        opts.addView(posRow)
+        opts.addView(sizeRow, lp(top = 12))
+        look.addView(opts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = dp(14) })
+        col.addView(look, lp(top = 12))
+
+        // 아침 알림 (켠 사람만)
+        col.addView(Switch(this).apply {
+            text = s("morning")
+            textSize = 15f
+            setTextColor(INK)
+            isChecked = Morning.isOn(this@SettingsActivity)
+            setOnCheckedChangeListener { _, on ->
+                Morning.setOn(this@SettingsActivity, on)
+                if (on && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 9)
+            }
+        }, lp(top = 24))
+        col.addView(text(s("morningSub"), 12f, MUTED), lp(top = 2))
+
         col.addView(button(s("phraseOpen").format(Prefs.savedPhraseTexts(this, lang).size)) {
             startActivity(Intent(this, PhraseBoxActivity::class.java))
         }, lp(top = 14))
@@ -146,6 +211,21 @@ class SettingsActivity : Activity() {
         langs.addView(langChip("한국어", "ko"))
         langs.addView(langChip("Tiếng Việt", "vi"))
         col.addView(langs, lp(top = 10))
+
+        // 개인정보처리방침 · 문의하기 (구글 플레이 심사에 필요해요)
+        col.addView(text(s("privacy") + " ›", 14f, ACCENT).apply {
+            setPadding(0, dp(12), 0, dp(12))
+            setOnClickListener { openUrl(PRIVACY_URL) }
+        }, lp(top = 28))
+        if (CONTACT_EMAIL.isNotBlank()) col.addView(text(s("contact") + " ›", 14f, ACCENT).apply {
+            setPadding(0, dp(12), 0, dp(12))
+            setOnClickListener {
+                try {
+                    startActivity(Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:$CONTACT_EMAIL"))
+                        .putExtra(Intent.EXTRA_SUBJECT, "감사 배경화면 문의 / Liên hệ"))
+                } catch (e: Exception) { Toast.makeText(this@SettingsActivity, CONTACT_EMAIL, Toast.LENGTH_LONG).show() }
+            }
+        }, lp())
 
         // 앱 버전 (업데이트가 됐는지 확인용)
         val ver = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "?" }
@@ -177,6 +257,29 @@ class SettingsActivity : Activity() {
             Prefs.setKinds(this@SettingsActivity, next)
             render()
         }
+    }
+
+    /** 문구 모양에서 쓰는 작은 선택 버튼 */
+    private fun optChip(t: String, on: Boolean, onClick: () -> Unit) = TextView(this).apply {
+        text = t
+        textSize = 14f
+        typeface = Typeface.DEFAULT_BOLD
+        gravity = Gravity.CENTER
+        minWidth = dp(56)
+        minHeight = dp(44)
+        setPadding(dp(10), dp(8), dp(10), dp(8))
+        setTextColor(if (on) Color.WHITE else INK)
+        background = GradientDrawable().apply {
+            setColor(if (on) ACCENT else Color.WHITE)
+            cornerRadius = dp(12).toFloat()
+            if (!on) setStroke(dp(1), Color.parseColor("#D9D4C8"))
+        }
+        layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) }
+        setOnClickListener { onClick() }
+    }
+
+    private fun openUrl(url: String) {
+        try { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) } catch (e: Exception) {}
     }
 
     private fun langChip(t: String, code: String) = TextView(this).apply {

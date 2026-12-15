@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- 매일 감사 알림 (켠 사람만, 안드로이드 13부터는 켤 때 한 번 물어봐요) -->
+    <!-- 아침 알림 (켠 사람만, 안드로이드 13부터는 켤 때 한 번 물어봐요). 폰을 다시 켜면 알람을 다시 걸어요 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- enableOnBackInvokedCallback=false: 안드로이드 16 대상이어도 지금의 뒤로가기 동작(탭 하나씩 돌아가기 등)을 그대로 써요 -->
     <application
@@ -75,5 +77,27 @@
                 android:name="android.service.wallpaper"
                 android:resource="@xml/wallpaper" />
         </service>
+
+        <receiver
+            android:name=".MorningReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".MorningBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 친구에게 보내기: 만든 그림을 다른 앱(카톡·Zalo 등)에 잠깐 빌려주는 통로 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
     </application>
 </manifest>

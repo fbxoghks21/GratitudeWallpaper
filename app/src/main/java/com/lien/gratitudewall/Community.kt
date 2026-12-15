@@ -20,6 +20,8 @@ import java.util.Date
 object Community {
 
     const val MAX_LEN = 80
+    /** 출시 때는 읽기 전용: 글·댓글 쓰기를 닫아 둬요 (true로 바꾸면 다시 열려요) */
+    const val WRITE_OPEN = false
     private const val HIDE_AT_REPORTS = 3
     private val ZONE: ZoneId = ZoneId.of("Asia/Seoul")
 

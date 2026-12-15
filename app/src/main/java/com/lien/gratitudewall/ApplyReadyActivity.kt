@@ -133,6 +133,7 @@ class ApplyReadyActivity : Activity() {
     }
 
     private fun openWallpaperSettings() {
+        Prefs.setApplyPending(this, System.currentTimeMillis())
         val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
             putExtra(
                 WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,

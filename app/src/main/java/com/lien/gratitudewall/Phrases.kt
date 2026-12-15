@@ -36,14 +36,30 @@ object Prefs {
     }
     fun pickPhrase(ctx: Context): String = sp(ctx).getString("pick_phrase", "") ?: ""
 
+    /** 배경화면 설정 화면으로 보냈다는 표시 (돌아오면 적용됐는지 확인해요) */
+    fun applyPending(ctx: Context): Long = sp(ctx).getLong("apply_pending", 0L)
+    fun setApplyPending(ctx: Context, v: Long) = sp(ctx).edit().putLong("apply_pending", v).apply()
+
+    /** 처음 설치해서 아직 배경을 한 번도 고르지 않았는지 */
+    fun hasBg(ctx: Context): Boolean = sp(ctx).contains("bg")
+
+    /** 문구 자리·크기 (Renderer.pos/size와 같은 숫자) */
+    fun phrasePos(ctx: Context): Int = sp(ctx).getInt("phrase_pos", 2)
+    fun setPhrasePos(ctx: Context, v: Int) = sp(ctx).edit().putInt("phrase_pos", v).apply()
+    fun phraseSize(ctx: Context): Int = sp(ctx).getInt("phrase_size", 1)
+    fun setPhraseSize(ctx: Context, v: Int) = sp(ctx).edit().putInt("phrase_size", v).apply()
+
     /** 배경 받기: 배경마다 광고를 AD_GOAL번 끝까지 보면 그 배경을 받아 보관함에 담겨요. 받은 배경은 광고 없이 다시 적용해요 */
-    // 배경마다 광고 5번 (문구·진행 칸도 이 숫자를 따라가요). 테스트할 때는 1로 낮춰도 돼요
-    const val AD_GOAL = 5
-    fun adProgress(ctx: Context, bgId: String): Int = sp(ctx).getInt("ad_$bgId", 0).coerceIn(0, AD_GOAL - 1)
+    // 일반 배경은 광고 2번, 움직이는 배경은 3번 (문구·진행 칸도 이 숫자를 따라가요). 테스트할 때는 1로 낮춰도 돼요
+    const val AD_GOAL = 2
+    const val AD_GOAL_LIVE = 3
+    fun adGoal(bgId: String): Int =
+        if (Backgrounds.all.firstOrNull { it.id == bgId }?.video == true) AD_GOAL_LIVE else AD_GOAL
+    fun adProgress(ctx: Context, bgId: String): Int = sp(ctx).getInt("ad_$bgId", 0).coerceIn(0, adGoal(bgId) - 1)
     /** 광고 한 번 끝까지 본 것을 한 칸 채우기. 다 채우면 그 배경을 받아 보관함에 담고 true */
     fun addAdStep(ctx: Context, bgId: String): Boolean {
         val p = adProgress(ctx, bgId) + 1
-        if (p >= AD_GOAL) {
+        if (p >= adGoal(bgId)) {
             sp(ctx).edit().remove("ad_$bgId").apply()
             addSaved(ctx, bgId)
             return true
@@ -317,12 +333,22 @@ object Phrases {
 /** 배경 + 문구를 그림으로 그려요 (미리보기, 사진 저장, 라이브 배경화면 공용) */
 object Renderer {
 
+    /** 문구 자리 (0 위 · 1 가운데 · 2 아래)와 글자 크기 (0 작게 · 1 보통 · 2 크게). 설정에서 바꾸고 load()로 읽어요 */
+    @Volatile var pos = 2
+    @Volatile var size = 1
+
+    fun load(ctx: android.content.Context) {
+        pos = Prefs.phrasePos(ctx)
+        size = Prefs.phraseSize(ctx)
+    }
+
     fun drawPhrase(c: Canvas, w: Float, h: Float, text: String) {
         if (text.isBlank()) return
+        val scale = when (size) { 0 -> 0.85f; 2 -> 1.2f; else -> 1f }
         val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             // 긴 문장은 글자를 조금 줄여 3~4줄 안에 들어가게
-            textSize = w * when {
+            textSize = scale * w * when {
                 text.length > 60 -> 0.038f
                 text.length > 40 -> 0.042f
                 else -> 0.046f
@@ -337,8 +363,14 @@ object Renderer {
             .setLineSpacing(0f, 1.25f)
             .build()
         val pad = w * 0.05f
-        val bottom = h * 0.86f          // 잠금화면 아래쪽 손전등/카메라 버튼 위
-        val top = bottom - (layout.height + pad * 2)
+        val boxH = layout.height + pad * 2
+        // 아래: 잠금화면 아래쪽 손전등/카메라 버튼 위 · 위: 시계 아래 · 가운데: 화면 한가운데
+        val top = when (pos) {
+            0 -> h * 0.30f
+            1 -> (h - boxH) / 2f
+            else -> h * 0.86f - boxH
+        }
+        val bottom = top + boxH
         val left = (w - boxW) / 2f
         val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(110, 0, 0, 0) }   // 밝은 배경에서도 글이 잘 보이게 (약 43%)
         c.drawRoundRect(RectF(left, top, left + boxW, bottom), w * 0.05f, w * 0.05f, boxPaint)
