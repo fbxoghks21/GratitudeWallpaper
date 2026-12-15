@@ -30,7 +30,11 @@
 검수함(`review/queue.json`)의 `cat`을 옮길 때는 `style`로도 넣고(`animal`이면 그림체를 보고 art/anime/photo 중 하나), `topic`은 그림 내용을 보고 정해요. 환경 챕터는 모두 `topic: "env"`, 미래 챕터(fut_로 시작)는 모두 `topic: "future"`.
 
 ## 움직이는 배경 (topic: "live")
-- 영상은 `live_<원래 id>.mp4` (세로, 소리 없음, 끝과 처음이 이어지게 1초 겹쳐 4초로 만든 것), 대표 그림은 영상 첫 장면을 1080x1920으로 키운 `live_<원래 id>.jpg`.
-- index.json 항목: `{"id": "live_…", "file": "live_….jpg", "video": "live_….mp4", "topic": "live", "style": 원래 화풍, …}`.
+- 영상은 `live_<원래 id>_vN.mp4` (세로, 소리 없음, 앱은 그대로 반복 재생만 해요), 대표 그림은 같은 이름의 `.jpg` (1080x1920).
+- index.json 항목: `{"id": "live_…", "file": "live_…_vN.jpg", "video": "live_…_vN.mp4", "topic": "live", "style": 원래 화풍, …}`.
 - 앱은 대표 그림만 먼저 받고, 영상은 미리보기·적용할 때 받아요 (데이터 절약). v3.12부터 보여요.
-- 만들기: 힉스필드 영상 → `ffmpeg -i in.mp4 -filter_complex "[0:v]trim=1:5.04,setpts=PTS-STARTPTS[a];[0:v]trim=0:1,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=1:offset=3,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -crf 23 -movflags +faststart live_<id>.mp4`
+- 파일을 바꿀 땐 이름 끝 번호를 올려요 (`_v2` → `_v3`). 같은 이름이면 이미 받은 폰은 새 파일을 받지 않아요.
+- 만들기 (2026-12-15부터): 힉스필드 영상에서 반복이 매끄럽게 이어지도록 미리 다듬은 파일만 넣어요. 방법은 둘 중 하나:
+  1. 가장 비슷한 두 장면을 찾아 그 사이만 잘라 쓰고, 이음매만 짧게(약 12~36프레임) 겹쳐 잇기
+  2. 앞으로 재생한 뒤 거꾸로 재생해 붙이기 (눈·꼬리처럼 겹치면 두 겹으로 보이는 움직임에 좋아요)
+  다듬은 파일과 장면별 방법은 `/mnt/project-files/motion-pick/fixed/README.md`. 예전처럼 끝·처음 1초를 통째로 겹치는 xfade는 쓰지 않아요 (사슴 같은 움직이는 주인공이 두 겹으로 보여요).
