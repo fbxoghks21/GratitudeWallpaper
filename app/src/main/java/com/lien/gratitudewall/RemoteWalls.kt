@@ -25,7 +25,7 @@ object RemoteWalls {
     private const val BASE = "https://raw.githubusercontent.com/fbxoghks21/GratitudeWallpaper/main/wallpapers/"
 
     data class Info(val id: String, val ko: String, val vi: String, val file: String, val cat: String, val best: Boolean = false, val free: Boolean = false,
-                    val topic: String = "scenery", val style: String = "art")
+                    val topic: String = "scenery", val style: String = "art", val video: String = "")
 
     @Volatile private var infos: List<Info> = emptyList()
     private var appCtx: Context? = null
@@ -36,7 +36,7 @@ object RemoteWalls {
 
     /** 사진 배경들 (Bg 형태) */
     val bgs: List<Bg>
-        get() = infos.map { info -> Bg("r_" + info.id, info.ko, info.vi, info.cat, info.best, info.free, info.topic, info.style) { c, w, h -> draw(info, c, w, h) } }
+        get() = infos.map { info -> Bg("r_" + info.id, info.ko, info.vi, info.cat, info.best, info.free, info.topic, info.style, info.video.isNotEmpty()) { c, w, h -> draw(info, c, w, h) } }
 
     fun init(ctx: Context) {
         if (appCtx != null) return
@@ -52,6 +52,47 @@ object RemoteWalls {
         return File(dir(ctx), info.file).exists()
     }
 
+    /** 움직이는 배경: 영상 파일 (아직 안 받았으면 null) */
+    fun videoFile(ctx: Context, bgId: String): File? {
+        init(ctx)
+        val info = infos.firstOrNull { "r_" + it.id == bgId } ?: return null
+        if (info.video.isEmpty()) return null
+        val f = File(dir(ctx), info.video)
+        return if (f.exists()) f else null
+    }
+
+    private val fetching = mutableMapOf<String, MutableList<(Boolean) -> Unit>>()   // 받는 중인 영상 → 다 받으면 알려 줄 곳들
+
+    /**
+     * 움직이는 배경 영상은 데이터를 아끼려고 고를 때(미리보기·적용) 받아요.
+     * 다 받으면 done(true), 못 받으면 done(false). 이미 있으면 바로 done(true).
+     */
+    fun fetchVideo(ctx: Context, bgId: String, done: (Boolean) -> Unit) {
+        init(ctx)
+        val app = ctx.applicationContext
+        val info = infos.firstOrNull { "r_" + it.id == bgId }
+        if (info == null || info.video.isEmpty()) { done(false); return }
+        val f = File(dir(app), info.video)
+        if (f.exists()) { done(true); return }
+        synchronized(fetching) {
+            val waiting = fetching[info.video]
+            if (waiting != null) { waiting.add(done); return }
+            fetching[info.video] = mutableListOf(done)
+        }
+        Thread {
+            var ok = false
+            try {
+                val tmp = File(dir(app), info.video + ".part")
+                tmp.writeBytes(download(BASE + info.video))
+                ok = tmp.renameTo(f)
+            } catch (e: Exception) {
+                // 인터넷이 없으면 다음에 다시
+            }
+            val waiters = synchronized(fetching) { fetching.remove(info.video) }.orEmpty()
+            Handler(Looper.getMainLooper()).post { waiters.forEach { it(ok) } }
+        }.start()
+    }
+
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("remote_walls", Context.MODE_PRIVATE)
     private fun dir(ctx: Context) = File(ctx.filesDir, "walls").apply { mkdirs() }
 
@@ -63,7 +104,7 @@ object RemoteWalls {
             // topic/style 이 없는 예전 항목은 cat 으로 짐작해요
             val topic = o.optString("topic", if (cat == "animal") "animal" else "scenery")
             val style = o.optString("style", if (cat in listOf("photo", "najeon", "anime")) cat else "art")
-            Info(o.getString("id"), o.getString("ko"), o.optString("vi", o.getString("ko")), o.getString("file"), cat, o.optBoolean("best", false), o.optBoolean("free", false), topic, style)
+            Info(o.getString("id"), o.getString("ko"), o.optString("vi", o.getString("ko")), o.getString("file"), cat, o.optBoolean("best", false), o.optBoolean("free", false), topic, style, o.optString("video", ""))
         }
     } catch (e: Exception) {
         emptyList()
