@@ -37,13 +37,16 @@ object Prefs {
     fun pickPhrase(ctx: Context): String = sp(ctx).getString("pick_phrase", "") ?: ""
 
     /** 배경 받기: 배경마다 광고를 AD_GOAL번 끝까지 보면 그 배경을 받아 보관함에 담겨요. 받은 배경은 광고 없이 다시 적용해요 */
-    // 배경마다 광고 5번 (문구·진행 칸도 이 숫자를 따라가요). 테스트할 때는 1로 낮춰도 돼요
-    const val AD_GOAL = 5
-    fun adProgress(ctx: Context, bgId: String): Int = sp(ctx).getInt("ad_$bgId", 0).coerceIn(0, AD_GOAL - 1)
+    // 일반 배경은 광고 2번, 움직이는 배경은 3번 (문구·진행 칸도 이 숫자를 따라가요). 테스트할 때는 1로 낮춰도 돼요
+    const val AD_GOAL = 2
+    const val AD_GOAL_LIVE = 3
+    fun adGoal(bgId: String): Int =
+        if (Backgrounds.all.firstOrNull { it.id == bgId }?.video == true) AD_GOAL_LIVE else AD_GOAL
+    fun adProgress(ctx: Context, bgId: String): Int = sp(ctx).getInt("ad_$bgId", 0).coerceIn(0, adGoal(bgId) - 1)
     /** 광고 한 번 끝까지 본 것을 한 칸 채우기. 다 채우면 그 배경을 받아 보관함에 담고 true */
     fun addAdStep(ctx: Context, bgId: String): Boolean {
         val p = adProgress(ctx, bgId) + 1
-        if (p >= AD_GOAL) {
+        if (p >= adGoal(bgId)) {
             sp(ctx).edit().remove("ad_$bgId").apply()
             addSaved(ctx, bgId)
             return true

@@ -658,8 +658,9 @@ class MainActivity : Activity() {
         } else {
             val p = Prefs.adProgress(this, bgId)
             col.addView(button(s("live"), GOLD) { watchAdForBg(bgId) }, full(top = 16))
-            col.addView(label(s("adNote").format(Prefs.AD_GOAL), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
-            if (Prefs.AD_GOAL > 1) col.addView(label("●".repeat(p) + "○".repeat(Prefs.AD_GOAL - p) + "  $p/${Prefs.AD_GOAL}", 15f, GOLD, bold = true)
+            val goal = Prefs.adGoal(bgId)
+            col.addView(label(s("adNote").format(goal), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
+            if (goal > 1) col.addView(label("●".repeat(p) + "○".repeat(goal - p) + "  $p/$goal", 15f, GOLD, bold = true)
                 .apply { gravity = Gravity.CENTER }, full(top = 2))
         }
 
@@ -943,7 +944,7 @@ class MainActivity : Activity() {
             status.text = when {
                 b.id in Prefs.saved(this) -> s("ownedNote")
                 b.free || Prefs.TEST_FREE -> s("freeNote")
-                else -> s("adNote").format(Prefs.AD_GOAL)
+                else -> s("adNote").format(Prefs.adGoal(b.id))
             } + (if (list.size > 1) "  (${i + 1}/${list.size})" else "") +
                 (if (b.video) "\n" + (if (RemoteWalls.videoFile(this, b.id) == null) s("liveLoading") else s("liveNote")) else "")
         }
@@ -1299,7 +1300,7 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 광고 한 번 끝까지 보면 한 칸. 다섯 칸을 채우면 그 배경을 받아 보관함에 담고 바로 적용 화면으로 */
+    /** 광고 한 번 끝까지 보면 한 칸. 칸을 다 채우면 (일반 2칸, 움직이는 배경 3칸) 그 배경을 받아 보관함에 담고 바로 적용 화면으로 */
     private fun watchAdForBg(bgId: String) {
         withRewardedAd("live") {
             if (Prefs.addAdStep(this, bgId)) {
@@ -1307,7 +1308,8 @@ class MainActivity : Activity() {
                 applyLiveWallpaper(phrase)
             } else {
                 val p = Prefs.adProgress(this, bgId)
-                toast(s("adStep").format(p, Prefs.AD_GOAL, Prefs.AD_GOAL - p))
+                val goal = Prefs.adGoal(bgId)
+                toast(s("adStep").format(p, goal, goal - p))
             }
             build()
         }
