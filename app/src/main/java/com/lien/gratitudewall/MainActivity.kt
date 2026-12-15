@@ -560,7 +560,6 @@ class MainActivity : Activity() {
                         if (todayPlayer !== mp) return@setOnPreparedListener
                         fit(mp.videoWidth, mp.videoHeight)
                         mp.start()
-                        videoView.visibility = View.VISIBLE
                         val bw = 540; val bh = 1170
                         val bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
                         Renderer.drawPhrase(Canvas(bmp), bw.toFloat(), bh.toFloat(), shownPhrase)
@@ -605,7 +604,8 @@ class MainActivity : Activity() {
             setPadding(dp(5), dp(5), dp(5), dp(5))
             clipToOutline = true
         }
-        val videoView = TextureView(this).apply { visibility = View.INVISIBLE }
+        // 숨겨 두면(INVISIBLE) 화면이 안 그려져서 영상 칸이 끝내 안 생겨요 → 보이게 두고 그림이 위를 덮게
+        val videoView = TextureView(this)
         shot.addView(videoView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         shot.addView(preview, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         val frame = LinearLayout(this).apply { gravity = Gravity.CENTER_HORIZONTAL }
