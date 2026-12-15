@@ -465,7 +465,13 @@ class MainActivity : Activity() {
 
     // ---------------- 화면 ----------------
 
+    override fun onPause() {
+        super.onPause()
+        stopTodayVideo()
+    }
+
     private fun build() {
+        stopTodayVideo()
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(BG) }
         val scroll = ScrollView(this)
         val col = LinearLayout(this).apply {
@@ -522,6 +528,61 @@ class MainActivity : Activity() {
         col.addView(header)
     }
 
+    /** 오늘 탭 미리보기에서 움직이는 배경을 반복 재생 (소리 없이, 칸에 꽉 차게) */
+    private var todayPlayer: MediaPlayer? = null
+
+    private fun stopTodayVideo() {
+        try { todayPlayer?.release() } catch (e: Exception) {}
+        todayPlayer = null
+    }
+
+    private fun playTodayVideo(videoView: TextureView, image: ImageView, file: java.io.File) {
+        val shownPhrase = phrase
+        fun fit(vw: Int, vh: Int) {
+            val w = videoView.width.toFloat(); val h = videoView.height.toFloat()
+            if (vw <= 0 || vh <= 0 || w <= 0f || h <= 0f) return
+            val va = vw.toFloat() / vh; val sa = w / h
+            val m = Matrix()
+            if (va > sa) m.setScale(va / sa, 1f, w / 2f, h / 2f) else m.setScale(1f, sa / va, w / 2f, h / 2f)
+            videoView.setTransform(m)
+        }
+        fun start(st: SurfaceTexture) {
+            stopTodayVideo()
+            try {
+                val surface = Surface(st)
+                todayPlayer = MediaPlayer().apply {
+                    setDataSource(file.path)
+                    setSurface(surface)
+                    isLooping = true
+                    setVolume(0f, 0f)
+                    setOnVideoSizeChangedListener { _, vw, vh -> fit(vw, vh) }
+                    setOnPreparedListener { mp ->
+                        if (todayPlayer !== mp) return@setOnPreparedListener
+                        fit(mp.videoWidth, mp.videoHeight)
+                        mp.start()
+                        videoView.visibility = View.VISIBLE
+                        val bw = 540; val bh = 1170
+                        val bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
+                        Renderer.drawPhrase(Canvas(bmp), bw.toFloat(), bh.toFloat(), shownPhrase)
+                        image.setImageBitmap(bmp)
+                    }
+                    setOnErrorListener { _, _, _ -> true }
+                    prepareAsync()
+                }
+                surface.release()
+            } catch (e: Exception) {
+                stopTodayVideo()
+            }
+        }
+        videoView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+            override fun onSurfaceTextureAvailable(t: SurfaceTexture, w: Int, h: Int) { start(t) }
+            override fun onSurfaceTextureSizeChanged(t: SurfaceTexture, w: Int, h: Int) {}
+            override fun onSurfaceTextureDestroyed(t: SurfaceTexture): Boolean { stopTodayVideo(); return true }
+            override fun onSurfaceTextureUpdated(t: SurfaceTexture) {}
+        }
+        videoView.surfaceTexture?.let { start(it) }
+    }
+
     // ----- ① 오늘: 큰 미리보기 + 적용하기 버튼 하나 -----
 
     private fun todayTab(col: LinearLayout) {
@@ -534,21 +595,37 @@ class MainActivity : Activity() {
         val bg = Backgrounds.byId(Prefs.bgId(this))
         val preview = ImageView(this).apply {
             setImageBitmap(Renderer.bitmap(bg, 540, 1170, phrase))
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            adjustViewBounds = true
-            background = rounded(Color.BLACK, dp(24).toFloat())
-            setPadding(dp(5), dp(5), dp(5), dp(5))
-            clipToOutline = true
+            scaleType = ImageView.ScaleType.FIT_XY
             contentDescription = s("tapPreview")
             setOnClickListener { phrase = Phrases.random(this@MainActivity, phrase); build() }
         }
+        // 그림 칸: 움직이는 배경이면 뒤에 영상을 깔고 그림 자리엔 문구만 남겨요 (받기 전에도 움직이는 모습을 볼 수 있게)
+        val shot = FrameLayout(this).apply {
+            background = rounded(Color.BLACK, dp(24).toFloat())
+            setPadding(dp(5), dp(5), dp(5), dp(5))
+            clipToOutline = true
+        }
+        val videoView = TextureView(this).apply { visibility = View.INVISIBLE }
+        shot.addView(videoView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        shot.addView(preview, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         val frame = LinearLayout(this).apply { gravity = Gravity.CENTER_HORIZONTAL }
         // 화면 높이에 맞춰요: 작은 폰에서도 적용 버튼이 첫 화면 안에 보이게 (260~420dp)
         val screenDp = (resources.displayMetrics.heightPixels / resources.displayMetrics.density).toInt()
-        frame.addView(preview, LinearLayout.LayoutParams(WRAP_CONTENT, dp((screenDp - 380).coerceIn(260, 420))))
+        val shotH = dp((screenDp - 380).coerceIn(260, 420))
+        frame.addView(shot, LinearLayout.LayoutParams((shotH - dp(10)) * 540 / 1170 + dp(10), shotH))
         col.addView(frame, full(top = 14))
-        col.addView(label(s("nowBgShort").format(bg.name(lang)) + (if (bg.video) "\n" + s("liveNote") else ""), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
-        if (bg.video) RemoteWalls.fetchVideo(this, bg.id) {}   // 적용하기 전에 영상을 미리 받아 둬요
+        val bgLine = label("", 13f, MUTED).apply { gravity = Gravity.CENTER }
+        fun bgLineText() = s("nowBgShort").format(bg.name(lang)) +
+            (if (bg.video) "\n" + (if (RemoteWalls.videoFile(this, bg.id) == null) s("liveLoading") else s("liveNote")) else "")
+        bgLine.text = bgLineText()
+        col.addView(bgLine, full(top = 6))
+        if (bg.video) {
+            val f = RemoteWalls.videoFile(this, bg.id)
+            if (f != null) playTodayVideo(videoView, preview, f)
+            else RemoteWalls.fetchVideo(this, bg.id) { ok ->   // 다 받으면 바로 움직이게
+                if (ok && tab == TAB_TODAY && Prefs.bgId(this) == bg.id) build()
+            }
+        }
 
         // 담기·다른 문장·배경 바꾸기 버튼은 뺐어요: 그림을 누르면 다른 문장, 배경은 배경 탭, 담기는 문장 탭에서
 
