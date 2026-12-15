@@ -470,10 +470,17 @@ class MainActivity : Activity() {
         stopTodayVideo()
     }
 
+    private var scrollView: ScrollView? = null
+    private var builtTab: String? = null
+
     private fun build() {
         stopTodayVideo()
+        // 같은 탭을 다시 그릴 땐(새 배경 받기·미리보기 닫기 등) 보던 위치 그대로. 탭을 바꿀 때만 맨 위로
+        val keepY = if (builtTab == tab) scrollView?.scrollY ?: 0 else 0
+        builtTab = tab
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(BG) }
         val scroll = ScrollView(this)
+        scrollView = scroll
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(20), dp(16), dp(24))
@@ -489,6 +496,7 @@ class MainActivity : Activity() {
         root.addView(View(this).apply { setBackgroundColor(LINE) }, LinearLayout.LayoutParams(MATCH_PARENT, dp(1)))
         root.addView(navBar(), LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         setContentView(root)
+        if (keepY > 0) scroll.post { scroll.scrollTo(0, keepY) }
     }
 
     /** 아래 탭 4개 (안드로이드 가이드: 같은 단계 화면 3~5개는 아래 내비게이션 바) */
