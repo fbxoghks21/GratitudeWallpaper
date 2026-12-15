@@ -1992,6 +1992,78 @@
    "cat": "photo",
    "topic": "live",
    "style": "photo"
+  },
+  {
+   "id": "fut_nature_najeon_crane",
+   "ko": "되살아난 습지에 내려앉는 두루미 떼",
+   "vi": "Đàn sếu đáp xuống vùng đất ngập nước hồi sinh",
+   "file": "fut_nature_najeon_crane.jpg",
+   "cat": "najeon",
+   "topic": "future",
+   "style": "najeon"
+  },
+  {
+   "id": "fut_nature_watercolor_bridge",
+   "ko": "동물 다리를 건너는 여우와 너구리",
+   "vi": "Cáo và gấu mèo băng qua cầu dành cho động vật",
+   "file": "fut_nature_watercolor_bridge.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_nature_anime_forest",
+   "ko": "함께 심은 숲이 그늘이 된 언덕",
+   "vi": "Ngọn đồi rợp bóng cây mọi người cùng trồng",
+   "file": "fut_nature_anime_forest.jpg",
+   "cat": "anime",
+   "topic": "future",
+   "style": "anime"
+  },
+  {
+   "id": "fut_nature_inkwash_tiger",
+   "ko": "깊은 산에 돌아온 호랑이",
+   "vi": "Hổ trở về núi sâu",
+   "file": "fut_nature_inkwash_tiger.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_nature_pixel_fireflies",
+   "ko": "개울가에 돌아온 반딧불이",
+   "vi": "Đom đóm trở lại bên suối",
+   "file": "fut_nature_pixel_fireflies.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_nature_batik_rainforest",
+   "ko": "다시 우거진 열대우림의 앵무새와 원숭이",
+   "vi": "Vẹt và khỉ trong rừng mưa xanh tốt trở lại",
+   "file": "fut_nature_batik_rainforest.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_nature_oil_glacier",
+   "ko": "다시 얼기 시작한 빙하 앞의 산양",
+   "vi": "Dê núi trước sông băng bắt đầu đóng băng lại",
+   "file": "fut_nature_oil_glacier.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
+  },
+  {
+   "id": "fut_nature_stainedglass_seed",
+   "ko": "두 손 위 씨앗에서 자라는 지구 나무",
+   "vi": "Cây trái đất mọc từ hạt giống trên đôi tay",
+   "file": "fut_nature_stainedglass_seed.jpg",
+   "cat": "art",
+   "topic": "future",
+   "style": "art"
   }
  ]
 }
