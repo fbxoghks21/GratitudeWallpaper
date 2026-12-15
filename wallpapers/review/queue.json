@@ -2601,6 +2601,42 @@
    "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 6장 자연)",
    "prompt": "실사 사진 같은: 옛 고속도로 위로 숲이 자라 사슴이 지나는 모습",
    "published": "2026-12-15"
+  },
+  {
+   "no": 189,
+   "id": "fut_nature_najeon_crane",
+   "ko": "되살아난 습지에 내려앉는 두루미 떼",
+   "vi": "Đàn sếu đáp xuống vùng đất ngập nước hồi sinh",
+   "file": "review/20261215_fut_nature_najeon_crane.jpg",
+   "cat": "najeon",
+   "chapter": "미래 6장 자연",
+   "made": "2026-12-15",
+   "tool": "meta-ai",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 6장 자연)"
+  },
+  {
+   "no": 190,
+   "id": "fut_nature_watercolor_bridge",
+   "ko": "동물 다리를 건너는 여우와 너구리",
+   "vi": "Cáo và gấu mèo băng qua cầu dành cho động vật",
+   "file": "review/20261215_fut_nature_watercolor_bridge.jpg",
+   "cat": "art",
+   "chapter": "미래 6장 자연",
+   "made": "2026-12-15",
+   "tool": "meta-ai",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 6장 자연)"
+  },
+  {
+   "no": 191,
+   "id": "fut_nature_anime_forest",
+   "ko": "함께 심은 숲이 그늘이 된 언덕",
+   "vi": "Ngọn đồi rợp bóng cây mọi người cùng trồng",
+   "file": "review/20261215_fut_nature_anime_forest.jpg",
+   "cat": "anime",
+   "chapter": "미래 6장 자연",
+   "made": "2026-12-15",
+   "tool": "meta-ai",
+   "ref": "2026-12-14 리엔 요청: 미래를 여러 방면의 시야로, 다양한 그림 기법으로 (미래 6장 자연)"
   }
  ]
 }
