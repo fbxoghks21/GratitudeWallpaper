@@ -485,6 +485,9 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(20), dp(16), dp(24))
         }
+        // 미리보기 창을 닫을 때 안쪽 칸으로 초점이 가면서 맨 위로 굴러가지 않게
+        col.isFocusableInTouchMode = true
+        col.descendantFocusability = android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS
         scroll.addView(col)
         root.addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         when (tab) {
@@ -496,7 +499,17 @@ class MainActivity : Activity() {
         root.addView(View(this).apply { setBackgroundColor(LINE) }, LinearLayout.LayoutParams(MATCH_PARENT, dp(1)))
         root.addView(navBar(), LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         setContentView(root)
-        if (keepY > 0) scroll.post { scroll.scrollTo(0, keepY) }
+        if (keepY > 0) restoreScroll(scroll, keepY)
+    }
+
+    /** 다시 그린 목록을 보던 위치로. 목록 높이가 정해진 다음(첫 배치 뒤)에 옮겨야 맨 위로 튀지 않아요 */
+    private fun restoreScroll(scroll: ScrollView, y: Int) {
+        scroll.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+            override fun onLayoutChange(v: View, l: Int, t: Int, r: Int, b: Int, ol: Int, ot: Int, orr: Int, ob: Int) {
+                scroll.removeOnLayoutChangeListener(this)
+                scroll.scrollTo(0, y)
+            }
+        })
     }
 
     /** 아래 탭 4개 (안드로이드 가이드: 같은 단계 화면 3~5개는 아래 내비게이션 바) */
