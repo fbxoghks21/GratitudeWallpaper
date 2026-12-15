@@ -1982,6 +1982,16 @@
    "cat": "najeon",
    "topic": "live",
    "style": "najeon"
+  },
+  {
+   "id": "live_fut_nature_photo_rewild",
+   "ko": "숲이 된 옛 고속도로와 사슴",
+   "vi": "Con đường cũ thành rừng và đàn hươu",
+   "file": "live_fut_nature_photo_rewild.jpg",
+   "video": "live_fut_nature_photo_rewild.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
   }
  ]
 }
