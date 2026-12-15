@@ -2064,6 +2064,60 @@
    "cat": "art",
    "topic": "future",
    "style": "art"
+  },
+  {
+   "id": "animal_watercolor_fox_blossom",
+   "ko": "꽃나무 아래 잠든 아기 여우",
+   "vi": "Cáo nhỏ ngủ dưới cây hoa",
+   "file": "animal_watercolor_fox_blossom.jpg",
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
+  },
+  {
+   "id": "flower_photo_dew_tulips",
+   "ko": "아침 이슬 맺힌 튤립",
+   "vi": "Hoa tulip đọng sương sớm",
+   "file": "flower_photo_dew_tulips.jpg",
+   "cat": "photo",
+   "topic": "flower",
+   "style": "photo"
+  },
+  {
+   "id": "scenery_photo_misty_lake",
+   "ko": "안개 낀 새벽 호수",
+   "vi": "Hồ sương sớm bình minh",
+   "file": "scenery_photo_misty_lake.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "people_gouache_porch_tea",
+   "ko": "툇마루에서 차 마시는 노부부",
+   "vi": "Đôi vợ chồng già uống trà trước hiên",
+   "file": "people_gouache_porch_tea.jpg",
+   "cat": "art",
+   "topic": "people",
+   "style": "art"
+  },
+  {
+   "id": "animal_photo_sea_otters",
+   "ko": "손잡고 떠 있는 해달",
+   "vi": "Rái cá biển nắm tay nhau",
+   "file": "animal_photo_sea_otters.jpg",
+   "cat": "photo",
+   "topic": "animal",
+   "style": "photo"
+  },
+  {
+   "id": "flower_oil_peony_jug",
+   "ko": "창가의 작약 꽃병",
+   "vi": "Bình hoa mẫu đơn bên cửa sổ",
+   "file": "flower_oil_peony_jug.jpg",
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
   }
  ]
 }
