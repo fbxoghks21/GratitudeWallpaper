@@ -69,7 +69,11 @@ class CollectionActivity : Activity() {
             "editPool" to "🔀 랜덤 묶음 고치기",
             "editHint" to "✓ 표시된 그림이 지금 랜덤 묶음이에요. 눌러서 넣고 빼세요.",
             "savePool" to "🔀 이 %d장으로 랜덤 저장",
-            "poolSaved" to "랜덤 묶음을 %d장으로 바꿨어요"
+            "poolSaved" to "랜덤 묶음을 %d장으로 바꿨어요",
+            "fAll" to "전체 %d",
+            "fLive" to "🎬 움직이는 %d",
+            "fStill" to "🖼 일반 %d",
+            "emptyF" to "이 종류는 아직 담은 배경이 없어요."
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
@@ -98,7 +102,11 @@ class CollectionActivity : Activity() {
             "editPool" to "🔀 Sửa nhóm ngẫu nhiên",
             "editHint" to "Hình có dấu ✓ đang trong nhóm ngẫu nhiên. Chạm để thêm hoặc bỏ.",
             "savePool" to "🔀 Lưu nhóm %d hình",
-            "poolSaved" to "Đã đổi nhóm ngẫu nhiên thành %d hình"
+            "poolSaved" to "Đã đổi nhóm ngẫu nhiên thành %d hình",
+            "fAll" to "Tất cả %d",
+            "fLive" to "🎬 Hình động %d",
+            "fStill" to "🖼 Hình tĩnh %d",
+            "emptyF" to "Chưa có hình nào thuộc loại này."
         )
     )
 
@@ -108,6 +116,7 @@ class CollectionActivity : Activity() {
     private val picked = linkedSetOf<String>()
     private var scrollView: ScrollView? = null
     private var activePool: Set<String> = emptySet()
+    private var filter = "all"   // all · live(움직이는 배경) · still(일반 배경)
 
     private fun s(key: String) = strings[lang]?.get(key) ?: key
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -180,8 +189,24 @@ class CollectionActivity : Activity() {
             col.addView(st, lp(bottom = 10))
         }
 
+        // 움직이는 배경 / 일반 배경 나눠 보기 (둘 다 있을 때만)
+        val liveN = list.count { it.video }
+        if (liveN == 0 || liveN == list.size) filter = "all"
+        if (liveN > 0 && liveN < list.size) {
+            val fr = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            listOf("all" to s("fAll").format(list.size), "live" to s("fLive").format(liveN), "still" to s("fStill").format(list.size - liveN))
+                .forEach { (k, label) ->
+                    fr.addView(chip(label, filter == k) { filter = k; picked.clear(); render() })
+                    fr.addView(View(this), LinearLayout.LayoutParams(dp(6), 1))
+                }
+            col.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(fr) }, lp(bottom = 10))
+        }
+        val shown = when (filter) { "live" -> list.filter { it.video }; "still" -> list.filter { !it.video }; else -> list }
+
         if (list.isEmpty()) {
             col.addView(text(s("empty"), 14f, MUTED), lp(top = 16))
+        } else if (shown.isEmpty()) {
+            col.addView(text(s("emptyF"), 14f, MUTED), lp(top = 16))
         } else {
             // 고르기 버튼 줄
             val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -190,14 +215,14 @@ class CollectionActivity : Activity() {
                 if (activePool.isNotEmpty()) {
                     bar.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
                     bar.addView(chip(s("editPool"), false) {
-                        selecting = true; editingPool = true
+                        selecting = true; editingPool = true; filter = "all"   // 묶음 고칠 땐 전체를 보여 줘요
                         picked.clear(); picked.addAll(list.map { it.id }.filter { it in activePool })
                         render()
                     })
                 }
             } else {
                 bar.addView(chip(s("all"), false) {
-                    if (picked.size == list.size) picked.clear() else picked.addAll(list.map { it.id })
+                    if (picked.size == shown.size) picked.clear() else picked.addAll(shown.map { it.id })
                     render()
                 })
                 bar.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
@@ -206,7 +231,7 @@ class CollectionActivity : Activity() {
             col.addView(bar, lp(bottom = 6))
             if (editingPool) col.addView(text(s("editHint"), 13f, ACCENT, bold = true), lp(bottom = 4))
 
-            list.chunked(3).forEach { rowItems ->
+            shown.chunked(3).forEach { rowItems ->
                 val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
                 rowItems.forEach { b -> row.addView(cell(b, b.id == current), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }
                 repeat(3 - rowItems.size) { row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f)) }
