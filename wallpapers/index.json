@@ -2118,6 +2118,114 @@
    "cat": "art",
    "topic": "flower",
    "style": "art"
+  },
+  {
+   "id": "nat_kr_inkwash_seorak",
+   "ko": "설악산 울산바위와 구름 바다",
+   "vi": "Đá Ulsan và biển mây núi Seorak",
+   "file": "nat_kr_inkwash_seorak.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_jp_watercolor_kamikochi",
+   "ko": "가미코치 계곡의 맑은 강",
+   "vi": "Dòng sông trong vắt ở thung lũng Kamikochi",
+   "file": "nat_jp_watercolor_kamikochi.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_cn_photo_zhangjiajie",
+   "ko": "장자제 바위 봉우리와 운무",
+   "vi": "Những đỉnh đá Trương Gia Giới trong sương",
+   "file": "nat_cn_photo_zhangjiajie.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "nat_vn_anime_bangioc",
+   "ko": "반지옥 폭포",
+   "vi": "Thác Bản Giốc",
+   "file": "nat_vn_anime_bangioc.jpg",
+   "cat": "anime",
+   "topic": "scenery",
+   "style": "anime"
+  },
+  {
+   "id": "nat_no_oil_geiranger",
+   "ko": "게이랑에르 피오르",
+   "vi": "Vịnh hẹp Geiranger",
+   "file": "nat_no_oil_geiranger.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_is_photo_kirkjufell",
+   "ko": "키르큐펠산과 폭포 위 오로라",
+   "vi": "Cực quang trên núi Kirkjufell và thác nước",
+   "file": "nat_is_photo_kirkjufell.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "nat_nz_watercolor_milford",
+   "ko": "밀퍼드 사운드",
+   "vi": "Vịnh Milford Sound",
+   "file": "nat_nz_watercolor_milford.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_ca_anime_moraine",
+   "ko": "모레인 호수",
+   "vi": "Hồ Moraine",
+   "file": "nat_ca_anime_moraine.jpg",
+   "cat": "anime",
+   "topic": "scenery",
+   "style": "anime"
+  },
+  {
+   "id": "nat_us_papercut_grandcanyon",
+   "ko": "그랜드캐니언의 해돋이",
+   "vi": "Bình minh ở Grand Canyon",
+   "file": "nat_us_papercut_grandcanyon.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_ch_najeon_matterhorn",
+   "ko": "호수에 비친 마테호른",
+   "vi": "Núi Matterhorn soi bóng xuống hồ",
+   "file": "nat_ch_najeon_matterhorn.jpg",
+   "cat": "najeon",
+   "topic": "scenery",
+   "style": "najeon"
+  },
+  {
+   "id": "nat_bo_photo_uyuni",
+   "ko": "우유니 소금사막의 거울 하늘",
+   "vi": "Bầu trời như gương trên sa mạc muối Uyuni",
+   "file": "nat_bo_photo_uyuni.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "nat_tz_oilpastel_kilimanjaro",
+   "ko": "킬리만자로와 세렝게티 초원",
+   "vi": "Núi Kilimanjaro và đồng cỏ Serengeti",
+   "file": "nat_tz_oilpastel_kilimanjaro.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
   }
  ]
 }
