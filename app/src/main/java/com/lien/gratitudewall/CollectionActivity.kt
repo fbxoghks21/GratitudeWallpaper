@@ -299,6 +299,14 @@ class CollectionActivity : Activity() {
             clipToOutline = true
             alpha = if (selecting && !isPicked) 0.85f else 1f
         }, FrameLayout.LayoutParams(MATCH_PARENT, dp(190)))
+        if (b.video) {   // 움직이는 배경 표시
+            frame.addView(TextView(this).apply {
+                text = "🎬"
+                textSize = 12f
+                gravity = Gravity.CENTER
+                background = rounded(Color.parseColor("#CCFFFFFF"), dp(12).toFloat())
+            }, FrameLayout.LayoutParams(dp(24), dp(24)).apply { gravity = Gravity.TOP or Gravity.START; setMargins(dp(8), dp(8), 0, 0) })
+        }
         if (inPool && !selecting) {
             frame.addView(TextView(this).apply {
                 text = "🔀"
@@ -334,7 +342,7 @@ class CollectionActivity : Activity() {
             true
         }
         box.addView(frame, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-        box.addView(text(if (isCurrent) s("now") else b.name(lang), 12f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
+        box.addView(text((if (b.video) "🎬 " else "") + (if (isCurrent) s("now") else b.name(lang)), 12f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
             gravity = Gravity.CENTER
             maxLines = 1
         }, lp(top = 4))
