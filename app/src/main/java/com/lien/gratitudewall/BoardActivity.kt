@@ -59,7 +59,9 @@ class BoardActivity : Activity() {
             "p_empty" to "내용을 입력해 주세요",
             "p_long" to "80자까지 쓸 수 있어요",
             "p_bad" to "다른 사람이 불편할 수 있는 표현이 있어요",
-            "p_private" to "전화번호·링크 같은 개인정보는 올릴 수 없어요"
+            "p_private" to "전화번호·링크 같은 개인정보는 올릴 수 없어요",
+            "soon" to "✍️ 글쓰기는 곧 열려요. 지금은 감사글을 읽고 ❤️ 공감할 수 있어요.",
+            "emptyRO" to "아직 글이 없어요. 글쓰기가 열리면 알려 드릴게요."
         ),
         "vi" to mapOf(
             "title" to "Bảng đồng cảm",
@@ -86,7 +88,9 @@ class BoardActivity : Activity() {
             "p_empty" to "Vui lòng nhập nội dung",
             "p_long" to "Tối đa 80 ký tự",
             "p_bad" to "Có từ ngữ có thể làm người khác khó chịu",
-            "p_private" to "Không được đăng số điện thoại, đường link"
+            "p_private" to "Không được đăng số điện thoại, đường link",
+            "soon" to "✍️ Sắp mở chức năng viết bài. Hiện bạn có thể đọc và ❤️ thả tim.",
+            "emptyRO" to "Chưa có bài nào. Chúng tôi sẽ báo khi mở chức năng viết bài."
         )
     )
 
@@ -157,7 +161,13 @@ class BoardActivity : Activity() {
         col.addView(tabs, lp(top = 16, bottom = 8))
 
         // 글쓰기 (이번 주 탭에서만)
-        if (tab == 0L) {
+        if (tab == 0L && !Community.WRITE_OPEN) {
+            col.addView(text(s("soon"), 13f, MUTED).apply {
+                background = rounded(CARD, dp(14).toFloat())
+                setPadding(dp(14), dp(12), dp(14), dp(12))
+            }, lp(top = 4, bottom = 8))
+        }
+        if (tab == 0L && Community.WRITE_OPEN) {
             val input = EditText(this).apply {
                 hint = s("hint")
                 textSize = 15f
@@ -202,7 +212,7 @@ class BoardActivity : Activity() {
         when {
             loading -> col.addView(text(s("loading"), 14f, MUTED), lp(top = 16))
             failed || list == null -> col.addView(text(s("fail"), 14f, RED), lp(top = 16))
-            list.isEmpty() -> col.addView(text(if (tab == 0L) s("empty") else s("emptyLast"), 14f, MUTED), lp(top = 16))
+            list.isEmpty() -> col.addView(text(if (tab == 0L) s(if (Community.WRITE_OPEN) "empty" else "emptyRO") else s("emptyLast"), 14f, MUTED), lp(top = 16))
             else -> list.forEachIndexed { i, p -> col.addView(card(p, tab == 1L && i < 3 && p.likes >= 1), lp(top = 10)) }
         }
 

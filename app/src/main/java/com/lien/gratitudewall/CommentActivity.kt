@@ -140,42 +140,44 @@ class CommentActivity : Activity() {
             else -> list.forEach { c -> col.addView(row(c), lp(top = 8)) }
         }
 
-        // 쓰기
-        val input = EditText(this).apply {
-            hint = s("hint")
-            textSize = 15f
-            filters = arrayOf(InputFilter.LengthFilter(Community.MAX_LEN))
-            setText(draft)
-            addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
-                override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
-                override fun afterTextChanged(e: Editable?) { draft = e?.toString() ?: "" }
-            })
-            background = rounded(CARD, dp(14).toFloat())
-            setPadding(dp(14), dp(12), dp(14), dp(12))
-        }
-        col.addView(input, lp(top = 20))
-        col.addView(Button(this).apply {
-            text = s("send")
-            isAllCaps = false
-            setTextColor(Color.WHITE)
-            background = rounded(ACCENT, dp(14).toFloat())
-            setOnClickListener {
-                val v = input.text.toString().trim()
-                val p = Community.problem(v)
-                if (p != null) { toast(s("p_$p")); return@setOnClickListener }
-                isEnabled = false
-                Community.addComment(this@CommentActivity, postId, v) { ok ->
-                    if (ok) {
-                        draft = ""
-                        load()
-                    } else {
-                        isEnabled = true
-                        toast(s("fail"))
+        // 쓰기 (출시 때는 닫아 둬요)
+        if (Community.WRITE_OPEN) {
+            val input = EditText(this).apply {
+                hint = s("hint")
+                textSize = 15f
+                filters = arrayOf(InputFilter.LengthFilter(Community.MAX_LEN))
+                setText(draft)
+                addTextChangedListener(object : TextWatcher {
+                    override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
+                    override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
+                    override fun afterTextChanged(e: Editable?) { draft = e?.toString() ?: "" }
+                })
+                background = rounded(CARD, dp(14).toFloat())
+                setPadding(dp(14), dp(12), dp(14), dp(12))
+            }
+            col.addView(input, lp(top = 20))
+            col.addView(Button(this).apply {
+                text = s("send")
+                isAllCaps = false
+                setTextColor(Color.WHITE)
+                background = rounded(ACCENT, dp(14).toFloat())
+                setOnClickListener {
+                    val v = input.text.toString().trim()
+                    val p = Community.problem(v)
+                    if (p != null) { toast(s("p_$p")); return@setOnClickListener }
+                    isEnabled = false
+                    Community.addComment(this@CommentActivity, postId, v) { ok ->
+                        if (ok) {
+                            draft = ""
+                            load()
+                        } else {
+                            isEnabled = true
+                            toast(s("fail"))
+                        }
                     }
                 }
-            }
-        }, lp(top = 8))
+            }, lp(top = 8))
+        }
 
         setContentView(root)
     }

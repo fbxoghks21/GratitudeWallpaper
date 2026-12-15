@@ -143,6 +143,13 @@ class MainActivity : Activity() {
             "cat_people" to "🙂 사람",
             "cat_env" to "🌍 환경",
             "cat_future" to "🔭 미래",
+            "cat_more" to "··· 더보기",
+            "doneTitle" to "🎉 적용됐어요!",
+            "doneBody" to "화면을 껐다 켜면 오늘의 문장이 보여요.\n마음에 들면 친구에게도 보내 보세요.",
+            "doneShare" to "💌 친구에게 보내기",
+            "close" to "닫기",
+            "failTitle" to "아직 적용되지 않았어요",
+            "retry" to "다시 해 보기",
             "style_all" to "전체",
             "style_photo" to "📷 사진",
             "style_art" to "🎨 그림",
@@ -212,7 +219,7 @@ class MainActivity : Activity() {
             "shareText" to "오늘 당신에게 보내는 감사 한 줄이에요 🌿 (감사 배경화면 앱)",
             "shareChooser" to "보낼 곳 고르기",
             "shareFail2" to "그림을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요",
-            "cardFooter" to "감사 배경화면",
+            "cardFooter" to "감사 배경화면 · Play 스토어에서 검색",
             "liveSize" to "🎬 영상 크기 약 %s (와이파이에서 보면 데이터 걱정 없어요)",
             "morningQ" to "아침 알림을 받을까요?",
             "morningQSub" to "월·수·토 아침 8시쯤 새 배경과 오늘의 문장이 왔다고 알려 드려요. 설정에서 언제든 끌 수 있어요.",
@@ -291,6 +298,13 @@ class MainActivity : Activity() {
             "cat_people" to "🙂 Con người",
             "cat_env" to "🌍 Môi trường",
             "cat_future" to "🔭 Tương lai",
+            "cat_more" to "··· Xem thêm",
+            "doneTitle" to "🎉 Đã áp dụng!",
+            "doneBody" to "Tắt rồi mở màn hình để xem câu hôm nay.\nNếu thích, hãy gửi cho bạn bè nhé.",
+            "doneShare" to "💌 Gửi cho bạn bè",
+            "close" to "Đóng",
+            "failTitle" to "Hình nền chưa được áp dụng",
+            "retry" to "Thử lại",
             "style_all" to "Tất cả",
             "style_photo" to "📷 Ảnh",
             "style_art" to "🎨 Tranh",
@@ -360,7 +374,7 @@ class MainActivity : Activity() {
             "shareText" to "Gửi bạn một câu biết ơn hôm nay 🌿 (ứng dụng Hình nền biết ơn)",
             "shareChooser" to "Chọn nơi gửi",
             "shareFail2" to "Chưa tạo được hình. Hãy thử lại sau",
-            "cardFooter" to "Hình nền biết ơn",
+            "cardFooter" to "Hình nền biết ơn · Tìm trên Google Play",
             "liveSize" to "🎬 Dung lượng khoảng %s (nên xem khi có Wi-Fi)",
             "morningQ" to "Nhận thông báo buổi sáng nhé?",
             "morningQSub" to "Khoảng 8 giờ sáng thứ 2, 4, 7, ứng dụng sẽ báo khi có hình nền và câu mới. Có thể tắt bất cứ lúc nào trong Cài đặt.",
@@ -394,7 +408,10 @@ class MainActivity : Activity() {
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (오늘 탭 미리보기를 이 문장으로)
     /** 위쪽 주제 칩 (배경이 없는 주제는 숨겨요). 아래 작은 줄은 화풍 */
     // 맨 앞 네 개는 이 앱만의 자랑거리 (추천 · 움직이는 · 미래 · 자개), 그다음 주제들
-    private val cats = listOf("best", "live", "future", "najeon", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env")
+    // 처음엔 칩 8개만 보여 주고, 나머지는 '더보기'를 눌러야 보여요
+    private val cats = listOf("best", "live", "future", "najeon", "animal", "travel", "flower", "scenery")
+    private val moreCats = listOf("space", "pattern", "people", "env")
+    private var catsOpen = false
     private val styles = listOf("all", "photo", "art", "najeon", "anime")
     private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
@@ -460,7 +477,11 @@ class MainActivity : Activity() {
         build()
         RemoteWalls.sync(this, force = false) { thumbs.evictAll(); build() }   // 다시 열었을 때도 새 배경 받기
         // 처음으로 배경을 적용하고 돌아왔으면 아침 알림을 받을지 한 번만 물어요
-        if (Prefs.pickStamp(this) > 0 && !Morning.asked(this)) askMorning()
+        val pending = Prefs.applyPending(this)
+        if (pending > 0) {
+            Prefs.setApplyPending(this, 0L)
+            if (System.currentTimeMillis() - pending < 30 * 60_000L) afterApply()
+        } else if (Prefs.pickStamp(this) > 0 && !Morning.asked(this)) askMorning()
         Community.countNewComments(this) { n ->
             if (n != newComments) {
                 newComments = n
@@ -720,7 +741,7 @@ class MainActivity : Activity() {
         twoBtns.addView(smallButton(s("otherBg"), INK) { goTab(TAB_BG) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = dp(5) })
         twoBtns.addView(smallButton(s("shareCard"), ACCENT) { shareCard(bg) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = dp(5) })
         col.addView(twoBtns, full(top = 10))
-        col.addView(label(s("helpLink"), 12f, MUTED).apply {
+        if (!isOurWallpaper()) col.addView(label(s("helpLink"), 12f, MUTED).apply {
             gravity = Gravity.CENTER
             paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
             minHeight = dp(40)
@@ -755,10 +776,18 @@ class MainActivity : Activity() {
 
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         var selectedChip: View? = null
-        cats.filter { Backgrounds.inTopic(it).isNotEmpty() }.forEach { key ->
+        if (bgCat in moreCats) catsOpen = true
+        val shownCats = (if (catsOpen) cats + moreCats else cats).filter { Backgrounds.inTopic(it).isNotEmpty() }
+        shownCats.forEach { key ->
             val chip = catChip(key)
             if (key == bgCat) selectedChip = chip
             chips.addView(chip, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) })
+        }
+        if (!catsOpen && moreCats.any { Backgrounds.inTopic(it).isNotEmpty() }) {
+            chips.addView(catChip("more").apply {
+                setTextColor(MUTED)
+                setOnClickListener { catsOpen = true; build() }
+            }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) })
         }
         val chipScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
@@ -1084,7 +1113,7 @@ class MainActivity : Activity() {
             }
             r.addView(label(p, 16f, INK).apply { setPadding(0, dp(10), dp(8), dp(10)) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             val done = sharedSet.contains(p)
-            r.addView(label(if (done) s("sharedMark") else s("shareBtn"), 13f, if (done) MUTED else ACCENT, bold = true).apply {
+            if (Community.WRITE_OPEN || done) r.addView(label(if (done) s("sharedMark") else s("shareBtn"), 13f, if (done) MUTED else ACCENT, bold = true).apply {
                 gravity = Gravity.CENTER
                 minHeight = dp(48)
                 setPadding(dp(10), 0, dp(10), 0)
@@ -1116,7 +1145,7 @@ class MainActivity : Activity() {
             val c = Canvas(bmp)
             val tp = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.argb(220, 255, 255, 255)
-                textSize = w * 0.04f
+                textSize = w * 0.035f
                 textAlign = android.graphics.Paint.Align.CENTER
                 typeface = Typeface.DEFAULT_BOLD
                 setShadowLayer(6f, 0f, 0f, Color.argb(140, 0, 0, 0))
@@ -1141,6 +1170,31 @@ class MainActivity : Activity() {
     }
 
     /** 첫 적용 뒤 한 번만: 아침 알림 받을지 묻기 (안드로이드 13부터는 알림 허용도 같이 물어요) */
+    /** 지금 휴대폰 배경화면이 이 앱인지 */
+    private fun isOurWallpaper(): Boolean = try {
+        WallpaperManager.getInstance(this).wallpaperInfo?.packageName == packageName
+    } catch (e: Exception) { false }
+
+    /** 배경화면 설정 화면에서 돌아왔을 때: 잘 됐으면 축하 + 친구에게 보내기, 안 됐으면 도움말 */
+    private fun afterApply() {
+        if (isOurWallpaper()) {
+            AlertDialog.Builder(this)
+                .setTitle(s("doneTitle"))
+                .setMessage(s("doneBody"))
+                .setPositiveButton(s("doneShare")) { _, _ -> shareCard(Backgrounds.byId(Prefs.bgId(this))) }
+                .setNegativeButton(s("close"), null)
+                .setOnDismissListener { if (!Morning.asked(this)) askMorning() }
+                .show()
+        } else {
+            AlertDialog.Builder(this)
+                .setTitle(s("failTitle"))
+                .setMessage(s("helpBody"))
+                .setPositiveButton(s("retry")) { _, _ -> applyLiveWallpaper(phrase) }
+                .setNegativeButton(s("close"), null)
+                .show()
+        }
+    }
+
     private fun askMorning() {
         Morning.setAsked(this)
         AlertDialog.Builder(this)

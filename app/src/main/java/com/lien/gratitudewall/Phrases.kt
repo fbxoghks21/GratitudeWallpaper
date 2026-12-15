@@ -36,6 +36,10 @@ object Prefs {
     }
     fun pickPhrase(ctx: Context): String = sp(ctx).getString("pick_phrase", "") ?: ""
 
+    /** 배경화면 설정 화면으로 보냈다는 표시 (돌아오면 적용됐는지 확인해요) */
+    fun applyPending(ctx: Context): Long = sp(ctx).getLong("apply_pending", 0L)
+    fun setApplyPending(ctx: Context, v: Long) = sp(ctx).edit().putLong("apply_pending", v).apply()
+
     /** 처음 설치해서 아직 배경을 한 번도 고르지 않았는지 */
     fun hasBg(ctx: Context): Boolean = sp(ctx).contains("bg")
 
