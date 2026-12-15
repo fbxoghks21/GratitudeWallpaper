@@ -834,7 +834,7 @@ class MainActivity : Activity() {
             name.text = b.name(lang)
             status.text = when {
                 b.id in Prefs.saved(this) -> s("ownedNote")
-                b.free -> s("freeNote")
+                b.free || Prefs.TEST_FREE -> s("freeNote")
                 else -> s("adNote").format(Prefs.AD_GOAL)
             } + (if (list.size > 1) "  (${i + 1}/${list.size})" else "") +
                 (if (b.video) "\n" + (if (RemoteWalls.videoFile(this, b.id) == null) s("liveLoading") else s("liveNote")) else "")
