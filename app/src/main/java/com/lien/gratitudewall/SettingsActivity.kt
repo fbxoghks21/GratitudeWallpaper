@@ -25,6 +25,9 @@ class SettingsActivity : Activity() {
         private val BG = Color.parseColor("#F4F1EA")
         private val INK = Color.parseColor("#1F2421")
         private val MUTED = Color.parseColor("#6F746F")
+        const val PRIVACY_URL = "https://github.com/fbxoghks21/GratitudeWallpaper/blob/main/docs/privacy-policy.md"
+        // 플레이 콘솔의 '개발자 이메일'과 같게 넣어요 (비어 있으면 문의하기 줄을 숨겨요)
+        const val CONTACT_EMAIL = ""
     }
 
     private val strings = mapOf(
@@ -55,7 +58,9 @@ class SettingsActivity : Activity() {
             "size_1" to "보통",
             "size_2" to "크게",
             "morning" to "아침 알림 (월·수·토 아침 8시)",
-            "morningSub" to "새 배경과 오늘의 문장이 왔다고 알려 줘요"
+            "morningSub" to "새 배경과 오늘의 문장이 왔다고 알려 줘요",
+            "privacy" to "개인정보처리방침",
+            "contact" to "문의하기 (메일)"
         ),
         "vi" to mapOf(
             "back" to "← Quay lại",
@@ -84,7 +89,9 @@ class SettingsActivity : Activity() {
             "size_1" to "Vừa",
             "size_2" to "Lớn",
             "morning" to "Nhắc buổi sáng (8 giờ sáng thứ 2, 4, 7)",
-            "morningSub" to "Báo khi có hình nền và câu mới"
+            "morningSub" to "Báo khi có hình nền và câu mới",
+            "privacy" to "Chính sách quyền riêng tư",
+            "contact" to "Liên hệ (email)"
         )
     )
 
@@ -205,6 +212,21 @@ class SettingsActivity : Activity() {
         langs.addView(langChip("Tiếng Việt", "vi"))
         col.addView(langs, lp(top = 10))
 
+        // 개인정보처리방침 · 문의하기 (구글 플레이 심사에 필요해요)
+        col.addView(text(s("privacy") + " ›", 14f, ACCENT).apply {
+            setPadding(0, dp(12), 0, dp(12))
+            setOnClickListener { openUrl(PRIVACY_URL) }
+        }, lp(top = 28))
+        if (CONTACT_EMAIL.isNotBlank()) col.addView(text(s("contact") + " ›", 14f, ACCENT).apply {
+            setPadding(0, dp(12), 0, dp(12))
+            setOnClickListener {
+                try {
+                    startActivity(Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:$CONTACT_EMAIL"))
+                        .putExtra(Intent.EXTRA_SUBJECT, "감사 배경화면 문의 / Liên hệ"))
+                } catch (e: Exception) { Toast.makeText(this@SettingsActivity, CONTACT_EMAIL, Toast.LENGTH_LONG).show() }
+            }
+        }, lp())
+
         // 앱 버전 (업데이트가 됐는지 확인용)
         val ver = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "?" }
         col.addView(text("버전 $ver · Phiên bản $ver", 12f, MUTED).apply { gravity = android.view.Gravity.CENTER }, lp(top = 40, bottom = 20))
@@ -254,6 +276,10 @@ class SettingsActivity : Activity() {
         }
         layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = dp(6) }
         setOnClickListener { onClick() }
+    }
+
+    private fun openUrl(url: String) {
+        try { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) } catch (e: Exception) {}
     }
 
     private fun langChip(t: String, code: String) = TextView(this).apply {

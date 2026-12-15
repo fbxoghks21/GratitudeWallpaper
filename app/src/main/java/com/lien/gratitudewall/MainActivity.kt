@@ -217,7 +217,12 @@ class MainActivity : Activity() {
             "morningQ" to "아침 알림을 받을까요?",
             "morningQSub" to "월·수·토 아침 8시쯤 새 배경과 오늘의 문장이 왔다고 알려 드려요. 설정에서 언제든 끌 수 있어요.",
             "yesPlease" to "받을게요",
-            "noThanks" to "괜찮아요"
+            "noThanks" to "괜찮아요",
+            "tapHint" to "↻ 누르면 다른 문장",
+            "helpLink" to "적용이 안 되나요?",
+            "helpTitle" to "배경이 적용되지 않을 때",
+            "helpBody" to "1. 금색 버튼을 누른 뒤 나오는 화면에서 ‘배경화면 설정’(또는 ‘적용’)을 눌러 주세요.\n\n2. 그 화면이 안 나오면: 휴대폰 설정 → 배경화면 → 라이브 배경화면(또는 ‘기타 배경화면’) → ‘감사 배경화면’을 고르세요.\n\n3. 일부 휴대폰은 잠금화면에 움직이는 배경을 쓸 수 없어요. 그럴 땐 홈 화면에만 적용되거나, 그림만 보여요.\n\n4. 그래도 안 되면 설정 맨 아래 ‘문의하기’로 휴대폰 이름을 알려 주세요.",
+            "ok" to "확인"
         ),
         "vi" to mapOf(
             "title" to "Hình nền Biết ơn",
@@ -360,7 +365,12 @@ class MainActivity : Activity() {
             "morningQ" to "Nhận thông báo buổi sáng nhé?",
             "morningQSub" to "Khoảng 8 giờ sáng thứ 2, 4, 7, ứng dụng sẽ báo khi có hình nền và câu mới. Có thể tắt bất cứ lúc nào trong Cài đặt.",
             "yesPlease" to "Có",
-            "noThanks" to "Không cần"
+            "noThanks" to "Không cần",
+            "tapHint" to "↻ Chạm để đổi câu",
+            "helpLink" to "Không áp dụng được?",
+            "helpTitle" to "Khi hình nền không được áp dụng",
+            "helpBody" to "1. Sau khi bấm nút vàng, ở màn hình tiếp theo hãy bấm ‘Đặt hình nền’ (hoặc ‘Áp dụng’).\n\n2. Nếu màn hình đó không hiện: Cài đặt điện thoại → Hình nền → Hình nền động (hoặc ‘Hình nền khác’) → chọn ‘Hình nền biết ơn’.\n\n3. Một số điện thoại không cho dùng hình nền động ở màn hình khóa. Khi đó chỉ màn hình chính được áp dụng, hoặc chỉ hiện ảnh tĩnh.\n\n4. Nếu vẫn không được, hãy cho chúng tôi biết tên điện thoại qua ‘Liên hệ’ ở cuối Cài đặt.",
+            "ok" to "OK"
         )
     )
 
@@ -661,6 +671,15 @@ class MainActivity : Activity() {
         val videoView = TextureView(this)
         shot.addView(videoView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         shot.addView(preview, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        // 그림을 누르면 문장이 바뀐다는 작은 안내 (모르고 지나치지 않게)
+        shot.addView(TextView(this).apply {
+            text = s("tapHint")
+            textSize = 11f
+            setTextColor(Color.WHITE)
+            setPadding(dp(8), dp(4), dp(8), dp(4))
+            background = rounded(Color.parseColor("#66000000"), dp(10).toFloat())
+            setOnClickListener { phrase = Phrases.random(this@MainActivity, phrase); build() }
+        }, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(8), dp(8), 0) })
         val frame = LinearLayout(this).apply { gravity = Gravity.CENTER_HORIZONTAL }
         // 화면 높이에 맞춰요: 작은 폰에서도 적용 버튼이 첫 화면 안에 보이게 (260~420dp)
         val screenDp = (resources.displayMetrics.heightPixels / resources.displayMetrics.density).toInt()
@@ -701,6 +720,15 @@ class MainActivity : Activity() {
         twoBtns.addView(smallButton(s("otherBg"), INK) { goTab(TAB_BG) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = dp(5) })
         twoBtns.addView(smallButton(s("shareCard"), ACCENT) { shareCard(bg) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = dp(5) })
         col.addView(twoBtns, full(top = 10))
+        col.addView(label(s("helpLink"), 12f, MUTED).apply {
+            gravity = Gravity.CENTER
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            minHeight = dp(40)
+            setOnClickListener {
+                AlertDialog.Builder(this@MainActivity).setTitle(s("helpTitle")).setMessage(s("helpBody"))
+                    .setPositiveButton(s("ok"), null).show()
+            }
+        }, full(top = 2))
 
         // 오늘 감사 한 줄 → 문장 탭 입력창
         col.addView(rowCard(s("writeToday"), s("go")) { focusWrite = true; goTab(TAB_PHRASE) }, full(top = 16))
@@ -1088,12 +1116,14 @@ class MainActivity : Activity() {
             val c = Canvas(bmp)
             val tp = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.argb(220, 255, 255, 255)
-                textSize = w * 0.032f
+                textSize = w * 0.04f
                 textAlign = android.graphics.Paint.Align.CENTER
                 typeface = Typeface.DEFAULT_BOLD
                 setShadowLayer(6f, 0f, 0f, Color.argb(140, 0, 0, 0))
             }
-            c.drawText("🌿 " + s("cardFooter"), w / 2f, h * 0.955f, tp)
+            // 맨 아래 반투명 띠 위에 앱 이름 (카톡 미리보기에서도 보이게 조금 크게)
+            c.drawRect(0f, h * 0.925f, w.toFloat(), h.toFloat(), android.graphics.Paint().apply { color = Color.argb(110, 0, 0, 0) })
+            c.drawText("🌿 " + s("cardFooter"), w / 2f, h * 0.972f, tp)
             val dir = java.io.File(cacheDir, "share").apply { mkdirs() }
             val file = java.io.File(dir, "gratitude_card.jpg")
             file.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
