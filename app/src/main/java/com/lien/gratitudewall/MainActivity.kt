@@ -696,7 +696,8 @@ class MainActivity : Activity() {
     /** 배경 한 장: 누르면 그 자리에서 크게 미리 보기 (옆으로 넘겨 보며 고를 수 있어요) */
     private fun bgCell(b: Bg, isCurrent: Boolean, inBox: Boolean, list: List<Bg>, index: Int): View {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        box.addView(ImageView(this).apply {
+        val frame = FrameLayout(this)
+        frame.addView(ImageView(this).apply {
             setImageBitmap(thumbOf(b))
             scaleType = ImageView.ScaleType.CENTER_CROP
             background = rounded(if (isCurrent) ACCENT else Color.TRANSPARENT, dp(16).toFloat())
@@ -704,9 +705,18 @@ class MainActivity : Activity() {
             clipToOutline = true
             contentDescription = b.name(lang)
             setOnClickListener { showBigPreview(list, index) }
-        }, LinearLayout.LayoutParams(MATCH_PARENT, dp(300)))
+        }, FrameLayout.LayoutParams(MATCH_PARENT, dp(300)))
+        if (b.video) {   // 움직이는 배경 표시
+            frame.addView(TextView(this).apply {
+                text = "🎬"
+                textSize = 12f
+                gravity = Gravity.CENTER
+                background = rounded(Color.parseColor("#CCFFFFFF"), dp(12).toFloat())
+            }, FrameLayout.LayoutParams(dp(24), dp(24)).apply { gravity = Gravity.TOP or Gravity.START; setMargins(dp(8), dp(8), 0, 0) })
+        }
+        box.addView(frame, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         val mark = if (isCurrent) "● " else if (inBox) "✓ " else if (b.free) s("freeMark") + " · " else ""
-        box.addView(label(mark + b.name(lang), 13f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
+        box.addView(label(mark + (if (b.video) "🎬 " else "") + b.name(lang), 13f, if (isCurrent) ACCENT else INK, bold = isCurrent).apply {
             maxLines = 1; ellipsize = TextUtils.TruncateAt.END
             setPadding(dp(4), 0, dp(4), 0)
         }, full(top = 4))
