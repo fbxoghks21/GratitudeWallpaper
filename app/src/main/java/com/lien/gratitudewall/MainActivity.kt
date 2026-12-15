@@ -10,7 +10,11 @@ import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Matrix
+import android.graphics.SurfaceTexture
+import android.media.MediaPlayer
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -21,6 +25,8 @@ import android.text.TextUtils
 import android.text.TextWatcher
 import android.util.LruCache
 import android.view.Gravity
+import android.view.Surface
+import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -28,6 +34,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -126,7 +133,7 @@ class MainActivity : Activity() {
             "cat_art" to "🎨 그림",
             "cat_najeon" to "🐚 자개",
             "cat_anime" to "✨ 애니",
-            "cat_live" to "🌊 라이브",
+            "cat_live" to "🎬 움직이는 배경",
             "cat_simple" to "🌿 심플",
             "cat_travel" to "🏯 여행·명소",
             "cat_space" to "🌌 우주",
@@ -184,6 +191,8 @@ class MainActivity : Activity() {
             "bgSub" to "누르면 크게 볼 수 있어요 · ‘무료’는 광고 없이",
             "bestSort" to "이번 주 많이 고른 순이에요",
             "pickThis" to "이 배경으로 하기",
+            "liveLoading" to "움직이는 모습을 받는 중이에요…",
+            "liveNote" to "🎬 잠금화면에서 살짝 움직여요",
             "box_saved" to "담은 문장 %d",
             "box_recent" to "최근 본",
             "box_browse" to "둘러보기",
@@ -256,7 +265,7 @@ class MainActivity : Activity() {
             "cat_art" to "🎨 Tranh",
             "cat_najeon" to "🐚 Khảm xà cừ",
             "cat_anime" to "✨ Hoạt hình",
-            "cat_live" to "🌊 Động",
+            "cat_live" to "🎬 Hình nền động",
             "cat_simple" to "🌿 Đơn giản",
             "cat_travel" to "🏯 Du lịch",
             "cat_space" to "🌌 Vũ trụ",
@@ -314,6 +323,8 @@ class MainActivity : Activity() {
             "bgSub" to "Chạm để xem lớn · ‘Miễn phí’ không cần quảng cáo",
             "bestSort" to "Xếp theo số lần được chọn tuần này",
             "pickThis" to "Chọn hình này",
+            "liveLoading" to "Đang tải hình động…",
+            "liveNote" to "🎬 Hình nền chuyển động nhẹ trên màn hình khóa",
             "box_saved" to "Đã lưu %d",
             "box_recent" to "Vừa xem",
             "box_browse" to "Khám phá",
@@ -350,7 +361,7 @@ class MainActivity : Activity() {
     private var pendingApply = false
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (오늘 탭 미리보기를 이 문장으로)
     /** 위쪽 주제 칩 (배경이 없는 주제는 숨겨요). 아래 작은 줄은 화풍 */
-    private val cats = listOf("best", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env", "future")
+    private val cats = listOf("best", "live", "animal", "travel", "space", "pattern", "flower", "scenery", "people", "env", "future")
     private val styles = listOf("all", "photo", "art", "najeon", "anime")
     private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
@@ -536,7 +547,8 @@ class MainActivity : Activity() {
         val screenDp = (resources.displayMetrics.heightPixels / resources.displayMetrics.density).toInt()
         frame.addView(preview, LinearLayout.LayoutParams(WRAP_CONTENT, dp((screenDp - 380).coerceIn(260, 420))))
         col.addView(frame, full(top = 14))
-        col.addView(label(s("nowBgShort").format(bg.name(lang)), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
+        col.addView(label(s("nowBgShort").format(bg.name(lang)) + (if (bg.video) "\n" + s("liveNote") else ""), 13f, MUTED).apply { gravity = Gravity.CENTER }, full(top = 6))
+        if (bg.video) RemoteWalls.fetchVideo(this, bg.id) {}   // 적용하기 전에 영상을 미리 받아 둬요
 
         // 담기·다른 문장·배경 바꾸기 버튼은 뺐어요: 그림을 누르면 다른 문장, 배경은 배경 탭, 담기는 문장 탭에서
 
@@ -712,11 +724,74 @@ class MainActivity : Activity() {
         }
         val screenDp = (resources.displayMetrics.heightPixels / resources.displayMetrics.density).toInt()
         val imgH = (screenDp - 280).coerceIn(300, 433)
-        val image = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.FIT_CENTER
+        // 그림 칸: 영상(움직이는 배경일 때) 위에 그림을 겹쳐요. 영상이 나오면 그림엔 문구만 남겨요
+        val frame = FrameLayout(this).apply {
             background = rounded(Color.BLACK, dp(20).toFloat())
             setPadding(dp(4), dp(4), dp(4), dp(4))
             clipToOutline = true
+        }
+        val videoView = TextureView(this)
+        val image = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+        frame.addView(videoView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        frame.addView(image, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        var player: MediaPlayer? = null
+        var playingId: String? = null
+        fun stopVideo() {
+            try { player?.release() } catch (e: Exception) {}
+            player = null
+            playingId = null
+            videoView.visibility = View.INVISIBLE
+        }
+        /** 영상을 칸에 꽉 차게 (넘치는 쪽은 가운데 맞춰 잘라요) */
+        fun fitVideo(vw: Int, vh: Int) {
+            val w = videoView.width.toFloat(); val h = videoView.height.toFloat()
+            if (vw <= 0 || vh <= 0 || w <= 0f || h <= 0f) return
+            val va = vw.toFloat() / vh; val sa = w / h
+            val m = Matrix()
+            if (va > sa) m.setScale(va / sa, 1f, w / 2f, h / 2f) else m.setScale(1f, sa / va, w / 2f, h / 2f)
+            videoView.setTransform(m)
+        }
+        fun playVideo(b: Bg, file: java.io.File) {
+            val st = videoView.surfaceTexture
+            if (st == null) {   // 칸이 아직 화면에 안 붙었으면 붙은 다음에
+                videoView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                    override fun onSurfaceTextureAvailable(t: SurfaceTexture, w: Int, h: Int) { if (playingId == b.id) { playingId = null; playVideo(b, file) } }
+                    override fun onSurfaceTextureSizeChanged(t: SurfaceTexture, w: Int, h: Int) {}
+                    override fun onSurfaceTextureDestroyed(t: SurfaceTexture) = true
+                    override fun onSurfaceTextureUpdated(t: SurfaceTexture) {}
+                }
+                playingId = b.id
+                return
+            }
+            stopVideo()
+            playingId = b.id
+            try {
+                val surface = Surface(st)
+                player = MediaPlayer().apply {
+                    setDataSource(file.path)
+                    setSurface(surface)
+                    isLooping = true
+                    setVolume(0f, 0f)
+                    setOnVideoSizeChangedListener { _, vw, vh -> fitVideo(vw, vh) }
+                    setOnPreparedListener { mp ->
+                        if (playingId != b.id) return@setOnPreparedListener
+                        fitVideo(mp.videoWidth, mp.videoHeight)
+                        mp.start()
+                        videoView.visibility = View.VISIBLE
+                        // 영상 위엔 문구만
+                        val bw = 400; val bh = 866
+                        val bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
+                        Renderer.drawPhrase(Canvas(bmp), bw.toFloat(), bh.toFloat(), phrase)
+                        image.setImageBitmap(bmp)
+                        image.scaleType = ImageView.ScaleType.FIT_XY
+                    }
+                    setOnErrorListener { _, _, _ -> true }
+                    prepareAsync()
+                }
+                surface.release()
+            } catch (e: Exception) {
+                stopVideo()
+            }
         }
         var show: () -> Unit = {}
         fun arrow(t: String, desc: String, step: Int) = label(t, 30f, ACCENT, bold = true).apply {
@@ -726,7 +801,7 @@ class MainActivity : Activity() {
         }
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         row.addView(arrow("‹", s("prev"), -1), LinearLayout.LayoutParams(dp(44), dp(88)))
-        row.addView(image, LinearLayout.LayoutParams(dp(imgH * 200 / 433), dp(imgH)))
+        row.addView(frame, LinearLayout.LayoutParams(dp(imgH * 200 / 433), dp(imgH)))
         row.addView(arrow("›", s("next"), 1), LinearLayout.LayoutParams(dp(44), dp(88)))
         box.addView(row)
         val name = label("", 16f, INK, bold = true).apply { gravity = Gravity.CENTER }
@@ -737,18 +812,32 @@ class MainActivity : Activity() {
         box.addView(button(s("pickThis"), GOLD) {
             dialog.dismiss()
             Prefs.setBgId(this, list[i].id)
+            if (list[i].video) RemoteWalls.fetchVideo(this, list[i].id) {}   // 잠금화면에서 바로 움직이게 미리 받아 둬요
             goTab(TAB_TODAY)
         }, full(top = 10))
+        dialog.setOnDismissListener { stopVideo() }
         show = {
             val b = list[i]
+            stopVideo()
+            image.scaleType = ImageView.ScaleType.FIT_CENTER
             image.setImageBitmap(Renderer.bitmap(b, 400, 866, phrase))
+            if (b.video) {
+                val f = RemoteWalls.videoFile(this, b.id)
+                if (f != null) playVideo(b, f)
+                else {
+                    RemoteWalls.fetchVideo(this, b.id) { ok ->
+                        if (ok && dialog.isShowing && list[i].id == b.id) show()   // 다 받았으면 다시 보여 주면서 재생
+                    }
+                }
+            }
             image.contentDescription = b.name(lang)
             name.text = b.name(lang)
             status.text = when {
                 b.id in Prefs.saved(this) -> s("ownedNote")
                 b.free -> s("freeNote")
                 else -> s("adNote").format(Prefs.AD_GOAL)
-            } + if (list.size > 1) "  (${i + 1}/${list.size})" else ""
+            } + (if (list.size > 1) "  (${i + 1}/${list.size})" else "") +
+                (if (b.video) "\n" + (if (RemoteWalls.videoFile(this, b.id) == null) s("liveLoading") else s("liveNote")) else "")
         }
         show()
         dialog.show()

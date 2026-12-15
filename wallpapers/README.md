@@ -28,3 +28,9 @@
 - `best`: BEST 칩에 보일지. `free`: 광고 없이 바로 쓰는 기본 배경인지.
 
 검수함(`review/queue.json`)의 `cat`을 옮길 때는 `style`로도 넣고(`animal`이면 그림체를 보고 art/anime/photo 중 하나), `topic`은 그림 내용을 보고 정해요. 환경 챕터는 모두 `topic: "env"`, 미래 챕터(fut_로 시작)는 모두 `topic: "future"`.
+
+## 움직이는 배경 (topic: "live")
+- 영상은 `live_<원래 id>.mp4` (세로, 소리 없음, 끝과 처음이 이어지게 1초 겹쳐 4초로 만든 것), 대표 그림은 영상 첫 장면을 1080x1920으로 키운 `live_<원래 id>.jpg`.
+- index.json 항목: `{"id": "live_…", "file": "live_….jpg", "video": "live_….mp4", "topic": "live", "style": 원래 화풍, …}`.
+- 앱은 대표 그림만 먼저 받고, 영상은 미리보기·적용할 때 받아요 (데이터 절약). v3.12부터 보여요.
+- 만들기: 힉스필드 영상 → `ffmpeg -i in.mp4 -filter_complex "[0:v]trim=1:5.04,setpts=PTS-STARTPTS[a];[0:v]trim=0:1,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=1:offset=3,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -crf 23 -movflags +faststart live_<id>.mp4`
