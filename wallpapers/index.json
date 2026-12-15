@@ -1994,6 +1994,36 @@
    "style": "photo"
   },
   {
+   "id": "live_photo_xmas_village",
+   "ko": "크리스마스 이브 눈 마을",
+   "vi": "Làng tuyết đêm Giáng sinh",
+   "file": "live_photo_xmas_village_v1.jpg",
+   "video": "live_photo_xmas_village_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
+   "id": "live_fut_nature_pixel_fireflies",
+   "ko": "개울가에 돌아온 반딧불이",
+   "vi": "Đom đóm trở lại bên suối",
+   "file": "live_fut_nature_pixel_fireflies_v1.jpg",
+   "video": "live_fut_nature_pixel_fireflies_v1.mp4",
+   "cat": "art",
+   "topic": "live",
+   "style": "art"
+  },
+  {
+   "id": "live_scenery_photo_misty_lake",
+   "ko": "안개 낀 새벽 호수",
+   "vi": "Hồ sương sớm bình minh",
+   "file": "live_scenery_photo_misty_lake_v1.jpg",
+   "video": "live_scenery_photo_misty_lake_v1.mp4",
+   "cat": "photo",
+   "topic": "live",
+   "style": "photo"
+  },
+  {
    "id": "fut_nature_najeon_crane",
    "ko": "되살아난 습지에 내려앉는 두루미 떼",
    "vi": "Đàn sếu đáp xuống vùng đất ngập nước hồi sinh",
