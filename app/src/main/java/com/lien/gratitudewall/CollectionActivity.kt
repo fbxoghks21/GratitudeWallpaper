@@ -253,7 +253,12 @@ class CollectionActivity : Activity() {
             root.addView(acts, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(dp(16), dp(8), dp(16), dp(16)) })
         }
         setContentView(root)
-        if (keepY > 0) scroll.post { scroll.scrollTo(0, keepY) }
+        if (keepY > 0) scroll.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {   // 높이가 정해진 다음에 옮겨요
+            override fun onLayoutChange(v: View, l: Int, t: Int, r: Int, b: Int, ol: Int, ot: Int, orr: Int, ob: Int) {
+                scroll.removeOnLayoutChangeListener(this)
+                scroll.scrollTo(0, keepY)
+            }
+        })
     }
 
     /** 썸네일: 캐시에 있으면 그대로, 없으면 그려서 넣어 둬요 (사진을 아직 받는 중이면 넣지 않음) */
