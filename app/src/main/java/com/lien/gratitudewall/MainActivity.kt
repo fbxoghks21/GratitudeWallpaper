@@ -1040,6 +1040,13 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            // 아직 받지 않은 배경(무료도 아니고 광고도 안 본 것)은 큰 미리보기 캡처를 막아요.
+            // 테스트용 앱(TEST_FREE)에서도 똑같이 막혀서 확인할 수 있어요.
+            val locked = !b.free && b.id !in Prefs.saved(this)
+            dialog.window?.let { w ->
+                if (locked) w.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                else w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+            }
             image.contentDescription = b.name(lang)
             name.text = b.name(lang)
             status.text = when {
