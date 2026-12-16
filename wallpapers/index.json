@@ -2768,6 +2768,60 @@
    "cat": "art",
    "topic": "myth",
    "style": "art"
+  },
+  {
+   "id": "myth_minhwa_samjogo",
+   "ko": "붉은 해 속의 삼족오",
+   "vi": "Quạ ba chân trong mặt trời đỏ",
+   "file": "myth_minhwa_samjogo.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_sonmai_carpdragon",
+   "ko": "용이 되는 잉어",
+   "vi": "Cá chép hóa rồng",
+   "file": "myth_sonmai_carpdragon.jpg",
+   "cat": "najeon",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_minhwa_ojakgyo",
+   "ko": "칠석날 오작교",
+   "vi": "Cầu Ô Thước đêm Thất Tịch",
+   "file": "myth_minhwa_ojakgyo.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_silk_kimquy",
+   "ko": "호안끼엠 호수의 금거북",
+   "vi": "Rùa vàng Kim Quy hồ Hoàn Kiếm",
+   "file": "myth_silk_kimquy.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_celtic_unicorn",
+   "ko": "달빛 호숫가의 유니콘",
+   "vi": "Kỳ lân trắng bên hồ ánh trăng",
+   "file": "myth_celtic_unicorn.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_najeon_sasin",
+   "ko": "보름달을 지키는 사신도",
+   "vi": "Tứ thần bảo vệ trăng rằm",
+   "file": "myth_najeon_sasin.jpg",
+   "cat": "najeon",
+   "topic": "myth",
+   "style": "najeon"
   }
  ]
 }
