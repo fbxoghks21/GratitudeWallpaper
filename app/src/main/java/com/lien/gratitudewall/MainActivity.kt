@@ -480,9 +480,13 @@ class MainActivity : Activity() {
         RemoteWalls.sync(this, force = false) { thumbs.evictAll(); build() }   // 다시 열었을 때도 새 배경 받기
         // 처음으로 배경을 적용하고 돌아왔으면 아침 알림을 받을지 한 번만 물어요
         val pending = Prefs.applyPending(this)
-        if (pending > 0) {
+        val since = System.currentTimeMillis() - pending
+        if (pending > 0 && since < 2500L) {
+            // 휴대폰에 따라 배경화면 설정 화면이 따로 열리면서 이 화면이 잠깐 먼저 보여요.
+            // 아직 설정하는 중이니 결과를 묻지 않고 기다려요.
+        } else if (pending > 0) {
             Prefs.setApplyPending(this, 0L)
-            if (System.currentTimeMillis() - pending < 30 * 60_000L) afterApply()
+            if (since < 30 * 60_000L) checkApplied(0)
         } else if (Prefs.pickStamp(this) > 0 && !Morning.asked(this)) askMorning()
         Community.countNewComments(this) { n ->
             if (n != newComments) {
@@ -1174,8 +1178,18 @@ class MainActivity : Activity() {
     /** 첫 적용 뒤 한 번만: 아침 알림 받을지 묻기 (안드로이드 13부터는 알림 허용도 같이 물어요) */
     /** 지금 휴대폰 배경화면이 이 앱인지 */
     private fun isOurWallpaper(): Boolean = try {
-        WallpaperManager.getInstance(this).wallpaperInfo?.packageName == packageName
+        val wm = WallpaperManager.getInstance(this)
+        val home = wm.wallpaperInfo?.packageName == packageName
+        val lock = android.os.Build.VERSION.SDK_INT >= 34 &&
+            wm.getWallpaperInfo(WallpaperManager.FLAG_LOCK)?.packageName == packageName
+        home || lock
     } catch (e: Exception) { false }
+
+    /** 설정 직후엔 휴대폰이 바뀐 배경을 늦게 알려 줄 때가 있어요 → 조금 기다리며 몇 번 더 확인해요 */
+    private fun checkApplied(tries: Int) {
+        if (isOurWallpaper() || tries >= 4) { afterApply(); return }
+        window.decorView.postDelayed({ if (!isFinishing) checkApplied(tries + 1) }, 600L)
+    }
 
     /** 배경화면 설정 화면에서 돌아왔을 때: 잘 됐으면 축하 + 친구에게 보내기, 안 됐으면 도움말 */
     private fun afterApply() {
