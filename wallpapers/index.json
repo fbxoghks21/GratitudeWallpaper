@@ -2678,6 +2678,69 @@
    "cat": "art",
    "topic": "scenery",
    "style": "art"
+  },
+  {
+   "id": "myth_najeon_gumiho",
+   "ko": "달빛 아래 구미호",
+   "vi": "Hồ ly chín đuôi dưới trăng",
+   "file": "myth_najeon_gumiho.jpg",
+   "cat": "najeon",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_watercolor_haetae",
+   "ko": "눈 내린 궁궐의 해태",
+   "vi": "Haetae dưới mái cung điện tuyết rơi",
+   "file": "myth_watercolor_haetae.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_minhwa_bulgasari",
+   "ko": "쇠를 먹는 불가사리",
+   "vi": "Bulgasari, sinh vật ăn sắt",
+   "file": "myth_minhwa_bulgasari.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_sonmai_lacluong",
+   "ko": "락롱꾸언과 어우꺼",
+   "vi": "Lạc Long Quân và Âu Cơ",
+   "file": "myth_sonmai_lacluong.jpg",
+   "cat": "najeon",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_dongho_halong_dragon",
+   "ko": "하롱베이를 만든 용",
+   "vi": "Rồng hạ xuống vịnh Hạ Long",
+   "file": "myth_dongho_halong_dragon.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_silk_kylan",
+   "ko": "중추절 밤의 기린",
+   "vi": "Kỳ lân đêm Trung thu",
+   "file": "myth_silk_kylan.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_ukiyoe_baku",
+   "ko": "나쁜 꿈을 먹는 바쿠",
+   "vi": "Baku, sinh vật ăn giấc mơ xấu",
+   "file": "myth_ukiyoe_baku.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
   }
  ]
 }
