@@ -143,6 +143,7 @@ class MainActivity : Activity() {
             "cat_people" to "🙂 사람",
             "cat_env" to "🌍 환경",
             "cat_future" to "🔭 미래",
+            "cat_myth" to "🐉 신화",
             "cat_more" to "··· 더보기",
             "doneTitle" to "🎉 적용됐어요!",
             "doneBody" to "화면을 껐다 켜면 오늘의 문장이 보여요.\n마음에 들면 친구에게도 보내 보세요.",
@@ -298,6 +299,7 @@ class MainActivity : Activity() {
             "cat_people" to "🙂 Con người",
             "cat_env" to "🌍 Môi trường",
             "cat_future" to "🔭 Tương lai",
+            "cat_myth" to "🐉 Thần thoại",
             "cat_more" to "··· Xem thêm",
             "doneTitle" to "🎉 Đã áp dụng!",
             "doneBody" to "Tắt rồi mở màn hình để xem câu hôm nay.\nNếu thích, hãy gửi cho bạn bè nhé.",
@@ -407,10 +409,10 @@ class MainActivity : Activity() {
     private var pendingApply = false
     private var pendingPreview: String? = null   // 내 문장에서 고른 문장 (오늘 탭 미리보기를 이 문장으로)
     /** 위쪽 주제 칩 (배경이 없는 주제는 숨겨요). 아래 작은 줄은 화풍 */
-    // 맨 앞 네 개는 이 앱만의 자랑거리 (추천 · 움직이는 · 미래 · 자개), 그다음 주제들
+    // 맨 앞 다섯 개는 이 앱만의 자랑거리 (추천 · 움직이는 · 신화 · 미래 · 자개), 그다음 주제들
     // 처음엔 칩 8개만 보여 주고, 나머지는 '더보기'를 눌러야 보여요
-    private val cats = listOf("best", "live", "future", "najeon", "animal", "travel", "flower", "scenery")
-    private val moreCats = listOf("space", "pattern", "people", "env")
+    private val cats = listOf("best", "live", "myth", "future", "najeon", "animal", "travel", "scenery")
+    private val moreCats = listOf("flower", "space", "pattern", "people", "env")
     private var catsOpen = false
     private val styles = listOf("all", "photo", "art", "najeon", "anime")
     private val thumbs = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
