@@ -3002,6 +3002,60 @@
    "cat": "art",
    "topic": "myth",
    "style": "najeon"
+  },
+  {
+   "id": "myth_ukiyoe_kappa",
+   "ko": "오이를 든 꼬마 갓파",
+   "vi": "Kappa nhỏ cầm quả dưa leo",
+   "file": "myth_ukiyoe_kappa.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_watercolor_nessie",
+   "ko": "새벽 네스호의 수줍은 괴물",
+   "vi": "Quái vật hồ Loch Ness lúc bình minh",
+   "file": "myth_watercolor_nessie.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_storybook_yeti",
+   "ko": "눈산에서 차 마시는 예티",
+   "vi": "Người tuyết Yeti uống trà trên núi",
+   "file": "myth_storybook_yeti.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "anime"
+  },
+  {
+   "id": "myth_map_kraken",
+   "ko": "배를 받쳐 주는 크라켄",
+   "vi": "Kraken nâng con thuyền nhỏ",
+   "file": "myth_map_kraken.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_folk_golem",
+   "ko": "프라하 다리의 등불 든 골렘",
+   "vi": "Golem cầm đèn trên cầu Praha",
+   "file": "myth_folk_golem.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_minhwa_imugi_b",
+   "ko": "폭포에서 무지개로 오르는 이무기",
+   "vi": "Imugi bay lên cầu vồng",
+   "file": "myth_minhwa_imugi_b.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
   }
  ]
 }
