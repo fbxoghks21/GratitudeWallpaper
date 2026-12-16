@@ -342,7 +342,8 @@ object Renderer {
         size = Prefs.phraseSize(ctx)
     }
 
-    fun drawPhrase(c: Canvas, w: Float, h: Float, text: String) {
+    /** inPreview: 휴대폰의 '배경화면 설정' 미리보기 화면. 아래쪽에 앱 이름·버튼이 겹쳐 그려지니 '아래' 자리 문구를 조금 올려요 */
+    fun drawPhrase(c: Canvas, w: Float, h: Float, text: String, inPreview: Boolean = false) {
         if (text.isBlank()) return
         val scale = when (size) { 0 -> 0.85f; 2 -> 1.2f; else -> 1f }
         val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -368,7 +369,7 @@ object Renderer {
         val top = when (pos) {
             0 -> h * 0.30f
             1 -> (h - boxH) / 2f
-            else -> h * 0.86f - boxH
+            else -> if (inPreview) h * 0.70f - boxH else h * 0.86f - boxH
         }
         val bottom = top + boxH
         val left = (w - boxW) / 2f
@@ -380,11 +381,11 @@ object Renderer {
         c.restore()
     }
 
-    fun bitmap(bg: Bg, w: Int, h: Int, phrase: String?): Bitmap {
+    fun bitmap(bg: Bg, w: Int, h: Int, phrase: String?, inPreview: Boolean = false): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         bg.draw(c, w.toFloat(), h.toFloat())
-        if (phrase != null) drawPhrase(c, w.toFloat(), h.toFloat(), phrase)
+        if (phrase != null) drawPhrase(c, w.toFloat(), h.toFloat(), phrase, inPreview)
         return bmp
     }
 }

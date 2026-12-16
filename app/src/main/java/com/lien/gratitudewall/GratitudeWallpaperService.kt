@@ -89,7 +89,9 @@ class GratitudeWallpaperService : WallpaperService() {
                 // 미리보기·설정 직후처럼 처음 보일 때는 배경을 그대로 두고,
                 // 화면이 꺼졌다가(1초 이상) 다시 켜질 때만 랜덤 배경으로 바꿔요
                 val reallyReopened = hiddenSince > 0L && System.currentTimeMillis() - hiddenSince > 1000L
-                nextPhrase(changeBg = reallyReopened)
+                // 미리보기 화면은 잠깐 숨었다 보였다를 반복해요. 그때마다 문장이 바뀌면
+                // '먼저 보일 문장'과 다른 문장이 떠요 → 정말 화면을 껐다 켰을 때만 새 문장으로
+                if (reallyReopened || phrase.isEmpty()) nextPhrase(changeBg = reallyReopened)
                 draw()
                 handler.postDelayed(tick, intervalMs)
             } else {
@@ -128,7 +130,7 @@ class GratitudeWallpaperService : WallpaperService() {
         /** 문구만 그린 투명 그림 (영상 위에 얹어요) */
         private fun phraseBitmap(): Bitmap {
             val bmp = Bitmap.createBitmap(surfW, surfH, Bitmap.Config.ARGB_8888)
-            Renderer.drawPhrase(Canvas(bmp), surfW.toFloat(), surfH.toFloat(), phrase)
+            Renderer.drawPhrase(Canvas(bmp), surfW.toFloat(), surfH.toFloat(), phrase, isPreview)
             return bmp
         }
 
@@ -158,7 +160,7 @@ class GratitudeWallpaperService : WallpaperService() {
                     lv.setOverlay(phraseBitmap())
                     if (isVisible) lv.resume()
                 } else {
-                    lv.showStill(Renderer.bitmap(bg, surfW, surfH, phrase))
+                    lv.showStill(Renderer.bitmap(bg, surfW, surfH, phrase, isPreview))
                 }
                 return
             }
@@ -169,7 +171,7 @@ class GratitudeWallpaperService : WallpaperService() {
                 val w = canvas.width.toFloat()
                 val h = canvas.height.toFloat()
                 bg.draw(canvas, w, h)
-                Renderer.drawPhrase(canvas, w, h, phrase)
+                Renderer.drawPhrase(canvas, w, h, phrase, isPreview)
             } finally {
                 holder.unlockCanvasAndPost(canvas)
             }
