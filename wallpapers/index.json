@@ -2680,6 +2680,114 @@
    "style": "art"
   },
   {
+   "id": "nat_id_batik_rajaampat",
+   "ko": "라자암팟의 섬들",
+   "vi": "Quần đảo Raja Ampat",
+   "file": "nat_id_batik_rajaampat.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_ph_watercolor_elnido",
+   "ko": "엘니도의 석회암 절벽과 초록 바다",
+   "vi": "Vách đá vôi và biển xanh El Nido",
+   "file": "nat_ph_watercolor_elnido.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_mn_photo_steppe",
+   "ko": "몽골 초원과 뭉게구름",
+   "vi": "Thảo nguyên Mông Cổ và mây trắng",
+   "file": "nat_mn_photo_steppe.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "nat_np_oil_amadablam",
+   "ko": "해 뜨는 히말라야 아마다블람",
+   "vi": "Bình minh trên đỉnh Ama Dablam, Himalaya",
+   "file": "nat_np_oil_amadablam.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_tr_anime_cappadocia",
+   "ko": "카파도키아의 새벽 열기구",
+   "vi": "Khinh khí cầu bình minh ở Cappadocia",
+   "file": "nat_tr_anime_cappadocia.jpg",
+   "cat": "anime",
+   "topic": "scenery",
+   "style": "anime"
+  },
+  {
+   "id": "nat_it_papercut_dolomites",
+   "ko": "돌로미티 봉우리와 호수",
+   "vi": "Đỉnh Dolomites và hồ núi",
+   "file": "nat_it_papercut_dolomites.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_gb_oilpastel_highlands",
+   "ko": "스코틀랜드 하이랜드의 강",
+   "vi": "Dòng sông ở Cao nguyên Scotland",
+   "file": "nat_gb_oilpastel_highlands.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "nat_hr_najeon_plitvice",
+   "ko": "플리트비체 호수와 폭포",
+   "vi": "Hồ và thác Plitvice",
+   "file": "nat_hr_najeon_plitvice.jpg",
+   "cat": "najeon",
+   "topic": "scenery",
+   "style": "najeon"
+  },
+  {
+   "id": "nat_cl_photo_torresdelpaine",
+   "ko": "토레스 델 파이네의 아침",
+   "vi": "Bình minh ở Torres del Paine",
+   "file": "nat_cl_photo_torresdelpaine.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "nat_ar_anime_iguazu",
+   "ko": "이구아수 폭포와 무지개",
+   "vi": "Thác Iguazu và cầu vồng",
+   "file": "nat_ar_anime_iguazu.jpg",
+   "cat": "anime",
+   "topic": "scenery",
+   "style": "anime"
+  },
+  {
+   "id": "nat_br_photo_lencois",
+   "ko": "렌소이스의 하얀 모래 언덕과 호수",
+   "vi": "Đồi cát trắng và hồ nước Lençóis",
+   "file": "nat_br_photo_lencois.jpg",
+   "cat": "photo",
+   "topic": "scenery",
+   "style": "photo"
+  },
+  {
+   "id": "nat_mg_stainedglass_baobab",
+   "ko": "노을 속 바오밥 나무 길",
+   "vi": "Đại lộ Baobab trong hoàng hôn",
+   "file": "nat_mg_stainedglass_baobab.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
    "id": "myth_najeon_gumiho",
    "ko": "달빛 아래 구미호",
    "vi": "Hồ ly chín đuôi dưới trăng",
@@ -2741,6 +2849,159 @@
    "cat": "art",
    "topic": "myth",
    "style": "art"
+  },
+  {
+   "id": "myth_bluewhite_fenghuang",
+   "ko": "오동나무에 내려앉는 봉황",
+   "vi": "Phượng hoàng đậu cây ngô đồng",
+   "file": "myth_bluewhite_fenghuang.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_watercolor_pegasus",
+   "ko": "노을 바다 위의 페가수스",
+   "vi": "Pegasus bay trên biển hoàng hôn",
+   "file": "myth_watercolor_pegasus.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_embroidery_firebird",
+   "ko": "황금 사과나무의 불새",
+   "vi": "Chim lửa trên cây táo vàng",
+   "file": "myth_embroidery_firebird.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_minhwa_samjogo",
+   "ko": "붉은 해 속의 삼족오",
+   "vi": "Quạ ba chân trong mặt trời đỏ",
+   "file": "myth_minhwa_samjogo.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_sonmai_carpdragon",
+   "ko": "용이 되는 잉어",
+   "vi": "Cá chép hóa rồng",
+   "file": "myth_sonmai_carpdragon.jpg",
+   "cat": "najeon",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_minhwa_ojakgyo",
+   "ko": "칠석날 오작교",
+   "vi": "Cầu Ô Thước đêm Thất Tịch",
+   "file": "myth_minhwa_ojakgyo.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_silk_kimquy",
+   "ko": "호안끼엠 호수의 금거북",
+   "vi": "Rùa vàng Kim Quy hồ Hoàn Kiếm",
+   "file": "myth_silk_kimquy.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_celtic_unicorn",
+   "ko": "달빛 호숫가의 유니콘",
+   "vi": "Kỳ lân trắng bên hồ ánh trăng",
+   "file": "myth_celtic_unicorn.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_najeon_sasin",
+   "ko": "보름달을 지키는 사신도",
+   "vi": "Tứ thần bảo vệ trăng rằm",
+   "file": "myth_najeon_sasin.jpg",
+   "cat": "najeon",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_stainedglass_yggdrasil",
+   "ko": "오로라 아래 세계수 이그드라실",
+   "vi": "Cây thế giới Yggdrasil dưới cực quang",
+   "file": "myth_stainedglass_yggdrasil.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_embroidery_firebird_b",
+   "ko": "황금 사과나무의 불새 (두 번째)",
+   "vi": "Chim lửa trên cây táo vàng (2)",
+   "file": "myth_embroidery_firebird_b.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_oil_dracula",
+   "ko": "달빛 성에서 장미를 돌보는 백작",
+   "vi": "Bá tước chăm hoa hồng dưới trăng",
+   "file": "myth_oil_dracula.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_watercolor_werewolf",
+   "ko": "보름달을 바라보는 늑대인간",
+   "vi": "Người sói ngắm trăng tròn",
+   "file": "myth_watercolor_werewolf.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_engraving_creature",
+   "ko": "눈밭에서 작은 새에게 빵을 주는 창조물",
+   "vi": "Sinh vật cho chim nhỏ ăn trên tuyết",
+   "file": "myth_engraving_creature.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_storybook_zombie",
+   "ko": "호박밭에서 꽃다발 들고 춤추는 꼬마 좀비",
+   "vi": "Thây ma nhỏ nhảy múa trong ruộng bí ngô",
+   "file": "myth_storybook_zombie.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "anime"
+  },
+  {
+   "id": "myth_stainedglass_banshee",
+   "ko": "달빛 언덕의 요정 밴시",
+   "vi": "Tiên nữ Banshee trên đồi trăng",
+   "file": "myth_stainedglass_banshee.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_najeon_mummy",
+   "ko": "피라미드 앞에서 고양이와 별 보는 미라",
+   "vi": "Xác ướp và mèo ngắm sao trước kim tự tháp",
+   "file": "myth_najeon_mummy.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "najeon"
   }
  ]
 }
