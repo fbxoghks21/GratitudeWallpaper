@@ -2446,6 +2446,16 @@
    "vkb": 1110
   },
   {
+   "id": "live_myth_najeon_sasin",
+   "ko": "보름달을 지키는 사신도",
+   "vi": "Tứ thần bảo vệ trăng rằm",
+   "file": "live_myth_najeon_sasin_v1.jpg",
+   "video": "live_myth_najeon_sasin_v1.mp4",
+   "cat": "najeon",
+   "topic": "live",
+   "style": "najeon"
+  },
+  {
    "id": "fut_nature_najeon_crane",
    "ko": "되살아난 습지에 내려앉는 두루미 떼",
    "vi": "Đàn sếu đáp xuống vùng đất ngập nước hồi sinh",
