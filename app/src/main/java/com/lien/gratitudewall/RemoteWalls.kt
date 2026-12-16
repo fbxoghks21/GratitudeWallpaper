@@ -127,25 +127,25 @@ object RemoteWalls {
 
     /**
      * 목록과 사진을 받아 와요. 바뀐 게 있으면 화면에서 done() 실행.
-     * 앱을 처음 열 때(force)와, 다시 화면으로 돌아올 때(10분에 한 번) 불러요.
+     * 앱을 처음 열 때(force)와, 다시 화면으로 돌아올 때(1분에 한 번) 불러요.
      * 사진 한 장을 못 받아도 나머지는 먼저 보여 주고, 못 받은 건 다음에 다시 받아요.
      */
     fun sync(ctx: Context, force: Boolean = true, done: () -> Unit) {
         init(ctx)
         val now = System.currentTimeMillis()
-        if (syncing || (!force && now - lastSync < 10 * 60 * 1000L)) return
+        if (syncing || (!force && now - lastSync < 60 * 1000L)) return   // 다시 돌아올 때도 1분만 지나면 새 목록 확인
         syncing = true
         lastSync = now
         val app = ctx.applicationContext
         Thread {
             var changed = false
             try {
-                Prefs.setPhrasesJson(app, String(download(BASE + "phrases.json"), Charsets.UTF_8))
+                Prefs.setPhrasesJson(app, String(download(BASE + "phrases.json?t=" + now / 60000), Charsets.UTF_8))
             } catch (e: Exception) {
                 // 명언은 다음에 다시
             }
             try {
-                val json = String(download(BASE + "index.json"), Charsets.UTF_8)
+                val json = String(download(BASE + "index.json?t=" + now / 60000), Charsets.UTF_8)   // ?t= : GitHub 캐시(최대 5분) 때문에 예전 목록을 받지 않게
                 val list = parse(json)
                 if (list.isNotEmpty()) {
                     prefs(app).edit().putString("index", json).apply()
@@ -169,6 +169,9 @@ object RemoteWalls {
                             }
                         }
                     }
+                    // 목록에서 빠진 예전 영상(이름이 바뀐 것)은 지워서 자리를 비워요
+                    val keep = list.map { it.video }.filter { it.isNotEmpty() }.toSet()
+                    dir(app).listFiles()?.forEach { f -> if (f.name.endsWith(".mp4") && f.name !in keep) f.delete() }
                     val ready = list.filter { File(dir(app), it.file).exists() }
                     if (ready != infos) {
                         infos = ready
@@ -184,7 +187,7 @@ object RemoteWalls {
     }
 
     private fun bitmap(info: Info, w: Int, h: Int): Bitmap? {
-        val key = "${info.id}@${w}x$h"
+        val key = "${info.file}@${w}x$h"   // 파일 이름으로: 그림이 바뀌면(_v3 등) 새로 그려요
         cache.get(key)?.let { return it }
         val ctx = appCtx ?: return null
         val f = File(dir(ctx), info.file)
