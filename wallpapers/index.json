@@ -2948,6 +2948,60 @@
    "cat": "art",
    "topic": "myth",
    "style": "art"
+  },
+  {
+   "id": "myth_oil_dracula",
+   "ko": "달빛 성에서 장미를 돌보는 백작",
+   "vi": "Bá tước chăm hoa hồng dưới trăng",
+   "file": "myth_oil_dracula.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_watercolor_werewolf",
+   "ko": "보름달을 바라보는 늑대인간",
+   "vi": "Người sói ngắm trăng tròn",
+   "file": "myth_watercolor_werewolf.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_engraving_creature",
+   "ko": "눈밭에서 작은 새에게 빵을 주는 창조물",
+   "vi": "Sinh vật cho chim nhỏ ăn trên tuyết",
+   "file": "myth_engraving_creature.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_storybook_zombie",
+   "ko": "호박밭에서 꽃다발 들고 춤추는 꼬마 좀비",
+   "vi": "Thây ma nhỏ nhảy múa trong ruộng bí ngô",
+   "file": "myth_storybook_zombie.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "anime"
+  },
+  {
+   "id": "myth_stainedglass_banshee",
+   "ko": "달빛 언덕의 요정 밴시",
+   "vi": "Tiên nữ Banshee trên đồi trăng",
+   "file": "myth_stainedglass_banshee.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_najeon_mummy",
+   "ko": "피라미드 앞에서 고양이와 별 보는 미라",
+   "vi": "Xác ướp và mèo ngắm sao trước kim tự tháp",
+   "file": "myth_najeon_mummy.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "najeon"
   }
  ]
 }
