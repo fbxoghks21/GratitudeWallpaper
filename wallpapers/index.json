@@ -2741,6 +2741,33 @@
    "cat": "art",
    "topic": "myth",
    "style": "art"
+  },
+  {
+   "id": "myth_bluewhite_fenghuang",
+   "ko": "오동나무에 내려앉는 봉황",
+   "vi": "Phượng hoàng đậu cây ngô đồng",
+   "file": "myth_bluewhite_fenghuang.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_watercolor_pegasus",
+   "ko": "노을 바다 위의 페가수스",
+   "vi": "Pegasus bay trên biển hoàng hôn",
+   "file": "myth_watercolor_pegasus.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_embroidery_firebird",
+   "ko": "황금 사과나무의 불새",
+   "vi": "Chim lửa trên cây táo vàng",
+   "file": "myth_embroidery_firebird.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
   }
  ]
 }
