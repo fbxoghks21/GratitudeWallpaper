@@ -3066,6 +3066,51 @@
    "cat": "art",
    "topic": "myth",
    "style": "art"
+  },
+  {
+   "id": "depth_papercut_forest",
+   "ko": "겹겹 종이 숲 터널과 보름달",
+   "vi": "Rừng giấy nhiều lớp và trăng tròn",
+   "file": "depth_papercut_forest.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "depth_diorama_jeju",
+   "ko": "유리병 속 작은 제주 섬",
+   "vi": "Đảo Jeju tí hon trong lọ thủy tinh",
+   "file": "depth_diorama_jeju.jpg",
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
+  },
+  {
+   "id": "depth_popout_whale",
+   "ko": "액자 밖으로 헤엄쳐 나오는 고래",
+   "vi": "Cá voi bơi ra khỏi khung tranh",
+   "file": "depth_popout_whale.jpg",
+   "cat": "art",
+   "topic": "animal",
+   "style": "art"
+  },
+  {
+   "id": "depth_clay_village",
+   "ko": "점토로 빚은 눈 오는 산골 마을",
+   "vi": "Làng núi đất sét trong đêm tuyết",
+   "file": "depth_clay_village.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "depth_shadowbox_moon",
+   "ko": "나무 상자 속 구름과 초승달",
+   "vi": "Mây và trăng lưỡi liềm trong hộp gỗ",
+   "file": "depth_shadowbox_moon.jpg",
+   "cat": "art",
+   "topic": "space",
+   "style": "art"
   }
  ]
 }
