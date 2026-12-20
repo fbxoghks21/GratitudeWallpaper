@@ -3089,7 +3089,7 @@
    "id": "depth_popout_whale",
    "ko": "액자 밖으로 헤엄쳐 나오는 고래",
    "vi": "Cá voi bơi ra khỏi khung tranh",
-   "file": "depth_popout_whale.jpg",
+   "file": "depth_popout_whale_v2.jpg",
    "cat": "art",
    "topic": "animal",
    "style": "art"
@@ -3110,6 +3110,87 @@
    "file": "depth_shadowbox_moon.jpg",
    "cat": "art",
    "topic": "space",
+   "style": "art"
+  },
+  {
+   "id": "oil_jeju_canola",
+   "ko": "유화 제주 유채꽃과 한라산",
+   "vi": "Hoa cải Jeju và núi Halla (sơn dầu)",
+   "file": "oil_jeju_canola.jpg",
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
+  },
+  {
+   "id": "oil_sunset_waves",
+   "ko": "유화 노을 속 부서지는 파도",
+   "vi": "Sóng biển lúc hoàng hôn (sơn dầu)",
+   "file": "oil_sunset_waves.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "oil_lavender",
+   "ko": "유화 노을 라벤더 밭",
+   "vi": "Cánh đồng oải hương lúc hoàng hôn (sơn dầu)",
+   "file": "oil_lavender.jpg",
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
+  },
+  {
+   "id": "oil_alps_lake",
+   "ko": "유화 알프스 호수",
+   "vi": "Hồ trên dãy Alps (sơn dầu)",
+   "file": "oil_alps_lake.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "oil_autumn_valley",
+   "ko": "유화 단풍 계곡과 산사",
+   "vi": "Thung lũng lá đỏ và chùa núi (sơn dầu)",
+   "file": "oil_autumn_valley.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "oil_sunflower",
+   "ko": "유화 해바라기 밭과 뭉게구름",
+   "vi": "Cánh đồng hướng dương và mây (sơn dầu)",
+   "file": "oil_sunflower.jpg",
+   "cat": "art",
+   "topic": "flower",
+   "style": "art"
+  },
+  {
+   "id": "oil_snow_village",
+   "ko": "유화 보름달 눈 마을",
+   "vi": "Làng tuyết dưới trăng tròn (sơn dầu)",
+   "file": "oil_snow_village.jpg",
+   "cat": "art",
+   "topic": "scenery",
+   "style": "art"
+  },
+  {
+   "id": "oil_greek_island",
+   "ko": "유화 그리스 섬 마을",
+   "vi": "Làng đảo Hy Lạp (sơn dầu)",
+   "file": "oil_greek_island.jpg",
+   "cat": "art",
+   "topic": "travel",
+   "style": "art"
+  },
+  {
+   "id": "oil_tulip_windmill",
+   "ko": "유화 튤립 밭과 풍차",
+   "vi": "Cánh đồng tulip và cối xay gió (sơn dầu)",
+   "file": "oil_tulip_windmill.jpg",
+   "cat": "art",
+   "topic": "flower",
    "style": "art"
   }
  ]
