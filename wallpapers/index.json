@@ -3068,6 +3068,132 @@
    "style": "art"
   },
   {
+   "id": "myth_noah_najeon",
+   "ko": "무지개 아래 노아의 방주",
+   "vi": "Con thuyền Noah dưới cầu vồng",
+   "file": "myth_noah_najeon.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_noah_watercolor",
+   "ko": "올리브 가지를 물고 온 비둘기",
+   "vi": "Chim bồ câu mang cành ô liu",
+   "file": "myth_noah_watercolor.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_noah_papercut",
+   "ko": "종이 물결 위 노아의 방주",
+   "vi": "Thuyền Noah trên sóng giấy",
+   "file": "myth_noah_papercut.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_bodhi_inkwash",
+   "ko": "새벽별 아래 보리수",
+   "vi": "Cây bồ đề dưới sao mai",
+   "file": "myth_bodhi_inkwash.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_bodhi_stainedglass",
+   "ko": "보리수 잎과 연꽃 연못",
+   "vi": "Lá bồ đề và hồ sen",
+   "file": "myth_bodhi_stainedglass.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_bodhi_makie",
+   "ko": "걸음마다 피어나는 연꽃",
+   "vi": "Hoa sen nở theo từng bước chân",
+   "file": "myth_bodhi_makie.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_dangun_minhwa",
+   "ko": "쑥과 마늘 앞의 곰과 호랑이",
+   "vi": "Gấu và hổ bên ngải cứu và tỏi",
+   "file": "myth_dangun_minhwa.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_dangun_najeon_b",
+   "ko": "신단수에 내리는 하늘빛",
+   "vi": "Ánh trời rọi xuống cây thần",
+   "file": "myth_dangun_najeon_b.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "najeon"
+  },
+  {
+   "id": "myth_dangun_anime",
+   "ko": "동굴을 나서 햇빛을 맞는 웅녀",
+   "vi": "Ungnyeo bước ra đón nắng",
+   "file": "myth_dangun_anime.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "anime"
+  },
+  {
+   "id": "myth_laclong_lacquer",
+   "ko": "백 개의 알에서 깨어난 아이들",
+   "vi": "Trăm trứng nở trăm con",
+   "file": "myth_laclong_lacquer.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_laclong_silk",
+   "ko": "바다로 가는 용, 산으로 가는 선녀",
+   "vi": "Rồng về biển, tiên lên núi",
+   "file": "myth_laclong_silk.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_pandora_pencil",
+   "ko": "따뜻한 빛이 새어 나오는 항아리",
+   "vi": "Chiếc bình tỏa ánh sáng ấm",
+   "file": "myth_pandora_pencil.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_ocean_batik",
+   "ko": "바틱 물결 위 연꽃과 달",
+   "vi": "Hoa sen và trăng trên sóng batik",
+   "file": "myth_ocean_batik.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art"
+  },
+  {
+   "id": "myth_ocean_photo",
+   "ko": "은하수 아래 빛나는 바다의 연꽃",
+   "vi": "Hoa sen trên biển sáng dưới dải Ngân Hà",
+   "file": "myth_ocean_photo.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "photo"
+  },
+  {
    "id": "depth_papercut_forest",
    "ko": "겹겹 종이 숲 터널과 보름달",
    "vi": "Rừng giấy nhiều lớp và trăng tròn",
