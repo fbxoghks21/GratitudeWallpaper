@@ -1662,7 +1662,8 @@
    "tool": "gemini",
    "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
    "prompt": "실사 사진 같은: 끝없는 쓰레기 산 위의 갈매기들, 그 너머 맑은 하늘 한 조각",
-   "published": "2026-12-14"
+   "published": "2026-12-14",
+   "removed": "2026-12-24"
   },
   {
    "no": 122,
@@ -1690,7 +1691,8 @@
    "tool": "gemini",
    "ref": "2026-12-14 리엔 요청: 환경파괴에 경각심을 주는 그림 더 (환경 2부)",
    "prompt": "실사풍: 플라스틱 고리에 걸린 물개를 사람 손이 조심스럽게 풀어 주는 장면",
-   "published": "2026-12-14"
+   "published": "2026-12-14",
+   "removed": "2026-12-24"
   },
   {
    "no": 124,
@@ -4190,7 +4192,8 @@
    "chapter": "메타 AI 그림 교체",
    "made": "2026-12-24",
    "tool": "chatgpt",
-   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체"
+   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체",
+   "removed": "2026-12-24"
   },
   {
    "no": 294,
@@ -4205,7 +4208,73 @@
    "chapter": "메타 AI 그림 교체",
    "made": "2026-12-24",
    "tool": "chatgpt",
-   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체"
+   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체",
+   "removed": "2026-12-24"
+  },
+  {
+   "no": 295,
+   "id": "myth_bodhi_stainedglass_r4",
+   "replaces": "myth_bodhi_stainedglass",
+   "ko": "오팔빛 하늘과 수행자",
+   "vi": "Lá bồ đề và hồ sen",
+   "file": "review/20261224_myth_bodhi_stainedglass_r4.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art",
+   "chapter": "메타 AI 그림 교체",
+   "made": "2026-12-24",
+   "tool": "chatgpt",
+   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체",
+   "removed": "2026-12-24"
+  },
+  {
+   "no": 296,
+   "id": "myth_bodhi_stainedglass_r5",
+   "replaces": "myth_bodhi_stainedglass",
+   "ko": "햇살과 큰 연꽃",
+   "vi": "Lá bồ đề và hồ sen",
+   "file": "review/20261224_myth_bodhi_stainedglass_r5.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art",
+   "chapter": "메타 AI 그림 교체",
+   "made": "2026-12-24",
+   "tool": "chatgpt",
+   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체",
+   "removed": "2026-12-24"
+  },
+  {
+   "no": 297,
+   "id": "myth_bodhi_stainedglass_r6",
+   "replaces": "myth_bodhi_stainedglass",
+   "ko": "보리수 아래 수행자와 정자",
+   "vi": "Lá bồ đề và hồ sen",
+   "file": "review/20261224_myth_bodhi_stainedglass_r6.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art",
+   "chapter": "메타 AI 그림 교체",
+   "made": "2026-12-24",
+   "tool": "chatgpt",
+   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체",
+   "published": "2026-12-24",
+   "live": "myth_bodhi_stainedglass_v2.jpg"
+  },
+  {
+   "no": 298,
+   "id": "myth_bodhi_stainedglass_r7",
+   "replaces": "myth_bodhi_stainedglass",
+   "ko": "보랏빛 새벽과 연꽃",
+   "vi": "Lá bồ đề và hồ sen",
+   "file": "review/20261224_myth_bodhi_stainedglass_r7.jpg",
+   "cat": "art",
+   "topic": "myth",
+   "style": "art",
+   "chapter": "메타 AI 그림 교체",
+   "made": "2026-12-24",
+   "tool": "chatgpt",
+   "ref": "2026-12-24 리엔 요청: 메타 AI 그림을 다른 AI로 같은 주제·화풍으로 다시 그려 검수 후 교체",
+   "removed": "2026-12-24"
   }
  ]
 }

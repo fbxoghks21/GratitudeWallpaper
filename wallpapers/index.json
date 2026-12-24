@@ -12,16 +12,6 @@
    "style": "photo"
   },
   {
-   "id": "jeju_haenyeo",
-   "ko": "제주 해녀",
-   "vi": "Haenyeo Jeju",
-   "file": "jeju_haenyeo.jpg",
-   "cat": "photo",
-   "best": true,
-   "topic": "people",
-   "style": "photo"
-  },
-  {
    "id": "jeju_seongsan",
    "ko": "성산일출봉",
    "vi": "Đỉnh Seongsan",
@@ -30,15 +20,6 @@
    "best": true,
    "free": true,
    "topic": "scenery",
-   "style": "photo"
-  },
-  {
-   "id": "jeju_hallabong",
-   "ko": "제주 한라봉",
-   "vi": "Hallabong Jeju",
-   "file": "jeju_hallabong.jpg",
-   "cat": "photo",
-   "topic": "flower",
    "style": "photo"
   },
   {
@@ -1233,15 +1214,6 @@
    "style": "art"
   },
   {
-   "id": "env2_photo_landfill",
-   "ko": "쓰레기 산 위의 갈매기와 맑은 하늘",
-   "vi": "Hải âu trên núi rác và một khoảng trời xanh",
-   "file": "env2_photo_landfill.jpg",
-   "cat": "photo",
-   "topic": "env",
-   "style": "photo"
-  },
-  {
    "id": "env2_anime_pot",
    "ko": "매연 도시 앞, 화분을 안은 아이",
    "vi": "Em bé ôm chậu cây trước thành phố khói bụi",
@@ -1249,15 +1221,6 @@
    "cat": "anime",
    "topic": "env",
    "style": "anime"
-  },
-  {
-   "id": "env2_animal_seal",
-   "ko": "플라스틱 고리를 풀어 주는 손",
-   "vi": "Đôi tay gỡ vòng nhựa cho chú hải cẩu",
-   "file": "env2_animal_seal.jpg",
-   "cat": "photo",
-   "topic": "env",
-   "style": "photo"
   },
   {
    "id": "env2_minhwa_sunmoon",
@@ -3107,7 +3070,7 @@
    "id": "myth_bodhi_stainedglass",
    "ko": "보리수 잎과 연꽃 연못",
    "vi": "Lá bồ đề và hồ sen",
-   "file": "myth_bodhi_stainedglass.jpg",
+   "file": "myth_bodhi_stainedglass_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "art"
