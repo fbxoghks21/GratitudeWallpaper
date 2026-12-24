@@ -2031,12 +2031,12 @@
    "id": "live_fut_nature_pixel_fireflies",
    "ko": "개울가에 돌아온 반딧불이",
    "vi": "Đom đóm trở lại bên suối",
-   "file": "live_fut_nature_pixel_fireflies_v1.jpg",
-   "video": "live_fut_nature_pixel_fireflies_v1.mp4",
+   "file": "live_fut_nature_pixel_fireflies_v2.jpg",
+   "video": "live_fut_nature_pixel_fireflies_v2.mp4",
    "cat": "art",
    "topic": "live",
    "style": "art",
-   "vkb": 825
+   "vkb": 718
   },
   {
    "id": "live_scenery_photo_misty_lake",
@@ -2207,12 +2207,12 @@
    "id": "live_fut_nature_oil_glacier",
    "ko": "다시 얼기 시작한 빙하 앞의 산양",
    "vi": "Dê núi trước sông băng bắt đầu đóng băng lại",
-   "file": "live_fut_nature_oil_glacier_v1.jpg",
-   "video": "live_fut_nature_oil_glacier_v1.mp4",
+   "file": "live_fut_nature_oil_glacier_v2.jpg",
+   "video": "live_fut_nature_oil_glacier_v2.mp4",
    "cat": "art",
    "topic": "live",
    "style": "art",
-   "vkb": 919
+   "vkb": 954
   },
   {
    "id": "live_art_najeon_mugunghwa",
@@ -2459,7 +2459,7 @@
    "id": "fut_nature_najeon_crane",
    "ko": "되살아난 습지에 내려앉는 두루미 떼",
    "vi": "Đàn sếu đáp xuống vùng đất ngập nước hồi sinh",
-   "file": "fut_nature_najeon_crane.jpg",
+   "file": "fut_nature_najeon_crane_v2.jpg",
    "cat": "najeon",
    "topic": "future",
    "style": "najeon"
@@ -2468,7 +2468,7 @@
    "id": "fut_nature_watercolor_bridge",
    "ko": "동물 다리를 건너는 여우와 너구리",
    "vi": "Cáo và gấu mèo băng qua cầu dành cho động vật",
-   "file": "fut_nature_watercolor_bridge.jpg",
+   "file": "fut_nature_watercolor_bridge_v2.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -2477,7 +2477,7 @@
    "id": "fut_nature_anime_forest",
    "ko": "함께 심은 숲이 그늘이 된 언덕",
    "vi": "Ngọn đồi rợp bóng cây mọi người cùng trồng",
-   "file": "fut_nature_anime_forest.jpg",
+   "file": "fut_nature_anime_forest_v2.jpg",
    "cat": "anime",
    "topic": "future",
    "style": "anime"
@@ -2486,7 +2486,7 @@
    "id": "fut_nature_inkwash_tiger",
    "ko": "깊은 산에 돌아온 호랑이",
    "vi": "Hổ trở về núi sâu",
-   "file": "fut_nature_inkwash_tiger.jpg",
+   "file": "fut_nature_inkwash_tiger_v2.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -2495,7 +2495,7 @@
    "id": "fut_nature_pixel_fireflies",
    "ko": "개울가에 돌아온 반딧불이",
    "vi": "Đom đóm trở lại bên suối",
-   "file": "fut_nature_pixel_fireflies.jpg",
+   "file": "fut_nature_pixel_fireflies_v2.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -2504,7 +2504,7 @@
    "id": "fut_nature_batik_rainforest",
    "ko": "다시 우거진 열대우림의 앵무새와 원숭이",
    "vi": "Vẹt và khỉ trong rừng mưa xanh tốt trở lại",
-   "file": "fut_nature_batik_rainforest_v2.jpg",
+   "file": "fut_nature_batik_rainforest_v3.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -2513,7 +2513,7 @@
    "id": "fut_nature_oil_glacier",
    "ko": "다시 얼기 시작한 빙하 앞의 산양",
    "vi": "Dê núi trước sông băng bắt đầu đóng băng lại",
-   "file": "fut_nature_oil_glacier.jpg",
+   "file": "fut_nature_oil_glacier_v2.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -2522,7 +2522,7 @@
    "id": "fut_nature_stainedglass_seed",
    "ko": "두 손 위 씨앗에서 자라는 지구 나무",
    "vi": "Cây trái đất mọc từ hạt giống trên đôi tay",
-   "file": "fut_nature_stainedglass_seed_v2.jpg",
+   "file": "fut_nature_stainedglass_seed_v3.jpg",
    "cat": "art",
    "topic": "future",
    "style": "art"
@@ -2873,7 +2873,7 @@
    "id": "myth_watercolor_pegasus",
    "ko": "노을 바다 위의 페가수스",
    "vi": "Pegasus bay trên biển hoàng hôn",
-   "file": "myth_watercolor_pegasus.jpg",
+   "file": "myth_watercolor_pegasus_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "art"
@@ -2927,7 +2927,7 @@
    "id": "myth_celtic_unicorn",
    "ko": "달빛 호숫가의 유니콘",
    "vi": "Kỳ lân trắng bên hồ ánh trăng",
-   "file": "myth_celtic_unicorn.jpg",
+   "file": "myth_celtic_unicorn_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "art"
@@ -2999,7 +2999,7 @@
    "id": "myth_stainedglass_banshee",
    "ko": "달빛 언덕의 요정 밴시",
    "vi": "Tiên nữ Banshee trên đồi trăng",
-   "file": "myth_stainedglass_banshee.jpg",
+   "file": "myth_stainedglass_banshee_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "art"
@@ -3044,7 +3044,7 @@
    "id": "myth_map_kraken",
    "ko": "배를 받쳐 주는 크라켄",
    "vi": "Kraken nâng con thuyền nhỏ",
-   "file": "myth_map_kraken.jpg",
+   "file": "myth_map_kraken_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "art"
@@ -3080,7 +3080,7 @@
    "id": "myth_noah_watercolor",
    "ko": "올리브 가지를 물고 온 비둘기",
    "vi": "Chim bồ câu mang cành ô liu",
-   "file": "myth_noah_watercolor.jpg",
+   "file": "myth_noah_watercolor_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "art"
@@ -3188,7 +3188,7 @@
    "id": "myth_ocean_photo",
    "ko": "은하수 아래 빛나는 바다의 연꽃",
    "vi": "Hoa sen trên biển sáng dưới dải Ngân Hà",
-   "file": "myth_ocean_photo.jpg",
+   "file": "myth_ocean_photo_v2.jpg",
    "cat": "art",
    "topic": "myth",
    "style": "photo"
